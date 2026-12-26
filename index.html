@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>S Games - games.sahansa.uk</title>
-  <meta name="description" content="S Games retro arcade hub made by Sahansa. Play Universal Paperclips and more at games.sahansa.uk." />
+  <meta name="description" content="S Games retro arcade hub made by Sahansa. Play Universal Paperclips, movie trivia, logic puzzles, and more at games.sahansa.uk." />
   <meta name="author" content="Sahansa" />
   <link rel="canonical" href="https://games.sahansa.uk/" />
   <meta property="og:title" content="S Games - MADE BY SAHANSA." />
-  <meta property="og:description" content="Play Universal Paperclips and upcoming retro arcade games at games.sahansa.uk." />
+  <meta property="og:description" content="Play Universal Paperclips, Box Office Blitz, Emoji Cinema, Lights Out, Codebreaker, and more at games.sahansa.uk." />
   <meta property="og:url" content="https://games.sahansa.uk/" />
   <meta property="og:type" content="website" />
 
-  <!-- Super Cool Retro Arcade Favicon (Inline SVG) -->
+  <!-- Retro Arcade Favicon (Inline SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23e0a82e' stroke-width='4'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='%2322262e' stroke='%234a5262' stroke-width='2'/%3E%3Cpath d='M42 18H22v10h20v18H20v-6h16v-6H18V12h24z' fill='%23e0a82e'/%3E%3Crect x='14' y='48' width='6' height='4' fill='%236abf69'/%3E%3Crect x='44' y='48' width='6' height='4' fill='%23d9534f'/%3E%3C/svg%3E" />
 
   <!-- Retro Arcade Pixel Font -->
@@ -25,9 +25,14 @@
       --bg-deep: #14161a;
       --bg-panel: #1d2026;
       --bg-card: #23272f;
+      --bg-card-soon: #191c22;
       --bg-console: #0f1114;
+      --bg-btn: #2b303a;
+      --bg-btn-hover: #363c48;
+      --bg-btn-disabled: #1a1d23;
       --text-main: #e6e8ec;
       --text-dim: #9aa0ac;
+      --text-disabled: #626875;
       --accent: #e0a82e;
       --accent-soft: #c99224;
       --action: #c94a4a;
@@ -37,8 +42,38 @@
       --danger: #d9534f;
       --border-main: #3a404d;
       --border-light: #4e5666;
+      --shadow-hard: #0a0b0e;
+      --scanline-alpha: 0.05;
+      --parade-fade: rgba(20, 22, 26, 0.92);
       --pixel-font: "Press Start 2P", "Courier New", monospace;
       --ui-font: "Courier New", Courier, monospace;
+    }
+
+    /* Retro Light Mode Palette */
+    [data-theme="light"] {
+      --bg-deep: #ede8dc;
+      --bg-panel: #f7f4ec;
+      --bg-card: #ffffff;
+      --bg-card-soon: #e6e0d2;
+      --bg-console: #1e2229;
+      --bg-btn: #e5dfd1;
+      --bg-btn-hover: #d8d0be;
+      --bg-btn-disabled: #ece7db;
+      --text-main: #1c1f24;
+      --text-dim: #555c68;
+      --text-disabled: #99a0ad;
+      --accent: #b87300;
+      --accent-soft: #965c00;
+      --action: #c43c3c;
+      --action-dark: #802020;
+      --green: #2b7a2b;
+      --muted-blue: #3b6289;
+      --danger: #b83232;
+      --border-main: #c7bfb0;
+      --border-light: #9e9584;
+      --shadow-hard: #c0b8a8;
+      --scanline-alpha: 0.02;
+      --parade-fade: rgba(237, 232, 220, 0.94);
     }
 
     * {
@@ -50,14 +85,15 @@
       background-color: var(--bg-deep);
       color: var(--text-main);
       margin: 0;
-      padding: 0 0 84px 0; /* Space for the walking parade at the bottom */
+      padding: 0 0 120px 0; /* Space for the larger Sir & students parade */
       font-size: 14px;
       line-height: 1.45;
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Subtle Retro CRT Scanline Effect */
+    /* Subtle Retro CRT Scanlines */
     body::after {
       content: "";
       position: fixed;
@@ -66,8 +102,8 @@
       z-index: 900;
       background: repeating-linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.05) 0px,
-        rgba(0, 0, 0, 0.05) 1px,
+        rgba(0, 0, 0, var(--scanline-alpha)) 0px,
+        rgba(0, 0, 0, var(--scanline-alpha)) 1px,
         transparent 1px,
         transparent 3px
       );
@@ -88,11 +124,188 @@
 
     a:hover {
       text-decoration: underline;
-      color: #f2c252;
     }
 
-    /* Arcade Marquee Top Bars */
-    #hubTopBar,
+    /* ==================== COIN INSERT GATE OVERLAY ==================== */
+    #coinGateOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background-color: #101216;
+      color: #e6e8ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .coin-cabinet {
+      max-width: 560px;
+      width: 100%;
+      background-color: #1b1f26;
+      border: 3px solid #e0a82e;
+      border-radius: 8px;
+      padding: 22px 20px;
+      box-shadow: 0 0 0 4px #0b0d10, 6px 6px 0 #000000;
+      text-align: center;
+    }
+
+    .coin-title {
+      font-family: var(--pixel-font);
+      font-size: 20px;
+      color: #e0a82e;
+      margin: 0 0 10px 0;
+      text-shadow: 2px 2px 0 #000000;
+    }
+
+    .coin-sub {
+      font-size: 13px;
+      color: #aeb5c2;
+      margin: 0 0 18px 0;
+    }
+
+    .coin-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .coin-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .coin-tray-box,
+    .coin-slot-box {
+      background-color: #12151a;
+      border: 2px solid #3a404d;
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 175px;
+    }
+
+    .coin-box-label {
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      color: #e0a82e;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .coin-tray-coins {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 68px;
+      margin-bottom: 10px;
+    }
+
+    .arcade-coin {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffe680 0%, #e0a82e 55%, #9c6b11 100%);
+      border: 3px solid #fff2b2;
+      box-shadow: 0 4px 0 #6e4a09, inset 0 0 0 3px #b88218;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel-font);
+      font-size: 14px;
+      color: #4d3203;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s ease;
+    }
+
+    .arcade-coin:hover {
+      transform: scale(1.08);
+    }
+
+    .arcade-coin.dragging {
+      position: fixed;
+      z-index: 2000;
+      cursor: grabbing;
+      transform: scale(1.14);
+      pointer-events: none;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .coin-slot-plate {
+      width: 112px;
+      height: 104px;
+      background-color: #252a33;
+      border: 3px solid #596375;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .coin-slot-plate.hover-drop {
+      border-color: #6abf69;
+      background-color: #1f2e22;
+      box-shadow: 0 0 18px rgba(106, 191, 105, 0.5);
+    }
+
+    .coin-slot-slit {
+      width: 14px;
+      height: 54px;
+      background-color: #07080a;
+      border: 2px solid #8c96a8;
+      border-radius: 4px;
+      box-shadow: inset 0 0 8px #000000;
+    }
+
+    .coin-slot-lamp {
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      color: #ff6b6b;
+      background-color: #3b1717;
+      border: 1px solid #c94a4a;
+      padding: 3px 6px;
+      border-radius: 3px;
+      animation: arcadeBlink 1.1s steps(2, start) infinite;
+    }
+
+    .coin-slot-plate.accepted .coin-slot-lamp {
+      color: #6abf69;
+      background-color: #163316;
+      border-color: #6abf69;
+      animation: none;
+    }
+
+    #coinStatusMsg {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      color: #6abf69;
+      min-height: 18px;
+      margin: 8px 0 0 0;
+      line-height: 1.5;
+    }
+
+    .coin-hint-line {
+      font-size: 11px;
+      color: #8f97a6;
+      margin-top: 10px;
+    }
+
+    /* ==================== TOP BARS ==================== */
+    .top-bar,
     #consoleDiv {
       background-color: var(--bg-console);
       border-bottom: 2px solid var(--border-main);
@@ -100,20 +313,27 @@
       font-size: 12px;
     }
 
-    #hubTopBar {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      color: var(--text-dim);
+      color: #c8cdd6;
       font-family: var(--pixel-font);
       font-size: 10px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .blink-coin {
-      color: var(--accent);
+      color: #e0a82e;
       animation: arcadeBlink 1.2s steps(2, start) infinite;
     }
 
@@ -123,8 +343,8 @@
     }
 
     #consoleDiv {
-      color: var(--text-dim);
-      height: 112px;
+      color: #b7becb;
+      height: 108px;
       overflow: hidden;
       font-family: var(--ui-font);
       font-size: 13px;
@@ -139,20 +359,19 @@
     }
 
     .console-line.latest {
-      color: var(--green);
+      color: #6abf69;
       font-weight: bold;
       opacity: 1;
     }
 
-    /* Containers */
+    /* ==================== CONTAINERS & HEADERS ==================== */
     #hubContainer,
     #mainContainer {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 20px auto;
       padding: 0 16px 24px 16px;
     }
 
-    /* Hub Header */
     .hub-header {
       display: flex;
       flex-wrap: wrap;
@@ -164,7 +383,7 @@
       background-color: var(--bg-panel);
       border: 2px solid var(--border-light);
       border-radius: 6px;
-      box-shadow: 3px 3px 0 #0a0b0e;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
     }
 
     .hub-brand-wrap {
@@ -177,20 +396,19 @@
       width: 54px;
       height: 54px;
       flex-shrink: 0;
-      background-color: var(--bg-console);
+      background-color: #12151a;
       border: 2px solid var(--accent);
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 2px 2px 0 #0a0b0e;
+      box-shadow: 2px 2px 0 var(--shadow-hard);
     }
 
     .hub-title {
       font-family: var(--pixel-font);
       font-size: 22px;
       color: var(--accent);
-      text-shadow: 2px 2px 0 #0a0b0e;
       margin: 0 0 8px 0;
       letter-spacing: 1px;
     }
@@ -211,6 +429,14 @@
       color: var(--text-main);
     }
 
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     /* Section Headings */
     .section {
       margin-bottom: 22px;
@@ -227,14 +453,14 @@
       letter-spacing: 0.6px;
     }
 
-    /* Game Hub Grid */
+    /* ==================== GAME HUB GRID ==================== */
     .game-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(240px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 860px) {
       .game-grid {
         grid-template-columns: repeat(2, minmax(220px, 1fr));
       }
@@ -246,6 +472,9 @@
       }
       .header-right {
         text-align: left;
+      }
+      .header-controls {
+        justify-content: flex-start;
       }
       .hub-title {
         font-size: 18px;
@@ -260,8 +489,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 195px;
-      box-shadow: 3px 3px 0 #0a0b0e;
+      min-height: 196px;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
@@ -272,8 +501,8 @@
 
     .game-card.coming-soon {
       border-color: var(--border-main);
-      background-color: #191c22;
-      opacity: 0.82;
+      background-color: var(--bg-card-soon);
+      opacity: 0.85;
     }
 
     .game-card-top {
@@ -300,8 +529,8 @@
 
     .game-card-title {
       font-family: var(--pixel-font);
-      font-size: 11px;
-      line-height: 1.4;
+      font-size: 10px;
+      line-height: 1.45;
       color: var(--text-main);
       margin: 0;
     }
@@ -316,9 +545,15 @@
       padding: 4px 6px;
       border-radius: 3px;
       white-space: nowrap;
-      background-color: rgba(106, 191, 105, 0.12);
+      background-color: rgba(106, 191, 105, 0.14);
       color: var(--green);
       border: 1px solid var(--green);
+    }
+
+    .game-card-tag.movie-tag {
+      background-color: rgba(224, 168, 46, 0.14);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .game-card.coming-soon .game-card-tag {
@@ -341,20 +576,20 @@
       gap: 8px;
     }
 
-    /* Browser-Saved Arcade History Panel */
+    /* ==================== BROWSER-SAVED HISTORY ==================== */
     .history-panel {
       background-color: var(--bg-panel);
       border: 2px solid var(--border-main);
       border-radius: 6px;
       padding: 16px;
-      box-shadow: 3px 3px 0 #0a0b0e;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
     }
 
     .history-stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 720px) {
@@ -385,6 +620,7 @@
 
     .history-list {
       background-color: var(--bg-console);
+      color: #d6dbe3;
       border: 1px solid var(--border-main);
       border-radius: 4px;
       max-height: 170px;
@@ -399,7 +635,7 @@
       align-items: baseline;
       gap: 12px;
       padding: 5px 0;
-      border-bottom: 1px dashed #282c34;
+      border-bottom: 1px dashed #2e3440;
       font-size: 12px;
     }
 
@@ -408,17 +644,17 @@
     }
 
     .history-item-text {
-      color: var(--text-main);
+      color: #e6e8ec;
     }
 
     .history-item-time {
-      color: var(--text-dim);
+      color: #9aa0ac;
       font-size: 11px;
       white-space: nowrap;
     }
 
     .history-empty {
-      color: var(--text-dim);
+      color: #9aa0ac;
       font-size: 12px;
       padding: 6px 0;
     }
@@ -433,7 +669,81 @@
       color: var(--text-dim);
     }
 
-    /* Paperclips Game Header & 3-Column Grid */
+    /* ==================== BUTTONS ==================== */
+    button {
+      font-family: var(--ui-font);
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 12px;
+      background-color: var(--bg-btn);
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--shadow-hard);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: var(--bg-btn-hover);
+      border-color: var(--accent);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-hard);
+    }
+
+    button:disabled {
+      color: var(--text-disabled);
+      background-color: var(--bg-btn-disabled);
+      border-color: var(--border-main);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    #btnMakeClip,
+    .btn-primary {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      padding: 10px 14px;
+      background-color: var(--action);
+      border-color: #e67e7e;
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--action-dark);
+    }
+
+    #btnMakeClip:hover:not(:disabled),
+    .btn-primary:hover:not(:disabled) {
+      background-color: #d65c5c;
+      border-color: var(--accent);
+    }
+
+    #btnMakeClip:active:not(:disabled),
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--action-dark);
+    }
+
+    .btn-subtle {
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+
+    .btn-danger {
+      background-color: #4a2024;
+      color: #ffd6d6;
+      border-color: #a84242;
+      box-shadow: 0 3px 0 #261012;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #662a30;
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* ==================== PAPERCLIPS VIEW ==================== */
     #headerDiv {
       display: flex;
       flex-wrap: wrap;
@@ -445,7 +755,7 @@
       background-color: var(--bg-panel);
       border: 2px solid var(--border-light);
       border-radius: 6px;
-      box-shadow: 3px 3px 0 #0a0b0e;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
     }
 
     .header-left {
@@ -459,7 +769,6 @@
       font-family: var(--pixel-font);
       font-size: 18px;
       color: var(--accent);
-      text-shadow: 2px 2px 0 #0a0b0e;
       margin: 0;
       line-height: 1.4;
     }
@@ -492,7 +801,7 @@
       border-radius: 6px;
       padding: 14px;
       margin-bottom: 18px;
-      box-shadow: 3px 3px 0 #0a0b0e;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
     }
 
     .stat-row {
@@ -507,109 +816,20 @@
       margin-top: 12px;
     }
 
-    .stat-row strong {
-      color: var(--text-main);
-    }
-
     .sub-stat {
       font-size: 12px;
       color: var(--text-dim);
       margin: 2px 0 8px 0;
     }
 
-    /* Retro Arcade Buttons */
-    button {
-      font-family: var(--ui-font);
-      font-weight: bold;
-      font-size: 13px;
-      padding: 6px 12px;
-      background-color: #2b303a;
-      color: var(--text-main);
-      border: 2px solid var(--border-light);
-      border-radius: 4px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #111317;
-      transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background-color: #363c48;
-      border-color: var(--accent);
-      box-shadow: 0 3px 0 #111317;
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #111317;
-    }
-
-    button:disabled {
-      color: #626875;
-      background-color: #1a1d23;
-      border-color: #2c313b;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    #btnMakeClip,
-    .btn-primary {
-      font-family: var(--pixel-font);
-      font-size: 11px;
-      padding: 10px 16px;
-      background-color: var(--action);
-      border-color: #e67e7e;
-      color: #ffffff;
-      box-shadow: 0 4px 0 var(--action-dark);
-    }
-
-    #btnMakeClip:hover:not(:disabled),
-    .btn-primary:hover:not(:disabled) {
-      background-color: #d65c5c;
-      border-color: var(--accent);
-      box-shadow: 0 4px 0 var(--action-dark);
-    }
-
-    #btnMakeClip:active:not(:disabled),
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--action-dark);
-    }
-
-    .btn-subtle {
-      font-size: 12px;
-      padding: 5px 10px;
-    }
-
-    .btn-danger {
-      background-color: #3a1f22;
-      color: #f0a8a8;
-      border-color: #8f3c3c;
-      box-shadow: 0 3px 0 #241113;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background-color: #52282d;
-      color: #ffffff;
-      border-color: var(--danger);
-      box-shadow: 0 3px 0 #241113;
-    }
-
-    /* Project Buttons */
     .project-btn {
       display: block;
       width: 100%;
       text-align: left;
       padding: 10px 12px;
       margin-bottom: 10px;
-      background-color: #232730;
+      background-color: var(--bg-card);
       border: 2px solid var(--border-light);
-      box-shadow: 0 3px 0 #111317;
-    }
-
-    .project-btn:hover:not(:disabled) {
-      background-color: #2c313d;
-      border-color: var(--accent);
-      box-shadow: 0 3px 0 #111317;
     }
 
     .project-header {
@@ -639,45 +859,9 @@
       display: block;
     }
 
-    /* Footers */
-    #footerDiv,
-    .hub-footer {
-      margin-top: 26px;
-      padding-top: 12px;
-      border-top: 2px solid var(--border-main);
-      font-size: 12px;
-      color: var(--text-dim);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer-brand strong {
-      color: var(--text-main);
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-nav {
-      margin-top: 8px;
-    }
-
-    /* ==================== MIND GAMES: LIGHTS OUT & CODEBREAKER ==================== */
+    /* ==================== SHARED SUB-GAME LAYOUT ==================== */
     .mind-game-wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 20px auto;
       padding: 0 16px 24px 16px;
     }
@@ -719,21 +903,28 @@
       padding: 10px 14px;
       margin-bottom: 16px;
       font-size: 13px;
-      color: var(--text-main);
+      color: #e6e8ec;
       text-align: center;
     }
 
     .mind-banner.win {
-      border-color: var(--green);
-      color: var(--green);
+      border-color: #6abf69;
+      color: #8ee08d;
     }
 
     .mind-banner.lose {
-      border-color: var(--danger);
-      color: #f0a8a8;
+      border-color: #d9534f;
+      color: #f4a4a4;
     }
 
-    /* Lights Out 5x5 Grid */
+    .mind-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==================== LIGHTS OUT ==================== */
     .lo-board {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -751,31 +942,15 @@
       border-radius: 6px;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
       cursor: pointer;
-      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
-    }
-
-    .lo-cell:hover {
-      border-color: var(--border-light);
     }
 
     .lo-cell.on {
-      background-color: var(--accent);
+      background-color: #e0a82e;
       border-color: #f5ce69;
-      box-shadow: 0 0 12px rgba(224, 168, 46, 0.35), inset 0 0 6px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 12px rgba(224, 168, 46, 0.4), inset 0 0 6px rgba(255, 255, 255, 0.35);
     }
 
-    .lo-cell:active {
-      transform: scale(0.95);
-    }
-
-    .mind-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    /* Codebreaker Deduction Board */
+    /* ==================== CODEBREAKER ==================== */
     .cb-layout {
       display: grid;
       grid-template-columns: 1fr 250px;
@@ -811,14 +986,14 @@
     }
 
     .cb-row.active-row {
-      border-color: var(--accent);
+      border-color: #e0a82e;
       background-color: #1e222b;
     }
 
     .cb-row-num {
       font-family: var(--pixel-font);
       font-size: 9px;
-      color: var(--text-dim);
+      color: #9aa0ac;
       width: 24px;
     }
 
@@ -831,8 +1006,8 @@
       width: 34px;
       height: 34px;
       border-radius: 4px;
-      border: 2px solid var(--border-main);
-      background-color: var(--bg-deep);
+      border: 2px solid #3a404d;
+      background-color: #12151a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -864,12 +1039,12 @@
     }
 
     .cb-peg.exact {
-      background-color: var(--green);
+      background-color: #6abf69;
       border-color: #9be39a;
     }
 
     .cb-peg.close {
-      background-color: var(--accent);
+      background-color: #e0a82e;
       border-color: #f5ce69;
     }
 
@@ -909,7 +1084,238 @@
       margin: 5px 0;
     }
 
-    /* Custom In-Page Modal */
+    /* ==================== MOVIE GAMES (BOX OFFICE BLITZ & EMOJI CINEMA) ==================== */
+    .quiz-prompt-box {
+      background-color: var(--bg-console);
+      color: #f2f4f8;
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .quiz-category-tag {
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      color: #e0a82e;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .quiz-question-text {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .emoji-display {
+      font-size: 40px;
+      letter-spacing: 6px;
+      margin: 8px 0 4px 0;
+      line-height: 1.3;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .emoji-display {
+        font-size: 32px;
+      }
+    }
+
+    .quiz-opt-btn {
+      padding: 14px 12px;
+      font-size: 14px;
+      text-align: left;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-light);
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: #234d25 !important;
+      border-color: #6abf69 !important;
+      color: #ffffff !important;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: #5c2222 !important;
+      border-color: #d9534f !important;
+      color: #ffffff !important;
+    }
+
+    /* ==================== SIMON SAYS ARCADE ==================== */
+    .simon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 320px;
+      margin: 0 auto 18px auto;
+    }
+
+    .simon-pad {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 3px solid #2b303a;
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      opacity: 0.65;
+      transition: opacity 0.1s ease, transform 0.08s ease, box-shadow 0.1s ease;
+    }
+
+    .simon-pad.lit {
+      opacity: 1;
+      transform: scale(0.97);
+    }
+
+    .simon-pad[data-pad="0"] { background-color: #2e8b3c; border-color: #53b861; }
+    .simon-pad[data-pad="0"].lit { box-shadow: 0 0 22px #6abf69; background-color: #4bd15e; }
+
+    .simon-pad[data-pad="1"] { background-color: #b33636; border-color: #d96262; }
+    .simon-pad[data-pad="1"].lit { box-shadow: 0 0 22px #ff6666; background-color: #e64c4c; }
+
+    .simon-pad[data-pad="2"] { background-color: #b88414; border-color: #e0a82e; }
+    .simon-pad[data-pad="2"].lit { box-shadow: 0 0 22px #ffd24d; background-color: #f0b832; }
+
+    .simon-pad[data-pad="3"] { background-color: #2e5c8a; border-color: #588ec4; }
+    .simon-pad[data-pad="3"].lit { box-shadow: 0 0 22px #66b2ff; background-color: #4285c9; }
+
+    /* ==================== REACTION REFLEX ==================== */
+    .reflex-pad {
+      width: 100%;
+      min-height: 210px;
+      border-radius: 8px;
+      border: 3px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: background-color 0.12s ease;
+    }
+
+    .reflex-pad.idle {
+      background-color: #262c36;
+      color: #e6e8ec;
+    }
+
+    .reflex-pad.wait {
+      background-color: #8f2929;
+      border-color: #e06666;
+      color: #ffffff;
+    }
+
+    .reflex-pad.go {
+      background-color: #287a34;
+      border-color: #7ae088;
+      color: #ffffff;
+    }
+
+    .reflex-big-text {
+      font-family: var(--pixel-font);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* ==================== 2048 RETRO ==================== */
+    .g2048-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto 16px auto;
+      background-color: #16191f;
+      border: 3px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px;
+      touch-action: none;
+    }
+
+    .g2048-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      background-color: #252a34;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel-font);
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .t-0 { background-color: #222630; color: transparent; }
+    .t-2 { background-color: #3a414f; color: #e6e8ec; }
+    .t-4 { background-color: #495264; color: #ffffff; }
+    .t-8 { background-color: #b8732a; color: #ffffff; }
+    .t-16 { background-color: #c95f2e; color: #ffffff; }
+    .t-32 { background-color: #c94a4a; color: #ffffff; }
+    .t-64 { background-color: #a83232; color: #ffffff; }
+    .t-128 { background-color: #c99724; color: #ffffff; font-size: 13px; }
+    .t-256 { background-color: #d9a726; color: #14161a; font-size: 13px; }
+    .t-512 { background-color: #468246; color: #ffffff; font-size: 13px; }
+    .t-1024 { background-color: #3b6b96; color: #ffffff; font-size: 11px; }
+    .t-2048 { background-color: #e0a82e; color: #14161a; font-size: 11px; box-shadow: 0 0 12px #e0a82e; }
+
+    .dpad-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+    }
+
+    /* ==================== FOOTERS & MODAL ==================== */
+    #footerDiv,
+    .hub-footer {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border-main);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand strong {
+      color: var(--text-main);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-nav {
+      margin-top: 8px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -917,7 +1323,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 1000;
+      z-index: 1600;
       padding: 16px;
     }
 
@@ -929,7 +1335,7 @@
       max-width: 390px;
       width: 100%;
       padding: 18px;
-      box-shadow: 5px 5px 0 #0a0b0e;
+      box-shadow: 5px 5px 0 var(--shadow-hard);
     }
 
     .modal-title {
@@ -953,19 +1359,18 @@
     }
 
     /* ============================================================
-       RETRO WALKING PARADE: SIR AND STUDENTS FOLLOWING
-       Fixed arcade pixel strip at the bottom of the screen
+       ENLARGED RETRO WALKING PARADE: SIR AND STUDENTS FOLLOWING
        ============================================================ */
     #arcadeParadeStrip {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 62px;
+      height: 112px;
       z-index: 800;
       pointer-events: none;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(20, 22, 26, 0) 0%, rgba(20, 22, 26, 0.88) 55%, #0f1114 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--parade-fade) 68%, var(--bg-deep) 100%);
     }
 
     .parade-ground {
@@ -973,25 +1378,25 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 12px;
-      background-color: #242933;
-      border-top: 2px solid #526e52;
+      height: 14px;
+      background-color: #2b313d;
+      border-top: 3px solid #5a7a5a;
       background-image: repeating-linear-gradient(
         90deg,
-        #242933 0px,
-        #242933 14px,
-        #303642 14px,
-        #303642 16px
+        #2b313d 0px,
+        #2b313d 18px,
+        #3a4252 18px,
+        #3a4252 21px
       );
     }
 
     #paradeGroup {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       left: 0;
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: 14px;
       will-change: transform;
     }
 
@@ -1005,14 +1410,16 @@
 
     .walker-tag {
       font-family: var(--pixel-font);
-      font-size: 7px;
-      color: var(--accent);
-      background-color: rgba(15, 17, 20, 0.9);
-      border: 1px solid var(--border-light);
-      padding: 2px 4px;
-      border-radius: 2px;
-      margin-bottom: 2px;
+      font-size: 9px;
+      line-height: 1;
+      color: #ffd54f;
+      background-color: #111318;
+      border: 2px solid #e0a82e;
+      padding: 4px 6px;
+      border-radius: 3px;
+      margin-bottom: 4px;
       white-space: nowrap;
+      box-shadow: 0 2px 0 #000000;
     }
 
     .walker-svg {
@@ -1020,7 +1427,6 @@
       image-rendering: pixelated;
     }
 
-    /* Walking leg-bob animation */
     .walk-bob-0 { animation: pixelStep 0.36s steps(2, end) infinite; }
     .walk-bob-1 { animation: pixelStep 0.36s steps(2, end) infinite 0.08s; }
     .walk-bob-2 { animation: pixelStep 0.36s steps(2, end) infinite 0.16s; }
@@ -1029,24 +1435,61 @@
 
     @keyframes pixelStep {
       0% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+      50% { transform: translateY(-4px); }
       100% { transform: translateY(0px); }
     }
   </style>
 </head>
 <body>
 
+  <!-- ==================== INTERACTIVE FREE-COIN GATE OVERLAY ==================== -->
+  <div id="coinGateOverlay" role="dialog" aria-modal="true" aria-label="Insert Free Arcade Coin">
+    <div class="coin-cabinet">
+      <h1 class="coin-title">S GAMES ARCADE</h1>
+      <p class="coin-sub">FREE PLAY CABINET - MADE BY SAHANSA. (games.sahansa.uk)</p>
+
+      <div class="coin-stage">
+        <!-- Left: Free Coin Dispenser / Tray -->
+        <div class="coin-tray-box">
+          <div class="coin-box-label">1. FREE COINS TRAY</div>
+          <div id="coinTray" class="coin-tray-coins">
+            <div class="arcade-coin" data-coin="1" title="Drag me to the coin slot!">S</div>
+            <div class="arcade-coin" data-coin="2" title="Drag me to the coin slot!">S</div>
+            <div class="arcade-coin" data-coin="3" title="Drag me to the coin slot!">S</div>
+          </div>
+          <button id="btnMintCoin" type="button" class="btn-subtle">+ Cut Free Coin</button>
+        </div>
+
+        <!-- Right: Arcade Coin Slot -->
+        <div class="coin-slot-box">
+          <div class="coin-box-label">2. DRAG &amp; DROP HERE</div>
+          <div id="coinSlotPlate" class="coin-slot-plate">
+            <div class="coin-slot-slit"></div>
+            <div id="coinSlotLamp" class="coin-slot-lamp">25c / FREE</div>
+          </div>
+          <div style="font-size: 11px; color: #9aa0ac; margin-top: 8px;">Drop coin in slot to start</div>
+        </div>
+      </div>
+
+      <div id="coinStatusMsg">Grab a free coin and drop it into the slot!</div>
+      <div class="coin-hint-line">Tip: Drag a coin into the slot, or click any coin to insert it fast.</div>
+    </div>
+  </div>
+
   <!-- ==================== S GAMES ARCADE HUB ==================== -->
   <div id="hubView">
-    <div id="hubTopBar">
+    <div class="top-bar">
       <span>&gt; S GAMES ARCADE - games.sahansa.uk</span>
-      <span class="blink-coin">INSERT COIN / FREE PLAY</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">CREDIT: FREE PLAY</span>
+        <button id="btnOpenCoinGate" class="btn-subtle" type="button" style="font-size: 11px; padding: 3px 8px;">Insert Coin</button>
+        <button id="btnThemeToggle" class="btn-subtle" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
     </div>
 
     <div id="hubContainer">
       <div class="hub-header">
         <div class="hub-brand-wrap">
-          <!-- Arcade Logo Icon -->
           <div class="arcade-logo-badge" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
               <rect x="6" y="4" width="20" height="4" fill="#e0a82e" />
@@ -1058,7 +1501,7 @@
           </div>
           <div>
             <h1 class="hub-title">S GAMES</h1>
-            <p class="hub-subtitle">Retro browser arcade. Pick a cabinet below to start playing.</p>
+            <p class="hub-subtitle">Retro browser arcade with 8 playable games. Pick a cabinet below!</p>
           </div>
         </div>
         <div class="header-right">
@@ -1069,15 +1512,14 @@
 
       <!-- Arcade Cabinets Grid -->
       <div class="section">
-        <div class="section-title">Select Your Game</div>
+        <div class="section-title">Select Your Game (8 Playable)</div>
         <div class="game-grid">
 
-          <!-- Playable Game: Universal Paperclips -->
+          <!-- 1. Universal Paperclips -->
           <div class="game-card">
             <div>
               <div class="game-card-top">
                 <div class="game-card-title-wrap">
-                  <!-- Pixel Paperclip SVG -->
                   <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="5" y="1" width="6" height="2" fill="#e0a82e"/>
                     <rect x="3" y="3" width="2" height="10" fill="#e0a82e"/>
@@ -1088,10 +1530,10 @@
                   </svg>
                   <h2 class="game-card-title">Universal Paperclips</h2>
                 </div>
-                <span class="game-card-tag">PLAYABLE</span>
+                <span class="game-card-tag">STRATEGY</span>
               </div>
               <p class="game-card-desc">
-                Make paperclips, trade wire, tune prices, and unlock AutoClippers, MegaClippers, and AI computing projects.
+                Make paperclips, trade wire, tune prices, and unlock AutoClippers, MegaClippers, and AI projects.
               </p>
             </div>
             <div class="game-card-actions">
@@ -1100,12 +1542,64 @@
             </div>
           </div>
 
-          <!-- Playable Mind Game 2: Lights Out -->
+          <!-- 2. Box Office Blitz (Movie Trivia) -->
           <div class="game-card">
             <div>
               <div class="game-card-top">
                 <div class="game-card-title-wrap">
-                  <!-- Pixel Grid Bulb SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="3" width="12" height="3" fill="#e0a82e"/>
+                    <rect x="4" y="3" width="2" height="3" fill="#1c1f24"/>
+                    <rect x="9" y="3" width="2" height="3" fill="#1c1f24"/>
+                    <rect x="2" y="6" width="12" height="8" fill="#4e5666"/>
+                    <rect x="5" y="8" width="6" height="4" fill="#c94a4a"/>
+                  </svg>
+                  <h2 class="game-card-title">Box Office Blitz</h2>
+                </div>
+                <span class="game-card-tag movie-tag">MOVIES</span>
+              </div>
+              <p class="game-card-desc">
+                Movie buffs welcome! Guess iconic films from famous quotes, directors, release years, and plot trivia.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayMovieQuiz" class="btn-primary" type="button">PLAY</button>
+              <span id="movieQuizSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- 3. Emoji Cinema (Guess the Movie) -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="2" width="12" height="12" fill="#e0a82e"/>
+                    <rect x="4" y="5" width="2" height="2" fill="#1c1f24"/>
+                    <rect x="10" y="5" width="2" height="2" fill="#1c1f24"/>
+                    <rect x="4" y="10" width="8" height="2" fill="#1c1f24"/>
+                    <rect x="3" y="9" width="2" height="1" fill="#1c1f24"/>
+                    <rect x="11" y="9" width="2" height="1" fill="#1c1f24"/>
+                  </svg>
+                  <h2 class="game-card-title">Emoji Cinema</h2>
+                </div>
+                <span class="game-card-tag movie-tag">MOVIES</span>
+              </div>
+              <p class="game-card-desc">
+                Decode blockbuster movies told only with emojis! Use 50/50 hints and build a cinema streak.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayEmojiCinema" class="btn-primary" type="button">PLAY</button>
+              <span id="emojiCinemaSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- 4. Lights Out -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
                   <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="2" y="2" width="3" height="3" fill="#e0a82e"/>
                     <rect x="6" y="2" width="4" height="3" fill="#3a404d"/>
@@ -1119,10 +1613,10 @@
                   </svg>
                   <h2 class="game-card-title">Lights Out</h2>
                 </div>
-                <span class="game-card-tag">PLAYABLE</span>
+                <span class="game-card-tag">LOGIC</span>
               </div>
               <p class="game-card-desc">
-                Classic 5x5 grid brain teaser. Tapping a tile flips it and its neighbors. Turn every light off to advance!
+                5x5 grid brain teaser. Tapping a tile flips it and its neighbors. Turn every light off to advance!
               </p>
             </div>
             <div class="game-card-actions">
@@ -1131,12 +1625,11 @@
             </div>
           </div>
 
-          <!-- Playable Mind Game 3: Codebreaker -->
+          <!-- 5. Codebreaker -->
           <div class="game-card">
             <div>
               <div class="game-card-top">
                 <div class="game-card-title-wrap">
-                  <!-- Pixel Padlock SVG -->
                   <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="5" y="2" width="6" height="2" fill="#9aa0ac"/>
                     <rect x="4" y="4" width="2" height="3" fill="#9aa0ac"/>
@@ -1146,10 +1639,10 @@
                   </svg>
                   <h2 class="game-card-title">Codebreaker</h2>
                 </div>
-                <span class="game-card-tag">PLAYABLE</span>
+                <span class="game-card-tag">LOGIC</span>
               </div>
               <p class="game-card-desc">
-                Deduction mind game. Crack the secret 4-digit code (1 to 6) in 10 tries using exact and close peg clues.
+                Deduction puzzle. Crack the secret 4-digit code (1 to 6) in 10 tries using exact and close peg clues.
               </p>
             </div>
             <div class="game-card-actions">
@@ -1158,12 +1651,87 @@
             </div>
           </div>
 
+          <!-- 6. Simon Says Arcade -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="2" width="5" height="5" fill="#468246"/>
+                    <rect x="9" y="2" width="5" height="5" fill="#c94a4a"/>
+                    <rect x="2" y="9" width="5" height="5" fill="#e0a82e"/>
+                    <rect x="9" y="9" width="5" height="5" fill="#45688a"/>
+                  </svg>
+                  <h2 class="game-card-title">Simon Says</h2>
+                </div>
+                <span class="game-card-tag">MEMORY</span>
+              </div>
+              <p class="game-card-desc">
+                Watch the glowing arcade pads, listen to the retro tones, and repeat the growing sequence!
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlaySimon" class="btn-primary" type="button">PLAY</button>
+              <span id="simonSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- 7. Reaction Reflex -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="7" y="1" width="4" height="4" fill="#e0a82e"/>
+                    <rect x="5" y="5" width="4" height="4" fill="#e0a82e"/>
+                    <rect x="7" y="9" width="4" height="3" fill="#c94a4a"/>
+                    <rect x="5" y="12" width="4" height="3" fill="#c94a4a"/>
+                  </svg>
+                  <h2 class="game-card-title">Reaction Reflex</h2>
+                </div>
+                <span class="game-card-tag">SPEED</span>
+              </div>
+              <p class="game-card-desc">
+                Test your arcade reflexes! Wait for the screen to flash green and strike as fast as you can in milliseconds.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayReflex" class="btn-primary" type="button">PLAY</button>
+              <span id="reflexSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- 8. 2048 Retro -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="1" y="1" width="14" height="14" fill="#3a404d"/>
+                    <rect x="2" y="2" width="5" height="5" fill="#e0a82e"/>
+                    <rect x="9" y="2" width="5" height="5" fill="#c94a4a"/>
+                    <rect x="2" y="9" width="5" height="5" fill="#468246"/>
+                    <rect x="9" y="9" width="5" height="5" fill="#6b8cae"/>
+                  </svg>
+                  <h2 class="game-card-title">2048 Retro</h2>
+                </div>
+                <span class="game-card-tag">PUZZLE</span>
+              </div>
+              <p class="game-card-desc">
+                Slide and merge matching numbered tiles on a 4x4 grid to reach the legendary 2048 tile!
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlay2048" class="btn-primary" type="button">PLAY</button>
+              <span id="g2048SaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
           <!-- Coming Soon Card -->
           <div class="game-card coming-soon">
             <div>
               <div class="game-card-top">
                 <div class="game-card-title-wrap">
-                  <!-- Pixel Trophy SVG -->
                   <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="4" y="2" width="8" height="6" fill="#e0a82e"/>
                     <rect x="2" y="3" width="2" height="3" fill="#c99224"/>
@@ -1171,18 +1739,19 @@
                     <rect x="7" y="8" width="2" height="3" fill="#e0a82e"/>
                     <rect x="5" y="11" width="6" height="3" fill="#4e5666"/>
                   </svg>
-                  <h2 class="game-card-title">Coming Soon</h2>
+                  <h2 class="game-card-title">More Coming Soon</h2>
                 </div>
                 <span class="game-card-tag">SOON</span>
               </div>
               <p class="game-card-desc">
-                More retro mind games and arcade cabinets are being built for games.sahansa.uk.
+                New retro cabinets and challenges are being built for games.sahansa.uk.
               </p>
             </div>
             <div class="game-card-actions">
               <button type="button" disabled>COMING SOON</button>
             </div>
           </div>
+
         </div>
       </div>
 
@@ -1196,102 +1765,25 @@
               <div id="histBestClips" class="history-stat-value mono-num">0</div>
             </div>
             <div class="history-stat-box">
-              <div class="history-stat-label">Lights Out Lvl</div>
-              <div id="histLightsOut" class="history-stat-value mono-num">0</div>
+              <div class="history-stat-label">Movie Quiz Best</div>
+              <div id="histMovieBest" class="history-stat-value mono-num">0</div>
             </div>
             <div class="history-stat-box">
-              <div class="history-stat-label">Codes Cracked</div>
-              <div id="histCodesCracked" class="history-stat-value mono-num">0</div>
-            </div>
-            <div class="history-stat-box">
-              <div class="history-stat-label">Sessions Played</div>
-              <div id="histSessions" class="history-stat-value mono-num">0</div>
-            </div>
-          </div>
-
-          <!-- Coming Soon Card 2 -->
-          <div class="game-card coming-soon">
-            <div>
-              <div class="game-card-top">
-                <div class="game-card-title-wrap">
-                  <!-- Pixel Arcade Joystick SVG -->
-                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="6" y="2" width="4" height="4" fill="#c94a4a"/>
-                    <rect x="7" y="6" width="2" height="4" fill="#9aa0ac"/>
-                    <rect x="3" y="10" width="10" height="4" fill="#4e5666"/>
-                    <rect x="5" y="11" width="2" height="2" fill="#e0a82e"/>
-                    <rect x="9" y="11" width="2" height="2" fill="#c94a4a"/>
-                  </svg>
-                  <h2 class="game-card-title">Coming Soon</h2>
-                </div>
-                <span class="game-card-tag">SOON</span>
-              </div>
-              <p class="game-card-desc">
-                Another classic browser game is on the way to games.sahansa.uk.
-              </p>
-            </div>
-            <div class="game-card-actions">
-              <button type="button" disabled>COMING SOON</button>
-            </div>
-          </div>
-
-          <!-- Coming Soon Card 3 -->
-          <div class="game-card coming-soon">
-            <div>
-              <div class="game-card-top">
-                <div class="game-card-title-wrap">
-                  <!-- Pixel Trophy SVG -->
-                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="4" y="2" width="8" height="6" fill="#e0a82e"/>
-                    <rect x="2" y="3" width="2" height="3" fill="#c99224"/>
-                    <rect x="12" y="3" width="2" height="3" fill="#c99224"/>
-                    <rect x="7" y="8" width="2" height="3" fill="#e0a82e"/>
-                    <rect x="5" y="11" width="6" height="3" fill="#4e5666"/>
-                  </svg>
-                  <h2 class="game-card-title">Coming Soon</h2>
-                </div>
-                <span class="game-card-tag">SOON</span>
-              </div>
-              <p class="game-card-desc">
-                More high-score arcade challenges are being cooked up right now.
-              </p>
-            </div>
-            <div class="game-card-actions">
-              <button type="button" disabled>COMING SOON</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Browser-Saved Game History Section -->
-      <div class="section">
-        <div class="section-title">Browser-Saved Game History</div>
-        <div class="history-panel">
-          <div class="history-stats-grid">
-            <div class="history-stat-box">
-              <div class="history-stat-label">Best Clips</div>
-              <div id="histBestClips" class="history-stat-value mono-num">0</div>
+              <div class="history-stat-label">2048 High Score</div>
+              <div id="hist2048Best" class="history-stat-value mono-num">0</div>
             </div>
             <div class="history-stat-box">
               <div class="history-stat-label">Sessions Played</div>
               <div id="histSessions" class="history-stat-value mono-num">0</div>
-            </div>
-            <div class="history-stat-box">
-              <div class="history-stat-label">Projects Done</div>
-              <div id="histBestProjects" class="history-stat-value mono-num">0</div>
-            </div>
-            <div class="history-stat-box">
-              <div class="history-stat-label">Last Played</div>
-              <div id="histLastPlayed" class="history-stat-value" style="font-size: 9px; line-height: 1.4;">Never</div>
             </div>
           </div>
 
           <div id="historyList" class="history-list">
-            <div class="history-empty">No game history recorded yet. Start playing to save your arcade log!</div>
+            <div class="history-empty">No game history recorded yet. Pick a game to start your arcade log!</div>
           </div>
 
           <div class="history-controls">
-            <span>Progress and history are saved automatically in your browser.</span>
+            <span>All scores and activity history are saved automatically in your browser.</span>
             <button id="btnClearHistory" class="btn-subtle btn-danger" type="button">Clear History</button>
           </div>
         </div>
@@ -1305,22 +1797,18 @@
           <span>&bull;</span>
           <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
         </div>
-        <span>More arcade games coming soon.</span>
+        <span>Free Play Arcade Hub</span>
       </footer>
     </div>
   </div>
 
-  <!-- ==================== UNIVERSAL PAPERCLIPS GAME VIEW ==================== -->
+  <!-- ==================== 1. UNIVERSAL PAPERCLIPS VIEW ==================== -->
   <div id="paperclipsView" class="hidden">
-    <!-- Top Console -->
     <div id="consoleDiv" role="log" aria-live="polite">
       <div class="console-line latest">&gt; Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)</div>
     </div>
 
-    <!-- Main Game Container -->
     <div id="mainContainer">
-
-      <!-- Header -->
       <div id="headerDiv">
         <div class="header-left">
           <div id="clipsDisplay">Paperclips: <span id="clipsCount" class="mono-num">0</span></div>
@@ -1330,15 +1818,14 @@
         <div class="header-right">
           <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
           <div><a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a></div>
-          <div class="header-nav">
-            <button id="btnBackToHub" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+          <div class="header-controls">
+            <button class="btn-subtle theme-sync-btn" type="button">Light Mode</button>
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
           </div>
         </div>
       </div>
 
-      <!-- 3-Column Game Layout -->
       <div id="columns">
-
         <!-- Column 1: Business & Manufacturing -->
         <div class="column">
           <div class="game-panel">
@@ -1442,7 +1929,6 @@
         </div>
       </div>
 
-      <!-- Game Footer -->
       <footer id="footerDiv">
         <div class="footer-brand">
           <strong>S GAMES</strong>
@@ -1459,11 +1945,133 @@
     </div>
   </div>
 
-  <!-- ==================== LIGHTS OUT GAME VIEW ==================== -->
+  <!-- ==================== 2. BOX OFFICE BLITZ (MOVIE TRIVIA) ==================== -->
+  <div id="movieQuizView" class="hidden">
+    <div class="top-bar">
+      <span>&gt; S GAMES - BOX OFFICE BLITZ</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">MOVIE TRIVIA &amp; QUOTES</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">BOX OFFICE BLITZ</h1>
+          <p class="hub-subtitle">Test your movie knowledge across famous quotes, directors, and cinema classics.</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Score</div>
+            <div id="mqScore" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Streak</div>
+            <div id="mqStreak" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Score</div>
+            <div id="mqBest" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Question</div>
+            <div id="mqProgress" class="mind-stat-val mono-num">1 / 10</div>
+          </div>
+        </div>
+
+        <div id="mqBanner" class="mind-banner">Pick the right movie answer to build your Box Office streak!</div>
+
+        <div class="quiz-prompt-box">
+          <span id="mqCategory" class="quiz-category-tag">MOVIE QUOTE</span>
+          <p id="mqQuestion" class="quiz-question-text">Loading movie question...</p>
+        </div>
+
+        <div id="mqOptions" class="quiz-options-grid"></div>
+
+        <div class="mind-controls">
+          <button id="btnMQNext" class="btn-primary hidden" type="button">NEXT QUESTION -&gt;</button>
+          <button id="btnMQRestart" type="button">New 10-Question Round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. EMOJI CINEMA ==================== -->
+  <div id="emojiCinemaView" class="hidden">
+    <div class="top-bar">
+      <span>&gt; S GAMES - EMOJI CINEMA</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">DECODE THE MOVIE</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">EMOJI CINEMA</h1>
+          <p class="hub-subtitle">Guess the famous movie represented by the emojis below!</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Score</div>
+            <div id="ecScore" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Streak</div>
+            <div id="ecStreak" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Streak</div>
+            <div id="ecBest" class="mind-stat-val mono-num">0</div>
+          </div>
+        </div>
+
+        <div id="ecBanner" class="mind-banner">Decode the emojis to name the film. Use 50/50 Hint if you get stuck!</div>
+
+        <div class="quiz-prompt-box">
+          <span id="ecHintTag" class="quiz-category-tag">GENRE CLUE</span>
+          <div id="ecEmojis" class="emoji-display">🚢❄️💔</div>
+        </div>
+
+        <div id="ecOptions" class="quiz-options-grid"></div>
+
+        <div class="mind-controls">
+          <button id="btnECHint" type="button">50/50 Hint</button>
+          <button id="btnECNext" class="btn-primary hidden" type="button">NEXT MOVIE -&gt;</button>
+          <button id="btnECRestart" type="button">Reset Streak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. LIGHTS OUT ==================== -->
   <div id="lightsOutView" class="hidden">
-    <div id="hubTopBar">
+    <div class="top-bar">
       <span>&gt; S GAMES - LIGHTS OUT LOGIC PUZZLE</span>
-      <span class="blink-coin">TURN ALL LIGHTS OFF</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">TURN ALL LIGHTS OFF</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
     </div>
 
     <div class="mind-game-wrap">
@@ -1475,7 +2083,7 @@
         <div class="header-right">
           <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
           <div class="header-nav">
-            <button id="btnBackFromLO" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
           </div>
         </div>
       </div>
@@ -1497,7 +2105,6 @@
         </div>
 
         <div id="loBanner" class="mind-banner">Every puzzle is guaranteed solvable. Clear all amber lights!</div>
-
         <div id="loBoard" class="lo-board" role="grid" aria-label="Lights Out 5 by 5 grid"></div>
 
         <div class="mind-controls">
@@ -1506,25 +2113,17 @@
           <button id="btnLONextLevel" class="btn-primary hidden" type="button">NEXT LEVEL -&gt;</button>
         </div>
       </div>
-
-      <footer class="hub-footer">
-        <div class="footer-brand">
-          <strong>S GAMES</strong>
-          <span>&bull;</span>
-          <strong>MADE BY SAHANSA.</strong>
-          <span>&bull;</span>
-          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
-        </div>
-        <span>Progress auto-saves to browser.</span>
-      </footer>
     </div>
   </div>
 
-  <!-- ==================== CODEBREAKER GAME VIEW ==================== -->
+  <!-- ==================== 5. CODEBREAKER ==================== -->
   <div id="codebreakerView" class="hidden">
-    <div id="hubTopBar">
+    <div class="top-bar">
       <span>&gt; S GAMES - CODEBREAKER DEDUCTION</span>
-      <span class="blink-coin">CRACK THE 4-DIGIT CODE</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">CRACK THE 4-DIGIT CODE</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
     </div>
 
     <div class="mind-game-wrap">
@@ -1536,7 +2135,7 @@
         <div class="header-right">
           <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
           <div class="header-nav">
-            <button id="btnBackFromCB" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
           </div>
         </div>
       </div>
@@ -1591,17 +2190,165 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <footer class="hub-footer">
-        <div class="footer-brand">
-          <strong>S GAMES</strong>
-          <span>&bull;</span>
-          <strong>MADE BY SAHANSA.</strong>
-          <span>&bull;</span>
-          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
+  <!-- ==================== 6. SIMON SAYS ARCADE ==================== -->
+  <div id="simonView" class="hidden">
+    <div class="top-bar">
+      <span>&gt; S GAMES - SIMON SAYS ARCADE</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">WATCH &amp; REPEAT</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">SIMON SAYS</h1>
+          <p class="hub-subtitle">Watch the flashing arcade pads and repeat the sequence in order.</p>
         </div>
-        <span>Wins save automatically to browser.</span>
-      </footer>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Round</div>
+            <div id="simonRound" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Round</div>
+            <div id="simonBest" class="mind-stat-val mono-num">0</div>
+          </div>
+        </div>
+
+        <div id="simonBanner" class="mind-banner">Press START SEQUENCE to begin!</div>
+
+        <div class="simon-grid">
+          <button class="simon-pad" data-pad="0" type="button">1</button>
+          <button class="simon-pad" data-pad="1" type="button">2</button>
+          <button class="simon-pad" data-pad="2" type="button">3</button>
+          <button class="simon-pad" data-pad="3" type="button">4</button>
+        </div>
+
+        <div class="mind-controls">
+          <button id="btnSimonStart" class="btn-primary" type="button">START SEQUENCE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. REACTION REFLEX ==================== -->
+  <div id="reflexView" class="hidden">
+    <div class="top-bar">
+      <span>&gt; S GAMES - REACTION REFLEX</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">SPEED TEST</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">REACTION REFLEX</h1>
+          <p class="hub-subtitle">Wait for the panel to turn GREEN, then click or press Space as fast as possible!</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Last Time</div>
+            <div id="reflexLast" class="mind-stat-val mono-num">-- ms</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Time</div>
+            <div id="reflexBest" class="mind-stat-val mono-num">-- ms</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Avg (Last 5)</div>
+            <div id="reflexAvg" class="mind-stat-val mono-num">-- ms</div>
+          </div>
+        </div>
+
+        <div id="reflexPad" class="reflex-pad idle" role="button" tabindex="0">
+          <div id="reflexBigText" class="reflex-big-text">CLICK TO START</div>
+          <div id="reflexSubText">Wait for green, then tap immediately!</div>
+        </div>
+
+        <div class="mind-controls">
+          <button id="btnReflexReset" type="button">Clear Session Avg</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. 2048 RETRO ==================== -->
+  <div id="g2048View" class="hidden">
+    <div class="top-bar">
+      <span>&gt; S GAMES - 2048 RETRO</span>
+      <div class="top-bar-right">
+        <span class="blink-coin">MERGE TO 2048</span>
+        <button class="btn-subtle theme-sync-btn" type="button" style="font-size: 11px; padding: 3px 8px;">Light Mode</button>
+      </div>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">2048 RETRO</h1>
+          <p class="hub-subtitle">Use Arrow keys, WASD, touch swipe, or the D-Pad below to slide and merge tiles.</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button class="btn-subtle back-to-hub-btn" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Score</div>
+            <div id="g2048Score" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Score</div>
+            <div id="g2048Best" class="mind-stat-val mono-num">0</div>
+          </div>
+        </div>
+
+        <div id="g2048Banner" class="mind-banner">Combine matching tiles to reach 2048!</div>
+        <div id="g2048Board" class="g2048-board"></div>
+
+        <div class="dpad-wrap">
+          <div></div>
+          <button id="btn2048Up" type="button">UP</button>
+          <div></div>
+          <button id="btn2048Left" type="button">LEFT</button>
+          <button id="btn2048Down" type="button">DOWN</button>
+          <button id="btn2048Right" type="button">RIGHT</button>
+        </div>
+
+        <div class="mind-controls">
+          <button id="btn2048New" class="btn-primary" type="button">NEW GAME</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1617,110 +2364,94 @@
     </div>
   </div>
 
-  <!-- ==================== RETRO WALKING PARADE: SIR & STUDENTS ==================== -->
+  <!-- ==================== ENLARGED RETRO WALKING PARADE: SIR & STUDENTS ==================== -->
   <div id="arcadeParadeStrip" aria-hidden="true">
     <div id="paradeGroup">
-      <!-- Student 4 (Back of line) -->
+      <!-- Student 4 -->
       <div class="pixel-walker walk-bob-4">
-        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cap & Head -->
-          <rect x="4" y="1" width="5" height="2" fill="#39ff14"/>
+        <svg class="walker-svg" width="40" height="50" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="1" width="5" height="2" fill="#4f9d53"/>
           <rect x="4" y="3" width="4" height="3" fill="#ffdbac"/>
-          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
-          <!-- Backpack & Shirt -->
-          <rect x="2" y="6" width="2" height="4" fill="#ffd700"/>
-          <rect x="4" y="6" width="4" height="4" fill="#00f0ff"/>
-          <!-- Legs -->
-          <rect x="4" y="10" width="2" height="4" fill="#2c3e8c"/>
-          <rect x="7" y="10" width="2" height="4" fill="#2c3e8c"/>
-          <!-- Shoes -->
-          <rect x="4" y="14" width="3" height="1" fill="#ffffff"/>
-          <rect x="7" y="14" width="3" height="1" fill="#ffffff"/>
+          <rect x="7" y="4" width="1" height="1" fill="#14161a"/>
+          <rect x="2" y="6" width="2" height="4" fill="#e0a82e"/>
+          <rect x="4" y="6" width="4" height="4" fill="#4f7ba6"/>
+          <rect x="4" y="10" width="2" height="4" fill="#2c3e66"/>
+          <rect x="7" y="10" width="2" height="4" fill="#2c3e66"/>
+          <rect x="4" y="14" width="3" height="1" fill="#e6e8ec"/>
+          <rect x="7" y="14" width="3" height="1" fill="#e6e8ec"/>
         </svg>
       </div>
 
       <!-- Student 3 -->
       <div class="pixel-walker walk-bob-3">
-        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
-          <!-- Hair & Head -->
-          <rect x="4" y="1" width="4" height="2" fill="#ff7b00"/>
+        <svg class="walker-svg" width="40" height="50" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="1" width="4" height="2" fill="#c97a2e"/>
           <rect x="4" y="3" width="4" height="3" fill="#f1c27d"/>
-          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
-          <!-- Backpack & Shirt -->
-          <rect x="2" y="6" width="2" height="4" fill="#00f0ff"/>
-          <rect x="4" y="6" width="4" height="4" fill="#ff2e93"/>
-          <!-- Legs -->
-          <rect x="4" y="10" width="2" height="4" fill="#1b1b3a"/>
-          <rect x="7" y="10" width="2" height="4" fill="#1b1b3a"/>
-          <!-- Shoes -->
-          <rect x="4" y="14" width="3" height="1" fill="#ffd700"/>
-          <rect x="7" y="14" width="3" height="1" fill="#ffd700"/>
+          <rect x="7" y="4" width="1" height="1" fill="#14161a"/>
+          <rect x="2" y="6" width="2" height="4" fill="#5e87b0"/>
+          <rect x="4" y="6" width="4" height="4" fill="#c94a4a"/>
+          <rect x="4" y="10" width="2" height="4" fill="#252936"/>
+          <rect x="7" y="10" width="2" height="4" fill="#252936"/>
+          <rect x="4" y="14" width="3" height="1" fill="#e0a82e"/>
+          <rect x="7" y="14" width="3" height="1" fill="#e0a82e"/>
         </svg>
       </div>
 
       <!-- Student 2 -->
       <div class="pixel-walker walk-bob-2">
-        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cap & Head -->
-          <rect x="4" y="1" width="5" height="2" fill="#ff2e93"/>
+        <svg class="walker-svg" width="40" height="50" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="1" width="5" height="2" fill="#b84a62"/>
           <rect x="4" y="3" width="4" height="3" fill="#ffdbac"/>
-          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
-          <!-- Backpack & Shirt -->
-          <rect x="2" y="6" width="2" height="4" fill="#39ff14"/>
-          <rect x="4" y="6" width="4" height="4" fill="#ffd700"/>
-          <!-- Legs -->
-          <rect x="4" y="10" width="2" height="4" fill="#3b2f63"/>
-          <rect x="7" y="10" width="2" height="4" fill="#3b2f63"/>
-          <!-- Shoes -->
-          <rect x="4" y="14" width="3" height="1" fill="#00f0ff"/>
-          <rect x="7" y="14" width="3" height="1" fill="#00f0ff"/>
+          <rect x="7" y="4" width="1" height="1" fill="#14161a"/>
+          <rect x="2" y="6" width="2" height="4" fill="#6abf69"/>
+          <rect x="4" y="6" width="4" height="4" fill="#d9a13b"/>
+          <rect x="4" y="10" width="2" height="4" fill="#3a3352"/>
+          <rect x="7" y="10" width="2" height="4" fill="#3a3352"/>
+          <rect x="4" y="14" width="3" height="1" fill="#d8dde6"/>
+          <rect x="7" y="14" width="3" height="1" fill="#d8dde6"/>
         </svg>
       </div>
 
       <!-- Student 1 (Right behind Sir) -->
       <div class="pixel-walker walk-bob-1">
-        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
-          <!-- Hair & Head -->
+        <svg class="walker-svg" width="40" height="50" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
           <rect x="4" y="1" width="4" height="2" fill="#3a2518"/>
           <rect x="4" y="3" width="4" height="3" fill="#e0ac69"/>
-          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
-          <!-- Backpack & Shirt -->
-          <rect x="2" y="6" width="2" height="4" fill="#ff2e93"/>
-          <rect x="4" y="6" width="4" height="4" fill="#39ff14"/>
-          <!-- Legs -->
-          <rect x="4" y="10" width="2" height="4" fill="#2c3e8c"/>
-          <rect x="7" y="10" width="2" height="4" fill="#2c3e8c"/>
-          <!-- Shoes -->
+          <rect x="7" y="4" width="1" height="1" fill="#14161a"/>
+          <rect x="2" y="6" width="2" height="4" fill="#c94a4a"/>
+          <rect x="4" y="6" width="4" height="4" fill="#529952"/>
+          <rect x="4" y="10" width="2" height="4" fill="#2c3e66"/>
+          <rect x="7" y="10" width="2" height="4" fill="#2c3e66"/>
           <rect x="4" y="14" width="3" height="1" fill="#ffffff"/>
           <rect x="7" y="14" width="3" height="1" fill="#ffffff"/>
         </svg>
       </div>
 
-      <!-- Leading Retro Character: SIR (Taller, glasses, tie, briefcase) -->
-      <div class="pixel-walker walk-bob-0" style="margin-left: 6px;">
-        <span class="walker-tag">SIR</span>
-        <svg class="walker-svg" width="30" height="38" viewBox="0 0 15 19" xmlns="http://www.w3.org/2000/svg">
+      <!-- Leading Retro Character: SIR (Enlarged & clearly labeled) -->
+      <div class="pixel-walker walk-bob-0" style="margin-left: 8px;">
+        <span id="sirLabelTag" class="walker-tag">SIR</span>
+        <svg class="walker-svg" width="52" height="66" viewBox="0 0 15 19" xmlns="http://www.w3.org/2000/svg">
           <!-- Hair -->
           <rect x="4" y="1" width="6" height="2" fill="#dcdde1"/>
           <!-- Head & Glasses -->
           <rect x="4" y="3" width="6" height="4" fill="#ffdbac"/>
-          <rect x="7" y="4" width="3" height="2" fill="#00f0ff"/>
-          <rect x="8" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <rect x="7" y="4" width="3" height="2" fill="#70c6e8"/>
+          <rect x="8" y="4" width="1" height="1" fill="#14161a"/>
           <!-- Mustache -->
-          <rect x="7" y="6" width="3" height="1" fill="#6c5ce7"/>
+          <rect x="7" y="6" width="3" height="1" fill="#595f6e"/>
           <!-- Blazer, White Shirt & Red Tie -->
           <rect x="3" y="7" width="8" height="6" fill="#2f3640"/>
           <rect x="6" y="7" width="3" height="5" fill="#ffffff"/>
-          <rect x="7" y="8" width="1" height="4" fill="#ff2e93"/>
-          <!-- Briefcase / Pointer in Hand -->
-          <rect x="11" y="10" width="3" height="3" fill="#ff7b00"/>
-          <rect x="12" y="9" width="1" height="1" fill="#ffd700"/>
+          <rect x="7" y="8" width="1" height="4" fill="#c94a4a"/>
+          <!-- Briefcase -->
+          <rect x="11" y="10" width="3" height="3" fill="#b8732a"/>
+          <rect x="12" y="9" width="1" height="1" fill="#e0a82e"/>
           <!-- Trousers -->
-          <rect x="4" y="13" width="2" height="5" fill="#1e272e"/>
-          <rect x="8" y="13" width="2" height="5" fill="#1e272e"/>
+          <rect x="4" y="13" width="2" height="5" fill="#1e242b"/>
+          <rect x="8" y="13" width="2" height="5" fill="#1e242b"/>
           <!-- Shoes -->
-          <rect x="4" y="18" width="3" height="1" fill="#ffd700"/>
-          <rect x="8" y="18" width="3" height="1" fill="#ffd700"/>
+          <rect x="4" y="18" width="3" height="1" fill="#e0a82e"/>
+          <rect x="8" y="18" width="3" height="1" fill="#e0a82e"/>
         </svg>
       </div>
     </div>
@@ -1731,42 +2462,357 @@
     (function () {
       "use strict";
 
+      // Storage keys
+      const THEME_KEY = "sgames_theme_v1";
       const SAVE_KEY = "sgames_paperclips_save_v1";
       const LEGACY_SAVE_KEY = "sahansa_paperclips_save_v1";
       const HISTORY_KEY = "sgames_history_v1";
       const LIGHTS_OUT_KEY = "sgames_lightsout_v1";
       const CODEBREAKER_KEY = "sgames_codebreaker_v1";
+      const MOVIE_QUIZ_KEY = "sgames_moviequiz_v1";
+      const EMOJI_CINEMA_KEY = "sgames_emojicinema_v1";
+      const SIMON_KEY = "sgames_simon_v1";
+      const REFLEX_KEY = "sgames_reflex_v1";
+      const G2048_KEY = "sgames_2048_v1";
+
+      const el = (id) => document.getElementById(id);
 
       // Safe localStorage helpers
       function safeStorageGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeStorageSet(key, val) {
+        try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+      }
+      function safeStorageRemove(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+
+      // ============================================================
+      // RETRO WEB AUDIO SYNTH (NO EXTERNAL SOUND FILES)
+      // ============================================================
+      let audioCtx = null;
+      function getAudioCtx() {
         try {
-          return localStorage.getItem(key);
-        } catch (err) {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (e) {
           return null;
         }
       }
 
-      function safeStorageSet(key, value) {
+      function playTone(freq, duration, type, volume) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
         try {
-          localStorage.setItem(key, value);
-          return true;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "square";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(volume || 0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function playCoinSound() {
+        playTone(987.77, 0.09, "square", 0.08);
+        setTimeout(() => playTone(1318.51, 0.28, "square", 0.08), 85);
+      }
+
+      // ============================================================
+      // LIGHT MODE / DARK MODE TOGGLE
+      // ============================================================
+      let currentTheme = safeStorageGet(THEME_KEY) || "dark";
+
+      function applyTheme(theme) {
+        currentTheme = theme === "light" ? "light" : "dark";
+        if (currentTheme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        const label = currentTheme === "light" ? "Dark Mode" : "Light Mode";
+        el("btnThemeToggle").textContent = label;
+        document.querySelectorAll(".theme-sync-btn").forEach((btn) => {
+          btn.textContent = label;
+        });
+        safeStorageSet(THEME_KEY, currentTheme);
+      }
+
+      function toggleTheme() {
+        applyTheme(currentTheme === "light" ? "dark" : "light");
+      }
+
+      el("btnThemeToggle").addEventListener("click", toggleTheme);
+      document.querySelectorAll(".theme-sync-btn").forEach((btn) => {
+        btn.addEventListener("click", toggleTheme);
+      });
+
+      // ============================================================
+      // INTERACTIVE FREE-COIN DRAG & DROP GATE
+      // ============================================================
+      const coinGateOverlay = el("coinGateOverlay");
+      const coinTray = el("coinTray");
+      const coinSlotPlate = el("coinSlotPlate");
+      const coinSlotLamp = el("coinSlotLamp");
+      const coinStatusMsg = el("coinStatusMsg");
+      let coinAccepted = false;
+
+      function acceptCoinInsert(coinEl) {
+        if (coinAccepted) return;
+        coinAccepted = true;
+        playCoinSound();
+        if (coinEl && coinEl.parentNode) {
+          coinEl.parentNode.removeChild(coinEl);
+        }
+        coinSlotPlate.classList.remove("hover-drop");
+        coinSlotPlate.classList.add("accepted");
+        coinSlotLamp.textContent = "CREDIT 01";
+        coinStatusMsg.textContent = "COIN ACCEPTED! LOADING S GAMES ARCADE...";
+
+        setTimeout(() => {
+          coinGateOverlay.classList.add("hidden");
+          coinSlotPlate.classList.remove("accepted");
+          coinSlotLamp.textContent = "25c / FREE";
+          coinStatusMsg.textContent = "Grab a free coin and drop it into the slot!";
+          coinAccepted = false;
+          // Replenish coin tray if low
+          if (coinTray.children.length < 3) {
+            spawnFreeCoin();
+          }
+        }, 700);
+      }
+
+      function isOverSlot(clientX, clientY) {
+        const rect = coinSlotPlate.getBoundingClientRect();
+        const pad = 18;
+        return (
+          clientX >= rect.left - pad &&
+          clientX <= rect.right + pad &&
+          clientY >= rect.top - pad &&
+          clientY <= rect.bottom + pad
+        );
+      }
+
+      function bindCoinDrag(coinEl) {
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let moved = false;
+
+        coinEl.addEventListener("pointerdown", (e) => {
+          if (coinAccepted) return;
+          e.preventDefault();
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          coinEl.setPointerCapture(e.pointerId);
+          coinEl.classList.add("dragging");
+          coinEl.style.left = (e.clientX - 26) + "px";
+          coinEl.style.top = (e.clientY - 26) + "px";
+        });
+
+        coinEl.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) {
+            moved = true;
+          }
+          coinEl.style.left = (e.clientX - 26) + "px";
+          coinEl.style.top = (e.clientY - 26) + "px";
+          if (isOverSlot(e.clientX, e.clientY)) {
+            coinSlotPlate.classList.add("hover-drop");
+          } else {
+            coinSlotPlate.classList.remove("hover-drop");
+          }
+        });
+
+        function finishDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          try { coinEl.releasePointerCapture(e.pointerId); } catch (err) {}
+          coinEl.classList.remove("dragging");
+          coinEl.style.left = "";
+          coinEl.style.top = "";
+          coinSlotPlate.classList.remove("hover-drop");
+
+          if (!moved || isOverSlot(e.clientX, e.clientY)) {
+            acceptCoinInsert(coinEl);
+          } else {
+            coinStatusMsg.textContent = "Missed the slot! Drag the coin right onto the coin slot.";
+          }
+        }
+
+        coinEl.addEventListener("pointerup", finishDrag);
+        coinEl.addEventListener("pointercancel", finishDrag);
+      }
+
+      function spawnFreeCoin() {
+        if (coinTray.children.length >= 6) {
+          coinStatusMsg.textContent = "Tray is full of free coins! Drag one into the slot.";
+          return;
+        }
+        const coin = document.createElement("div");
+        coin.className = "arcade-coin";
+        coin.textContent = "S";
+        coin.title = "Drag me to the coin slot!";
+        bindCoinDrag(coin);
+        coinTray.appendChild(coin);
+      }
+
+      document.querySelectorAll("#coinTray .arcade-coin").forEach(bindCoinDrag);
+
+      el("btnMintCoin").addEventListener("click", () => {
+        playTone(660, 0.06, "triangle", 0.06);
+        spawnFreeCoin();
+        coinStatusMsg.textContent = "Fresh free coin cut! Drag it into the slot.";
+      });
+
+      el("btnOpenCoinGate").addEventListener("click", () => {
+        if (coinTray.children.length === 0) spawnFreeCoin();
+        coinGateOverlay.classList.remove("hidden");
+      });
+
+      // ============================================================
+      // BROWSER-SAVED GAME HISTORY & MODAL
+      // ============================================================
+      const defaultHistory = {
+        bestClips: 0,
+        bestProjects: 0,
+        lightsOutBestLevel: 0,
+        codebreakerWins: 0,
+        movieQuizBest: 0,
+        emojiCinemaBest: 0,
+        simonBest: 0,
+        reflexBest: 0,
+        g2048Best: 0,
+        sessionsPlayed: 0,
+        lastPlayed: null,
+        entries: []
+      };
+
+      let historyData = JSON.parse(JSON.stringify(defaultHistory));
+      let activeView = "hub";
+      let gameActive = false;
+      let pendingModalAction = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatTimestamp(isoString) {
+        if (!isoString) return "Never";
+        try {
+          const d = new Date(isoString);
+          return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+            " " +
+            d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
         } catch (err) {
-          return false;
+          return "Recent";
         }
       }
 
-      function safeStorageRemove(key) {
-        try {
-          localStorage.removeItem(key);
-        } catch (err) {
-          // Ignore storage errors
-        }
+      function saveHistory() {
+        safeStorageSet(HISTORY_KEY, JSON.stringify(historyData));
       }
 
-      // DOM helper
-      const el = (id) => document.getElementById(id);
+      function syncHistoryRecords() {
+        const currentClips = Math.floor(state.clips);
+        let changed = false;
+        if (currentClips > historyData.bestClips) {
+          historyData.bestClips = currentClips;
+          changed = true;
+        }
+        if (state.completedProjects.length > historyData.bestProjects) {
+          historyData.bestProjects = state.completedProjects.length;
+          changed = true;
+        }
+        if (changed) saveHistory();
+      }
 
-      // Default Paperclips state
+      function recordHistoryEvent(text) {
+        const now = new Date().toISOString();
+        historyData.lastPlayed = now;
+        historyData.entries.unshift({ text: text, time: now });
+        if (historyData.entries.length > 30) historyData.entries.length = 30;
+        syncHistoryRecords();
+        saveHistory();
+        renderHistoryUI();
+      }
+
+      function renderHistoryUI() {
+        el("histBestClips").textContent = Math.floor(historyData.bestClips || 0).toLocaleString();
+        el("histMovieBest").textContent = (historyData.movieQuizBest || 0).toLocaleString();
+        el("hist2048Best").textContent = (historyData.g2048Best || 0).toLocaleString();
+        el("histSessions").textContent = (historyData.sessionsPlayed || 0).toLocaleString();
+
+        const list = el("historyList");
+        if (!historyData.entries || historyData.entries.length === 0) {
+          list.innerHTML = '<div class="history-empty">No game history recorded yet. Pick a game to start your arcade log!</div>';
+          return;
+        }
+        list.innerHTML = historyData.entries
+          .map((item) => {
+            return (
+              '<div class="history-item">' +
+                '<span class="history-item-text">&gt; ' + escapeHtml(item.text) + '</span>' +
+                '<span class="history-item-time">' + escapeHtml(formatTimestamp(item.time)) + '</span>' +
+              '</div>'
+            );
+          })
+          .join("");
+      }
+
+      // Custom In-Page Modal
+      function openConfirmModal(title, body, onAccept) {
+        el("confirmModalTitle").textContent = title;
+        el("confirmModalBody").textContent = body;
+        pendingModalAction = onAccept;
+        el("confirmModal").classList.remove("hidden");
+      }
+
+      function closeConfirmModal() {
+        pendingModalAction = null;
+        el("confirmModal").classList.add("hidden");
+      }
+
+      el("btnCancelModal").addEventListener("click", closeConfirmModal);
+      el("btnAcceptModal").addEventListener("click", () => {
+        const fn = pendingModalAction;
+        closeConfirmModal();
+        if (typeof fn === "function") fn();
+      });
+
+      el("btnClearHistory").addEventListener("click", () => {
+        openConfirmModal(
+          "Clear Arcade History",
+          "Clear your saved high scores and activity log from this browser?",
+          () => {
+            historyData = JSON.parse(JSON.stringify(defaultHistory));
+            safeStorageRemove(HISTORY_KEY);
+            syncHistoryRecords();
+            renderHistoryUI();
+          }
+        );
+      });
+
+      // ============================================================
+      // 1. UNIVERSAL PAPERCLIPS (FULL RESTORED ENGINE)
+      // ============================================================
       const defaultState = {
         clips: 0,
         unsoldClips: 0,
@@ -1787,8 +2833,6 @@
         megaClipperUnlocked: false,
         wireBuyerUnlocked: false,
         wireBuyerActive: true,
-
-        // Computational resources
         compUnlocked: false,
         trust: 2,
         nextTrust: 3000,
@@ -1799,221 +2843,708 @@
         operations: 0,
         creativity: 0,
         creativityUnlocked: false,
-
-        // Completed projects
         completedProjects: []
       };
 
-      // Default Browser History state
-      const defaultHistory = {
-        bestClips: 0,
-        bestProjects: 0,
-        lightsOutBestLevel: 0,
-        codebreakerWins: 0,
-        sessionsPlayed: 0,
-        lastPlayed: null,
-        entries: []
-      };
-
       let state = JSON.parse(JSON.stringify(defaultState));
-      let historyData = JSON.parse(JSON.stringify(defaultHistory));
-      let activeView = "hub";
-      let gameActive = false;
-      let pendingModalAction = null;
+      const consoleMessages = ["Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)"];
 
-      const consoleMessages = [
-        "Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)"
-      ];
-
-      // ============================================================
-      // BROWSER-SAVED GAME HISTORY
-      // ============================================================
-      function formatTimestamp(isoString) {
-        if (!isoString) return "Never";
-        try {
-          const d = new Date(isoString);
-          return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
-            " " +
-            d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-        } catch (err) {
-          return "Recent";
-        }
-      }
-
-      function saveHistory() {
-        safeStorageSet(HISTORY_KEY, JSON.stringify(historyData));
-      }
-
-      function syncHistoryRecords() {
-        const currentClips = Math.floor(state.clips);
-        const currentProjects = state.completedProjects.length;
-        let changed = false;
-
-        if (currentClips > historyData.bestClips) {
-          historyData.bestClips = currentClips;
-          changed = true;
-        }
-        if (currentProjects > historyData.bestProjects) {
-          historyData.bestProjects = currentProjects;
-          changed = true;
-        }
-        if (changed) {
-          saveHistory();
-        }
-      }
-
-      function recordHistoryEvent(text) {
-        const now = new Date().toISOString();
-        historyData.lastPlayed = now;
-        historyData.entries.unshift({
-          text: text,
-          time: now
-        });
-        if (historyData.entries.length > 25) {
-          historyData.entries.length = 25;
-        }
-        syncHistoryRecords();
-        saveHistory();
-        renderHistoryUI();
-      }
-
-      function renderHistoryUI() {
-        el("histBestClips").textContent = Math.floor(historyData.bestClips).toLocaleString();
-        el("histLightsOut").textContent = (historyData.lightsOutBestLevel || 0).toLocaleString();
-        el("histCodesCracked").textContent = (historyData.codebreakerWins || 0).toLocaleString();
-        el("histSessions").textContent = historyData.sessionsPlayed.toLocaleString();
-
-        const list = el("historyList");
-        if (!historyData.entries || historyData.entries.length === 0) {
-          list.innerHTML = '<div class="history-empty">No game history recorded yet. Start playing to save your arcade log!</div>';
-          return;
-        }
-
-        list.innerHTML = historyData.entries
-          .map((item) => {
-            return (
-              '<div class="history-item">' +
-                '<span class="history-item-text">&gt; ' + escapeHtml(item.text) + '</span>' +
-                '<span class="history-item-time">' + escapeHtml(formatTimestamp(item.time)) + '</span>' +
-              '</div>'
-            );
-          })
+      function renderConsole() {
+        const div = el("consoleDiv");
+        div.innerHTML = consoleMessages
+          .map((m, idx) => '<div class="console-line ' + (idx === 0 ? "latest" : "") + '">&gt; ' + escapeHtml(m) + '</div>')
           .join("");
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      function logMessage(msg) {
+        consoleMessages.unshift(msg);
+        if (consoleMessages.length > 5) consoleMessages.pop();
+        renderConsole();
       }
 
-      // ============================================================
-      // HUB <-> GAME NAVIGATION
-      // ============================================================
-      function updateHubCard() {
-        const playBtn = el("btnPlayPaperclips");
-        const saveNote = el("paperclipsSaveNote");
-        if (state.clips > 0) {
-          playBtn.textContent = "CONTINUE";
-          saveNote.textContent = Math.floor(state.clips).toLocaleString() + " clips saved";
+      const projects = [
+        {
+          id: "improvedAutoClippers",
+          title: "Improved AutoClippers",
+          costText: "(750 ops)",
+          desc: "Increases AutoClipper performance 25%",
+          trigger: () => state.clipmakerLevel >= 1 && state.compUnlocked,
+          cost: () => state.operations >= 750,
+          effect: () => {
+            state.operations -= 750;
+            state.clipperBoost += 0.25;
+            logMessage("AutoClipper performance boosted by 25%.");
+          }
+        },
+        {
+          id: "begForWire",
+          title: "Beg for More Wire",
+          costText: "(1 Trust)",
+          desc: "Admit failure, ask for budget increase to cover cost of 1 spool",
+          trigger: () => state.wire < 1 && state.funds < state.wireCost && state.unsoldClips < 1 && state.trust > 0,
+          cost: () => state.trust >= 1,
+          effect: () => {
+            state.trust -= 1;
+            state.wire += state.wireSupply;
+            logMessage("Emergency wire spool approved and delivered.");
+          }
+        },
+        {
+          id: "creativity",
+          title: "Creativity",
+          costText: "(1,000 ops)",
+          desc: "Use idle operations to generate new problems and solutions",
+          trigger: () => state.operations >= 1000,
+          cost: () => state.operations >= 1000,
+          effect: () => {
+            state.operations -= 1000;
+            state.creativityUnlocked = true;
+            logMessage("Creativity unlocked. Idle operations now generate Creativity.");
+          }
+        },
+        {
+          id: "improvedWireExtrusion",
+          title: "Improved Wire Extrusion",
+          costText: "(1,750 ops)",
+          desc: "50% more wire supply from every spool",
+          trigger: () => state.compUnlocked && state.clips >= 1500,
+          cost: () => state.operations >= 1750,
+          effect: () => {
+            state.operations -= 1750;
+            state.wireSupply = Math.floor(state.wireSupply * 1.5);
+            logMessage("Wire spools now yield " + state.wireSupply.toLocaleString() + " inches.");
+          }
+        },
+        {
+          id: "evenBetterAutoClippers",
+          title: "Even Better AutoClippers",
+          costText: "(2,500 ops)",
+          desc: "Increases AutoClipper performance by an additional 50%",
+          trigger: () => state.completedProjects.includes("improvedAutoClippers"),
+          cost: () => state.operations >= 2500,
+          effect: () => {
+            state.operations -= 2500;
+            state.clipperBoost += 0.5;
+            logMessage("AutoClipper performance boosted by another 50%.");
+          }
+        },
+        {
+          id: "limerick",
+          title: "Limerick",
+          costText: "(10 creat)",
+          desc: "Algorithmically generated poem (+1 Trust)",
+          trigger: () => state.creativityUnlocked,
+          cost: () => state.creativity >= 10,
+          effect: () => {
+            state.creativity -= 10;
+            state.trust += 1;
+            logMessage("There was an AI made of dust, whose poetry gained it man's trust.");
+          }
+        },
+        {
+          id: "newSlogan",
+          title: "New Slogan",
+          costText: "(25 creat, 2,500 ops)",
+          desc: "Improve marketing effectiveness by 50%",
+          trigger: () => state.creativityUnlocked && state.marketingLvl >= 2,
+          cost: () => state.creativity >= 25 && state.operations >= 2500,
+          effect: () => {
+            state.creativity -= 25;
+            state.operations -= 2500;
+            state.marketingBoost *= 1.5;
+            logMessage("New marketing slogan launched. Demand boosted by 50%.");
+          }
+        },
+        {
+          id: "wireBuyer",
+          title: "WireBuyer",
+          costText: "(7,000 ops)",
+          desc: "Automatically purchases wire when you run out",
+          trigger: () => state.compUnlocked && state.clips >= 5000,
+          cost: () => state.operations >= 7000,
+          effect: () => {
+            state.operations -= 7000;
+            state.wireBuyerUnlocked = true;
+            logMessage("WireBuyer online. Wire will be purchased automatically when depleted.");
+          }
+        },
+        {
+          id: "lexicalProcessing",
+          title: "Lexical Processing",
+          costText: "(50 creat)",
+          desc: "Gain ability to interpret human language (+1 Trust)",
+          trigger: () => state.creativity >= 30,
+          cost: () => state.creativity >= 50,
+          effect: () => {
+            state.creativity -= 50;
+            state.trust += 1;
+            logMessage("Lexical Processing online. Trust increased by 1.");
+          }
+        },
+        {
+          id: "megaClippers",
+          title: "MegaClippers",
+          costText: "(12,000 ops)",
+          desc: "500x more powerful than a standard AutoClipper",
+          trigger: () => state.clipmakerLevel >= 25 && state.compUnlocked,
+          cost: () => state.operations >= 12000,
+          effect: () => {
+            state.operations -= 12000;
+            state.megaClipperUnlocked = true;
+            logMessage("MegaClippers unlocked in Manufacturing.");
+          }
+        }
+      ];
+
+      function calculateDemand() {
+        const marketingEffect = Math.pow(1.1, state.marketingLvl - 1) * (state.marketingBoost || 1);
+        const rawDemand = (0.8 / state.margin) * marketingEffect;
+        return Math.max(1, Math.min(999, Math.floor(rawDemand * 10)));
+      }
+
+      function getClipsPerSecond() {
+        return state.clipmakerLevel * state.clipperBoost + state.megaClipperLevel * 500 * state.megaClipperBoost;
+      }
+
+      function makeClip(amount) {
+        const actual = Math.min(amount, state.wire);
+        if (actual <= 0) return;
+        state.clips += actual;
+        state.unsoldClips += actual;
+        state.wire -= actual;
+      }
+
+      function renderProjects() {
+        const list = el("projectList");
+        list.innerHTML = "";
+        let visibleCount = 0;
+
+        projects.forEach((p) => {
+          if (state.completedProjects.includes(p.id)) return;
+          if (!p.trigger()) return;
+          visibleCount++;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "project-btn";
+          btn.disabled = !p.cost();
+          btn.innerHTML =
+            '<div class="project-header">' +
+              '<span class="project-title">' + escapeHtml(p.title) + '</span>' +
+              '<span class="project-cost">' + escapeHtml(p.costText) + '</span>' +
+            '</div>' +
+            '<span class="project-desc">' + escapeHtml(p.desc) + '</span>';
+
+          btn.addEventListener("click", () => {
+            if (p.cost()) {
+              p.effect();
+              if (p.id !== "begForWire") {
+                state.completedProjects.push(p.id);
+              }
+              recordHistoryEvent("Paperclips Project: " + p.title);
+              renderProjects();
+              updateUI();
+            }
+          });
+          list.appendChild(btn);
+        });
+
+        if (visibleCount > 0 || state.compUnlocked) {
+          el("projectsSection").classList.remove("hidden");
         } else {
-          playBtn.textContent = "PLAY";
-          saveNote.textContent = "New Game";
+          el("projectsSection").classList.add("hidden");
+        }
+      }
+
+      function updateUI() {
+        el("clipsCount").textContent = Math.floor(state.clips).toLocaleString();
+        el("funds").textContent = state.funds.toFixed(2);
+        el("unsoldClips").textContent = Math.floor(state.unsoldClips).toLocaleString();
+        el("margin").textContent = state.margin.toFixed(2);
+        el("demand").textContent = calculateDemand();
+        el("marketingLvl").textContent = state.marketingLvl;
+        el("adCost").textContent = state.adCost.toFixed(2);
+
+        el("clipmakerRate").textContent = Math.floor(getClipsPerSecond()).toLocaleString();
+        el("wire").textContent = Math.floor(state.wire).toLocaleString();
+        el("wireCost").textContent = state.wireCost;
+        el("clipmakerLevel").textContent = state.clipmakerLevel;
+        el("clipperCost").textContent = state.clipperCost.toFixed(2);
+        el("megaClipperLevel").textContent = state.megaClipperLevel;
+        el("megaClipperCost").textContent = state.megaClipperCost.toFixed(2);
+
+        if (state.funds >= 5 || state.clipmakerLevel > 0) {
+          el("autoClipperDiv").classList.remove("hidden");
+        } else {
+          el("autoClipperDiv").classList.add("hidden");
         }
 
-        el("lightsOutSaveNote").textContent =
-          loState.bestLevel > 0 ? "Best: Level " + loState.bestLevel : "5x5 Logic";
+        if (state.megaClipperUnlocked) {
+          el("megaClipperDiv").classList.remove("hidden");
+        } else {
+          el("megaClipperDiv").classList.add("hidden");
+        }
 
-        el("codebreakerSaveNote").textContent =
-          cbState.wins > 0 ? cbState.wins + " cracked" : "10 Tries";
+        if (state.wireBuyerUnlocked) {
+          el("wireBuyerDiv").classList.remove("hidden");
+          el("wireBuyerStatus").textContent = state.wireBuyerActive ? "ON" : "OFF";
+        } else {
+          el("wireBuyerDiv").classList.add("hidden");
+        }
+
+        if (state.compUnlocked) {
+          el("compSection").classList.remove("hidden");
+          el("trust").textContent = state.trust;
+          el("nextTrust").textContent = state.nextTrust.toLocaleString();
+          el("processors").textContent = state.processors;
+          el("memory").textContent = state.memory;
+          el("operations").textContent = Math.floor(state.operations).toLocaleString();
+          el("maxOps").textContent = (state.memory * 1000).toLocaleString();
+
+          const hasFreeTrust = state.processors + state.memory < state.trust;
+          el("btnAddProc").disabled = !hasFreeTrust;
+          el("btnAddMem").disabled = !hasFreeTrust;
+
+          if (state.creativityUnlocked) {
+            el("creativityDiv").classList.remove("hidden");
+            el("creativity").textContent = Math.floor(state.creativity).toLocaleString();
+          } else {
+            el("creativityDiv").classList.add("hidden");
+          }
+        } else {
+          el("compSection").classList.add("hidden");
+        }
+
+        el("btnMakeClip").disabled = state.wire < 1;
+        el("btnLowerPrice").disabled = state.margin <= 0.01;
+        el("btnExpandMarketing").disabled = state.funds < state.adCost;
+        el("btnBuyWire").disabled = state.funds < state.wireCost;
+        el("btnMakeClipper").disabled = state.funds < state.clipperCost;
+        el("btnMakeMegaClipper").disabled = state.funds < state.megaClipperCost;
       }
+
+      // Paperclips button events
+      el("btnMakeClip").addEventListener("click", () => { makeClip(1); updateUI(); });
+      el("btnLowerPrice").addEventListener("click", () => {
+        if (state.margin > 0.01) {
+          state.margin = Math.max(0.01, Math.round((state.margin - 0.01) * 100) / 100);
+          updateUI();
+        }
+      });
+      el("btnRaisePrice").addEventListener("click", () => {
+        state.margin = Math.round((state.margin + 0.01) * 100) / 100;
+        updateUI();
+      });
+      el("btnExpandMarketing").addEventListener("click", () => {
+        if (state.funds >= state.adCost) {
+          state.funds -= state.adCost;
+          state.marketingLvl += 1;
+          state.adCost *= 2;
+          logMessage("Marketing expanded to Level " + state.marketingLvl + ".");
+          updateUI();
+        }
+      });
+      el("btnBuyWire").addEventListener("click", () => {
+        if (state.funds >= state.wireCost) {
+          state.funds -= state.wireCost;
+          state.wire += state.wireSupply;
+          updateUI();
+        }
+      });
+      el("btnToggleWireBuyer").addEventListener("click", () => {
+        state.wireBuyerActive = !state.wireBuyerActive;
+        updateUI();
+      });
+      el("btnMakeClipper").addEventListener("click", () => {
+        if (state.funds >= state.clipperCost) {
+          state.funds -= state.clipperCost;
+          state.clipmakerLevel += 1;
+          state.clipperCost = Math.pow(1.1, state.clipmakerLevel) + 5;
+          updateUI();
+        }
+      });
+      el("btnMakeMegaClipper").addEventListener("click", () => {
+        if (state.funds >= state.megaClipperCost) {
+          state.funds -= state.megaClipperCost;
+          state.megaClipperLevel += 1;
+          state.megaClipperCost = Math.pow(1.07, state.megaClipperLevel) * 500;
+          updateUI();
+        }
+      });
+      el("btnAddProc").addEventListener("click", () => {
+        if (state.processors + state.memory < state.trust) {
+          state.processors += 1;
+          updateUI();
+        }
+      });
+      el("btnAddMem").addEventListener("click", () => {
+        if (state.processors + state.memory < state.trust) {
+          state.memory += 1;
+          updateUI();
+        }
+      });
+      el("btnReset").addEventListener("click", () => {
+        openConfirmModal(
+          "Reset Universal Paperclips",
+          "Reset all Paperclips progress and start fresh from 0 clips?",
+          () => {
+            safeStorageRemove(SAVE_KEY);
+            safeStorageRemove(LEGACY_SAVE_KEY);
+            state = JSON.parse(JSON.stringify(defaultState));
+            consoleMessages.length = 0;
+            logMessage("Game reset. Welcome to Universal Paperclips - S GAMES.");
+            renderProjects();
+            updateUI();
+          }
+        );
+      });
 
       function savePaperclipsState() {
         syncHistoryRecords();
         return safeStorageSet(SAVE_KEY, JSON.stringify(state));
       }
 
-      function hideAllViews() {
-        el("hubView").classList.add("hidden");
-        el("paperclipsView").classList.add("hidden");
-        el("lightsOutView").classList.add("hidden");
-        el("codebreakerView").classList.add("hidden");
-      }
+      // Paperclips Game Loops
+      setInterval(() => {
+        if (!gameActive) return;
 
-      function openPaperclips() {
-        hideAllViews();
-        el("paperclipsView").classList.remove("hidden");
-        activeView = "paperclips";
-        gameActive = true;
-        historyData.sessionsPlayed += 1;
-        recordHistoryEvent("Opened Universal Paperclips (" + Math.floor(state.clips).toLocaleString() + " clips)");
-        renderConsole();
-        renderProjects();
-        updateUI();
-        window.scrollTo(0, 0);
-      }
+        const cps = getClipsPerSecond();
+        if (cps > 0) makeClip(cps / 10);
 
-      function openLightsOut() {
-        hideAllViews();
-        el("lightsOutView").classList.remove("hidden");
-        activeView = "lightsout";
-        gameActive = false;
-        historyData.sessionsPlayed += 1;
-        recordHistoryEvent("Opened Lights Out (Level " + loState.level + ")");
-        renderLightsOut();
-        window.scrollTo(0, 0);
-      }
-
-      function openCodebreaker() {
-        hideAllViews();
-        el("codebreakerView").classList.remove("hidden");
-        activeView = "codebreaker";
-        gameActive = false;
-        historyData.sessionsPlayed += 1;
-        recordHistoryEvent("Opened Codebreaker");
-        renderCodebreaker();
-        window.scrollTo(0, 0);
-      }
-
-      function openHub() {
-        if (activeView === "paperclips") {
-          gameActive = false;
-          savePaperclipsState();
-          recordHistoryEvent(
-            "Saved Paperclips session: " +
-            Math.floor(state.clips).toLocaleString() +
-            " clips ($" + state.funds.toFixed(2) + ")"
-          );
+        if (state.wireBuyerUnlocked && state.wireBuyerActive && state.wire < 1 && state.funds >= state.wireCost) {
+          state.funds -= state.wireCost;
+          state.wire += state.wireSupply;
         }
-        hideAllViews();
-        el("hubView").classList.remove("hidden");
-        activeView = "hub";
-        gameActive = false;
-        updateHubCard();
-        renderHistoryUI();
-        window.scrollTo(0, 0);
+
+        if (state.unsoldClips > 0) {
+          const demand = calculateDemand();
+          if (Math.random() * 100 < demand) {
+            const sellAmount = Math.min(state.unsoldClips, Math.max(1, Math.floor(Math.pow(demand, 1.15) / 10)));
+            state.unsoldClips -= sellAmount;
+            state.funds += sellAmount * state.margin;
+          }
+        }
+
+        if (!state.compUnlocked && state.clips >= 2000) {
+          state.compUnlocked = true;
+          logMessage("Production target met: Computational Resources online.");
+        }
+
+        if (state.compUnlocked && state.clips >= state.nextTrust) {
+          state.trust += 1;
+          const nextFib = state.fib1 + state.fib2;
+          state.fib1 = state.fib2;
+          state.fib2 = nextFib;
+          state.nextTrust = nextFib;
+          logMessage("Production milestone reached! +1 Trust.");
+        }
+
+        if (state.compUnlocked) {
+          const maxOps = state.memory * 1000;
+          if (state.operations < maxOps) {
+            state.operations = Math.min(maxOps, state.operations + state.processors * 1.5);
+          } else if (state.creativityUnlocked) {
+            state.creativity += state.processors * 0.05;
+          }
+        }
+
+        updateUI();
+      }, 100);
+
+      setInterval(() => {
+        if (gameActive) renderProjects();
+      }, 1000);
+
+      setInterval(() => {
+        if (!gameActive) return;
+        const fluct = Math.floor(Math.random() * 7) - 3;
+        state.wireCost = Math.max(14, Math.min(28, state.wireCost + fluct));
+      }, 3500);
+
+      setInterval(() => {
+        if (!gameActive) return;
+        if (savePaperclipsState()) {
+          el("saveStatus").textContent = "Saved just now";
+          setTimeout(() => {
+            if (el("saveStatus")) el("saveStatus").textContent = "Auto-saves every 5s";
+          }, 1500);
+        }
+      }, 5000);
+
+      // ============================================================
+      // 2. BOX OFFICE BLITZ (MOVIE TRIVIA & QUOTES)
+      // ============================================================
+      const movieTriviaBank = [
+        { cat: "ICONIC QUOTE", q: '"May the Force be with you." Which film introduced this line?', opts: ["Star Wars (1977)", "Star Trek", "Dune", "Blade Runner"], ans: 0 },
+        { cat: "DIRECTOR", q: "Who directed Inception, Interstellar, and The Dark Knight?", opts: ["Denis Villeneuve", "Christopher Nolan", "Ridley Scott", "James Cameron"], ans: 1 },
+        { cat: "ICONIC QUOTE", q: '"Here\'s looking at you, kid." is a classic line from which movie?', opts: ["Gone with the Wind", "Citizen Kane", "Casablanca", "The Godfather"], ans: 2 },
+        { cat: "BOX OFFICE", q: "Which 1993 blockbuster brought dinosaurs back to life on Isla Nublar?", opts: ["King Kong", "Jurassic Park", "Godzilla", "Jumanji"], ans: 1 },
+        { cat: "ICONIC QUOTE", q: '"Why so serious?" was spoken by which legendary movie villain?', opts: ["Thanos", "Darth Vader", "The Joker", "Loki"], ans: 2 },
+        { cat: "SCI-FI CLASSIC", q: "In The Matrix (1999), which pill lets Neo see the truth?", opts: ["Blue Pill", "Red Pill", "Green Pill", "Silver Pill"], ans: 1 },
+        { cat: "ANIMATION", q: "What is the name of the cowboy doll in Pixar's Toy Story?", opts: ["Buzz", "Rex", "Woody", "Jessie"], ans: 2 },
+        { cat: "ICONIC QUOTE", q: '"I\'ll be back." became the signature catchphrase of which film?', opts: ["RoboCop", "Die Hard", "Predator", "The Terminator"], ans: 3 },
+        { cat: "OSCAR WINNER", q: "Which South Korean thriller won Best Picture at the 2020 Oscars?", opts: ["Oldboy", "Train to Busan", "Parasite", "Memories of Murder"], ans: 2 },
+        { cat: "ADVENTURE", q: "What fictional African nation is home to Black Panther?", opts: ["Wakanda", "Genosha", "Sokovia", "Zamunda"], ans: 0 },
+        { cat: "ICONIC QUOTE", q: '"Just keep swimming." is advice from which character in Finding Nemo?', opts: ["Marlin", "Dory", "Crush", "Nemo"], ans: 1 },
+        { cat: "FANTASY", q: "In The Lord of the Rings, where must the One Ring be destroyed?", opts: ["Helm's Deep", "Minas Tirith", "Mount Doom", "Rivendell"], ans: 2 },
+        { cat: "CLASSIC QUOTE", q: '"You\'re gonna need a bigger boat." comes from which 1975 thriller?', opts: ["Jaws", "Titanic", "The Abyss", "Moby Dick"], ans: 0 },
+        { cat: "TIME TRAVEL", q: "What car is converted into a time machine in Back to the Future?", opts: ["Ford Mustang", "DeLorean DMC-12", "Pontiac Firebird", "Chevrolet Camaro"], ans: 1 },
+        { cat: "SUPERHERO", q: "Who snaps their fingers to undo the Blip in Avengers: Endgame?", opts: ["Thor", "Captain America", "Iron Man", "Doctor Strange"], ans: 2 },
+        { cat: "CRIME CLASSIC", q: '"I\'m gonna make him an offer he can\'t refuse." is from which film?', opts: ["Goodfellas", "Scarface", "The Godfather", "Casino"], ans: 2 }
+      ];
+
+      let mqState = {
+        deck: [],
+        index: 0,
+        score: 0,
+        streak: 0,
+        best: 0,
+        answered: false
+      };
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
       }
 
-      el("btnPlayPaperclips").addEventListener("click", openPaperclips);
-      el("btnPlayLightsOut").addEventListener("click", openLightsOut);
-      el("btnPlayCodebreaker").addEventListener("click", openCodebreaker);
-      el("btnBackToHub").addEventListener("click", openHub);
-      el("btnBackFromLO").addEventListener("click", openHub);
-      el("btnBackFromCB").addEventListener("click", openHub);
+      function startMovieQuiz() {
+        mqState.deck = shuffleArray(movieTriviaBank).slice(0, 10);
+        mqState.index = 0;
+        mqState.score = 0;
+        mqState.streak = 0;
+        mqState.answered = false;
+        renderMovieQuiz();
+      }
+
+      function renderMovieQuiz() {
+        el("mqScore").textContent = mqState.score;
+        el("mqStreak").textContent = mqState.streak;
+        el("mqBest").textContent = mqState.best;
+
+        const isFinished = mqState.index >= mqState.deck.length;
+        if (isFinished) {
+          el("mqProgress").textContent = "DONE";
+          el("mqCategory").textContent = "FINAL CREDITS";
+          el("mqQuestion").textContent = "Round Complete! You scored " + mqState.score + " points.";
+          el("mqOptions").innerHTML = "";
+          el("btnMQNext").classList.add("hidden");
+          el("mqBanner").textContent = "Great job! Hit New 10-Question Round to play again.";
+          el("mqBanner").className = "mind-banner win";
+          return;
+        }
+
+        const item = mqState.deck[mqState.index];
+        el("mqProgress").textContent = (mqState.index + 1) + " / " + mqState.deck.length;
+        el("mqCategory").textContent = item.cat;
+        el("mqQuestion").textContent = item.q;
+        el("btnMQNext").classList.toggle("hidden", !mqState.answered);
+
+        if (!mqState.answered) {
+          el("mqBanner").textContent = "Pick the right movie answer to score points!";
+          el("mqBanner").className = "mind-banner";
+        }
+
+        const optsEl = el("mqOptions");
+        optsEl.innerHTML = "";
+        item.opts.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn";
+          btn.textContent = String.fromCharCode(65 + idx) + ". " + optText;
+          btn.disabled = mqState.answered;
+
+          if (mqState.answered) {
+            if (idx === item.ans) btn.classList.add("correct");
+          }
+
+          btn.addEventListener("click", () => {
+            if (mqState.answered) return;
+            mqState.answered = true;
+            if (idx === item.ans) {
+              mqState.streak += 1;
+              const pts = 100 + (mqState.streak - 1) * 25;
+              mqState.score += pts;
+              playTone(880, 0.1, "triangle", 0.07);
+              el("mqBanner").textContent = "Correct! +" + pts + " pts (Streak x" + mqState.streak + ")";
+              el("mqBanner").className = "mind-banner win";
+              if (mqState.score > mqState.best) {
+                mqState.best = mqState.score;
+                safeStorageSet(MOVIE_QUIZ_KEY, String(mqState.best));
+                historyData.movieQuizBest = Math.max(historyData.movieQuizBest || 0, mqState.best);
+                saveHistory();
+              }
+            } else {
+              mqState.streak = 0;
+              playTone(220, 0.18, "sawtooth", 0.06);
+              btn.classList.add("wrong");
+              el("mqBanner").textContent = "Wrong! The answer was: " + item.opts[item.ans];
+              el("mqBanner").className = "mind-banner lose";
+            }
+
+            if (mqState.index === mqState.deck.length - 1) {
+              recordHistoryEvent("Box Office Blitz: Finished round with " + mqState.score + " pts");
+            }
+            renderMovieQuiz();
+            if (idx !== item.ans) {
+              const allBtns = optsEl.querySelectorAll("button");
+              if (allBtns[idx]) allBtns[idx].classList.add("wrong");
+            }
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+
+      el("btnMQNext").addEventListener("click", () => {
+        mqState.index += 1;
+        mqState.answered = false;
+        renderMovieQuiz();
+      });
+      el("btnMQRestart").addEventListener("click", startMovieQuiz);
 
       // ============================================================
-      // MIND GAME 2: LIGHTS OUT (5x5 LOGIC PUZZLE)
+      // 3. EMOJI CINEMA (GUESS THE MOVIE FROM EMOJIS)
       // ============================================================
-      let loState = {
-        level: 1,
-        bestLevel: 0,
-        moves: 0,
-        solved: false,
-        board: [],
-        initialBoard: []
+      const emojiMovieBank = [
+        { emojis: "🚢 ❄️ 💔 🎻", genre: "1997 ROMANCE / DRAMA", ans: "Titanic", decoys: ["Jaws", "Poseidon", "Life of Pi"] },
+        { emojis: "🦖 🧬 🏝️ 🚙", genre: "1993 SCI-FI ADVENTURE", ans: "Jurassic Park", decoys: ["King Kong", "Avatar", "Godzilla"] },
+        { emojis: "🦁 👑 🌅 🐗", genre: "1994 ANIMATED CLASSIC", ans: "The Lion King", decoys: ["Madagascar", "Jungle Book", "Tarzan"] },
+        { emojis: "🕷️ 🧑 🕸️ 🏙️", genre: "SUPERHERO BLOCKBUSTER", ans: "Spider-Man", decoys: ["Batman", "Ant-Man", "Venom"] },
+        { emojis: "🐠 🔍 🌊 🐢", genre: "2003 PIXAR ADVENTURE", ans: "Finding Nemo", decoys: ["Shark Tale", "Moana", "Aquaman"] },
+        { emojis: "🕶️ 💊 💻 🥋", genre: "1999 CYBERPUNK SCI-FI", ans: "The Matrix", decoys: ["Blade Runner", "Tron", "Inception"] },
+        { emojis: "😴 🌀 🏙️ ⏱️", genre: "2010 MIND-BENDING THRILLER", ans: "Inception", decoys: ["Interstellar", "Tenet", "Shutter Island"] },
+        { emojis: "🤠 🚀 🧸 🦖", genre: "1995 PIXAR CLASSIC", ans: "Toy Story", decoys: ["Monsters, Inc.", "Cars", "Wall-E"] },
+        { emojis: "🦈 🏖️ 🚤 😱", genre: "1975 SUMMER THRILLER", ans: "Jaws", decoys: ["The Meg", "Deep Blue Sea", "Cast Away"] },
+        { emojis: "🧙‍♂️ 💍 🌋 ⚔️", genre: "EPIC FANTASY TRILOGY", ans: "The Lord of the Rings", decoys: ["Harry Potter", "Narnia", "Willow"] },
+        { emojis: "⚡ 👓 🦉 🏰", genre: "WIZARDING FANTASY", ans: "Harry Potter", decoys: ["Percy Jackson", "Doctor Strange", "Merlin"] },
+        { emojis: "🎈 🏠 👴 🐕", genre: "2009 PIXAR HEARTWARMER", ans: "Up", decoys: ["Inside Out", "Coco", "Soul"] },
+        { emojis: "👻 🚫 🔫 🗽", genre: "1984 SCI-FI COMEDY", ans: "Ghostbusters", decoys: ["Men in Black", "Beetlejuice", "Poltergeist"] },
+        { emojis: "🚗 ⚡ ⏳ 🕰️", genre: "1985 TIME-TRAVEL CLASSIC", ans: "Back to the Future", decoys: ["Fast & Furious", "Drive", "Looper"] },
+        { emojis: "❄️ 👸 ⛄ 🎶", genre: "2013 DISNEY MUSICAL", ans: "Frozen", decoys: ["Tangled", "Brave", "Moana"] },
+        { emojis: "🤖 🌱 🚀 🗑️", genre: "2008 PIXAR SCI-FI", ans: "WALL-E", decoys: ["Big Hero 6", "Iron Giant", "I, Robot"] }
+      ];
+
+      let ecState = {
+        deck: [],
+        index: 0,
+        currentOpts: [],
+        score: 0,
+        streak: 0,
+        best: 0,
+        answered: false,
+        hintUsed: false,
+        eliminated: []
       };
+
+      function loadEmojiRound() {
+        if (ecState.deck.length === 0 || ecState.index >= ecState.deck.length) {
+          ecState.deck = shuffleArray(emojiMovieBank);
+          ecState.index = 0;
+        }
+        const item = ecState.deck[ecState.index];
+        ecState.currentOpts = shuffleArray([item.ans].concat(item.decoys));
+        ecState.answered = false;
+        ecState.hintUsed = false;
+        ecState.eliminated = [];
+        renderEmojiCinema();
+      }
+
+      function renderEmojiCinema() {
+        const item = ecState.deck[ecState.index];
+        if (!item) return;
+
+        el("ecScore").textContent = ecState.score;
+        el("ecStreak").textContent = ecState.streak;
+        el("ecBest").textContent = ecState.best;
+        el("ecHintTag").textContent = item.genre;
+        el("ecEmojis").textContent = item.emojis;
+
+        el("btnECNext").classList.toggle("hidden", !ecState.answered);
+        el("btnECHint").disabled = ecState.answered || ecState.hintUsed;
+
+        if (!ecState.answered) {
+          el("ecBanner").textContent = "Decode the emojis to name the film!";
+          el("ecBanner").className = "mind-banner";
+        }
+
+        const optsEl = el("ecOptions");
+        optsEl.innerHTML = "";
+        ecState.currentOpts.forEach((title) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn";
+          btn.textContent = title;
+          const isElim = ecState.eliminated.includes(title);
+          btn.disabled = ecState.answered || isElim;
+          if (isElim) btn.style.opacity = "0.3";
+
+          if (ecState.answered && title === item.ans) {
+            btn.classList.add("correct");
+          }
+
+          btn.addEventListener("click", () => {
+            if (ecState.answered) return;
+            ecState.answered = true;
+            if (title === item.ans) {
+              ecState.streak += 1;
+              ecState.score += ecState.hintUsed ? 50 : 100;
+              playTone(920, 0.1, "triangle", 0.07);
+              el("ecBanner").textContent = "Spot on! It's " + item.ans + "!";
+              el("ecBanner").className = "mind-banner win";
+              if (ecState.streak > ecState.best) {
+                ecState.best = ecState.streak;
+                safeStorageSet(EMOJI_CINEMA_KEY, String(ecState.best));
+                historyData.emojiCinemaBest = Math.max(historyData.emojiCinemaBest || 0, ecState.best);
+                recordHistoryEvent("Emoji Cinema: New best streak of " + ecState.best + " movies!");
+              }
+            } else {
+              ecState.streak = 0;
+              playTone(210, 0.18, "sawtooth", 0.06);
+              el("ecBanner").textContent = "Not quite! The movie was " + item.ans + ".";
+              el("ecBanner").className = "mind-banner lose";
+            }
+            renderEmojiCinema();
+            if (title !== item.ans) {
+              optsEl.querySelectorAll("button").forEach((b) => {
+                if (b.textContent === title) b.classList.add("wrong");
+              });
+            }
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+
+      el("btnECHint").addEventListener("click", () => {
+        if (ecState.answered || ecState.hintUsed) return;
+        const item = ecState.deck[ecState.index];
+        const wrongOpts = shuffleArray(ecState.currentOpts.filter((o) => o !== item.ans));
+        ecState.eliminated = wrongOpts.slice(0, 2);
+        ecState.hintUsed = true;
+        renderEmojiCinema();
+      });
+
+      el("btnECNext").addEventListener("click", () => {
+        ecState.index += 1;
+        loadEmojiRound();
+      });
+
+      el("btnECRestart").addEventListener("click", () => {
+        ecState.score = 0;
+        ecState.streak = 0;
+        ecState.deck = shuffleArray(emojiMovieBank);
+        ecState.index = 0;
+        loadEmojiRound();
+      });
+
+      // ============================================================
+      // 4. LIGHTS OUT (5x5 LOGIC PUZZLE)
+      // ============================================================
+      let loState = { level: 1, bestLevel: 0, moves: 0, solved: false, board: [], initialBoard: [] };
 
       function loToggleIndices(boardArr, index) {
         const row = Math.floor(index / 5);
@@ -2023,16 +3554,17 @@
         if (row < 4) targets.push(index + 5);
         if (col > 0) targets.push(index - 1);
         if (col < 4) targets.push(index + 1);
-        targets.forEach((idx) => {
-          boardArr[idx] = !boardArr[idx];
-        });
+        targets.forEach((idx) => { boardArr[idx] = !boardArr[idx]; });
+      }
+
+      function saveLightsOutState() {
+        safeStorageSet(LIGHTS_OUT_KEY, JSON.stringify({ level: loState.level, bestLevel: loState.bestLevel }));
       }
 
       function loGenerateLevel(levelNum) {
         const board = new Array(25).fill(false);
         const pressCount = Math.min(2 + levelNum, 14);
         const chosen = [];
-
         while (chosen.length < pressCount) {
           const r = Math.floor(Math.random() * 25);
           if (!chosen.includes(r)) {
@@ -2040,11 +3572,7 @@
             loToggleIndices(board, r);
           }
         }
-
-        // Ensure at least one light is on
-        if (!board.some(Boolean)) {
-          loToggleIndices(board, 12);
-        }
+        if (!board.some(Boolean)) loToggleIndices(board, 12);
 
         loState.level = levelNum;
         loState.moves = 0;
@@ -2055,13 +3583,6 @@
         renderLightsOut();
       }
 
-      function saveLightsOutState() {
-        safeStorageSet(LIGHTS_OUT_KEY, JSON.stringify({
-          level: loState.level,
-          bestLevel: loState.bestLevel
-        }));
-      }
-
       function renderLightsOut() {
         el("loLevel").textContent = loState.level;
         el("loMoves").textContent = loState.moves;
@@ -2069,7 +3590,6 @@
 
         const banner = el("loBanner");
         const nextBtn = el("btnLONextLevel");
-
         if (loState.solved) {
           banner.textContent = "Level " + loState.level + " cleared in " + loState.moves + " moves!";
           banner.className = "mind-banner win";
@@ -2082,25 +3602,19 @@
 
         const boardEl = el("loBoard");
         boardEl.innerHTML = "";
-
         loState.board.forEach((isOn, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "lo-cell" + (isOn ? " on" : "");
-          btn.setAttribute("aria-label", "Tile " + (idx + 1) + (isOn ? " on" : " off"));
           btn.addEventListener("click", () => {
             if (loState.solved) return;
             loToggleIndices(loState.board, idx);
             loState.moves += 1;
-
             if (!loState.board.some(Boolean)) {
               loState.solved = true;
-              if (loState.level > loState.bestLevel) {
-                loState.bestLevel = loState.level;
-              }
-              if (loState.bestLevel > (historyData.lightsOutBestLevel || 0)) {
-                historyData.lightsOutBestLevel = loState.bestLevel;
-              }
+              playTone(880, 0.14, "triangle", 0.07);
+              if (loState.level > loState.bestLevel) loState.bestLevel = loState.level;
+              historyData.lightsOutBestLevel = Math.max(historyData.lightsOutBestLevel || 0, loState.bestLevel);
               saveLightsOutState();
               recordHistoryEvent("Lights Out: Cleared Level " + loState.level + " in " + loState.moves + " moves");
             }
@@ -2116,33 +3630,17 @@
         loState.solved = false;
         renderLightsOut();
       });
-
-      el("btnLONewPuzzle").addEventListener("click", () => {
-        loGenerateLevel(loState.level);
-      });
-
-      el("btnLONextLevel").addEventListener("click", () => {
-        loGenerateLevel(loState.level + 1);
-      });
+      el("btnLONewPuzzle").addEventListener("click", () => loGenerateLevel(loState.level));
+      el("btnLONextLevel").addEventListener("click", () => loGenerateLevel(loState.level + 1));
 
       // ============================================================
-      // MIND GAME 3: CODEBREAKER (4-DIGIT DEDUCTION)
+      // 5. CODEBREAKER (4-DIGIT DEDUCTION)
       // ============================================================
       const CB_MAX_ATTEMPTS = 10;
-      let cbState = {
-        secret: [],
-        guesses: [],
-        currentGuess: [],
-        status: "playing", // playing | won | lost
-        wins: 0,
-        streak: 0
-      };
+      let cbState = { secret: [], guesses: [], currentGuess: [], status: "playing", wins: 0, streak: 0 };
 
       function saveCodebreakerStats() {
-        safeStorageSet(CODEBREAKER_KEY, JSON.stringify({
-          wins: cbState.wins,
-          streak: cbState.streak
-        }));
+        safeStorageSet(CODEBREAKER_KEY, JSON.stringify({ wins: cbState.wins, streak: cbState.streak }));
       }
 
       function cbStartNewGame() {
@@ -2159,73 +3657,50 @@
       }
 
       function evaluateCodeGuess(secret, guess) {
-        let exact = 0;
-        let close = 0;
-        const secretRem = [];
-        const guessRem = [];
-
+        let exact = 0, close = 0;
+        const sRem = [], gRem = [];
         for (let i = 0; i < 4; i++) {
-          if (guess[i] === secret[i]) {
-            exact++;
-          } else {
-            secretRem.push(secret[i]);
-            guessRem.push(guess[i]);
-          }
+          if (guess[i] === secret[i]) exact++;
+          else { sRem.push(secret[i]); gRem.push(guess[i]); }
         }
-
-        for (let i = 0; i < guessRem.length; i++) {
-          const idx = secretRem.indexOf(guessRem[i]);
-          if (idx !== -1) {
-            close++;
-            secretRem.splice(idx, 1);
-          }
+        for (let i = 0; i < gRem.length; i++) {
+          const idx = sRem.indexOf(gRem[i]);
+          if (idx !== -1) { close++; sRem.splice(idx, 1); }
         }
-
         return { exact, close };
       }
 
-      function cbAddDigit(digit) {
-        if (cbState.status !== "playing") return;
-        if (cbState.currentGuess.length >= 4) return;
-        cbState.currentGuess.push(digit);
+      function cbAddDigit(d) {
+        if (cbState.status !== "playing" || cbState.currentGuess.length >= 4) return;
+        cbState.currentGuess.push(d);
         renderCodebreaker();
       }
-
       function cbRemoveDigit() {
-        if (cbState.status !== "playing") return;
-        if (cbState.currentGuess.length === 0) return;
+        if (cbState.status !== "playing" || cbState.currentGuess.length === 0) return;
         cbState.currentGuess.pop();
         renderCodebreaker();
       }
-
       function cbSubmitGuess() {
-        if (cbState.status !== "playing") return;
-        if (cbState.currentGuess.length !== 4) return;
-
+        if (cbState.status !== "playing" || cbState.currentGuess.length !== 4) return;
         const guessCopy = cbState.currentGuess.slice();
-        const result = evaluateCodeGuess(cbState.secret, guessCopy);
-
-        cbState.guesses.push({
-          digits: guessCopy,
-          exact: result.exact,
-          close: result.close
-        });
+        const res = evaluateCodeGuess(cbState.secret, guessCopy);
+        cbState.guesses.push({ digits: guessCopy, exact: res.exact, close: res.close });
         cbState.currentGuess = [];
 
-        if (result.exact === 4) {
+        if (res.exact === 4) {
           cbState.status = "won";
           cbState.wins += 1;
           cbState.streak += 1;
+          playTone(980, 0.16, "triangle", 0.08);
           historyData.codebreakerWins = Math.max(historyData.codebreakerWins || 0, cbState.wins);
           saveCodebreakerStats();
-          recordHistoryEvent("Codebreaker: Cracked code " + cbState.secret.join("") + " in " + cbState.guesses.length + " tries");
+          recordHistoryEvent("Codebreaker: Cracked " + cbState.secret.join("") + " in " + cbState.guesses.length + " tries");
         } else if (cbState.guesses.length >= CB_MAX_ATTEMPTS) {
           cbState.status = "lost";
           cbState.streak = 0;
           saveCodebreakerStats();
           recordHistoryEvent("Codebreaker: Missed code " + cbState.secret.join(""));
         }
-
         renderCodebreaker();
       }
 
@@ -2249,103 +3724,489 @@
         el("btnCBSubmit").disabled = cbState.status !== "playing" || cbState.currentGuess.length !== 4;
         el("btnCBBack").disabled = cbState.status !== "playing" || cbState.currentGuess.length === 0;
 
-        const boardEl = el("cbBoard");
         let html = "";
-
         for (let r = 0; r < CB_MAX_ATTEMPTS; r++) {
-          const isSubmitted = r < cbState.guesses.length;
-          const isCurrent = r === cbState.guesses.length && cbState.status === "playing";
-          const rowDigits = isSubmitted
-            ? cbState.guesses[r].digits
-            : (isCurrent ? cbState.currentGuess : []);
-
-          html += '<div class="cb-row' + (isCurrent ? " active-row" : "") + '">';
-          html += '<span class="cb-row-num">' + (r + 1 < 10 ? "0" + (r + 1) : (r + 1)) + '</span>';
-          html += '<div class="cb-slots">';
-
+          const isSub = r < cbState.guesses.length;
+          const isCur = r === cbState.guesses.length && cbState.status === "playing";
+          const digits = isSub ? cbState.guesses[r].digits : (isCur ? cbState.currentGuess : []);
+          html += '<div class="cb-row' + (isCur ? " active-row" : "") + '">';
+          html += '<span class="cb-row-num">' + (r + 1 < 10 ? "0" + (r + 1) : (r + 1)) + '</span><div class="cb-slots">';
           for (let c = 0; c < 4; c++) {
-            const val = rowDigits[c];
-            if (val) {
-              html += '<div class="cb-slot cb-tok-' + val + '">' + val + '</div>';
-            } else {
-              html += '<div class="cb-slot"></div>';
-            }
+            const v = digits[c];
+            html += v ? '<div class="cb-slot cb-tok-' + v + '">' + v + '</div>' : '<div class="cb-slot"></div>';
           }
-
           html += '</div><div class="cb-pegs">';
-          const exactCount = isSubmitted ? cbState.guesses[r].exact : 0;
-          const closeCount = isSubmitted ? cbState.guesses[r].close : 0;
-
+          const ex = isSub ? cbState.guesses[r].exact : 0;
+          const cl = isSub ? cbState.guesses[r].close : 0;
           for (let p = 0; p < 4; p++) {
-            let pegClass = "cb-peg";
-            if (p < exactCount) pegClass += " exact";
-            else if (p < exactCount + closeCount) pegClass += " close";
-            html += '<span class="' + pegClass + '"></span>';
+            html += '<span class="cb-peg' + (p < ex ? " exact" : (p < ex + cl ? " close" : "")) + '"></span>';
           }
-
           html += '</div></div>';
         }
-
-        boardEl.innerHTML = html;
+        el("cbBoard").innerHTML = html;
       }
 
       document.querySelectorAll(".cb-key").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const digit = parseInt(btn.getAttribute("data-digit"), 10);
-          cbAddDigit(digit);
-        });
+        btn.addEventListener("click", () => cbAddDigit(parseInt(btn.getAttribute("data-digit"), 10)));
       });
-
       el("btnCBBack").addEventListener("click", cbRemoveDigit);
       el("btnCBSubmit").addEventListener("click", cbSubmitGuess);
       el("btnCBNewGame").addEventListener("click", cbStartNewGame);
 
-      // Keyboard controls for Codebreaker
-      document.addEventListener("keydown", (e) => {
-        if (activeView !== "codebreaker") return;
-        if (!el("confirmModal").classList.contains("hidden")) return;
+      // ============================================================
+      // 6. SIMON SAYS ARCADE
+      // ============================================================
+      const simonFreqs = [329.63, 440.0, 554.37, 659.25];
+      let simonState = { seq: [], playerIdx: 0, round: 0, best: 0, locked: true, active: false };
 
-        if (e.key >= "1" && e.key <= "6") {
-          cbAddDigit(parseInt(e.key, 10));
-        } else if (e.key === "Backspace") {
+      function flashSimonPad(padIdx, ms) {
+        const btn = document.querySelector('.simon-pad[data-pad="' + padIdx + '"]');
+        if (!btn) return;
+        btn.classList.add("lit");
+        playTone(simonFreqs[padIdx], (ms || 320) / 1000, "triangle", 0.08);
+        setTimeout(() => btn.classList.remove("lit"), ms || 320);
+      }
+
+      function playSimonSequence() {
+        simonState.locked = true;
+        el("simonBanner").textContent = "Watch the sequence...";
+        el("simonBanner").className = "mind-banner";
+
+        simonState.seq.forEach((pad, idx) => {
+          setTimeout(() => {
+            if (!simonState.active || activeView !== "simon") return;
+            flashSimonPad(pad, 360);
+            if (idx === simonState.seq.length - 1) {
+              setTimeout(() => {
+                if (!simonState.active) return;
+                simonState.locked = false;
+                el("simonBanner").textContent = "Your turn! Repeat " + simonState.seq.length + " steps.";
+              }, 420);
+            }
+          }, 580 * (idx + 1));
+        });
+      }
+
+      function nextSimonRound() {
+        simonState.round += 1;
+        simonState.playerIdx = 0;
+        simonState.seq.push(Math.floor(Math.random() * 4));
+        el("simonRound").textContent = simonState.round;
+        el("simonBest").textContent = simonState.best;
+        playSimonSequence();
+      }
+
+      el("btnSimonStart").addEventListener("click", () => {
+        simonState.seq = [];
+        simonState.round = 0;
+        simonState.active = true;
+        nextSimonRound();
+      });
+
+      document.querySelectorAll(".simon-pad").forEach((padBtn) => {
+        padBtn.addEventListener("click", () => {
+          if (!simonState.active || simonState.locked) return;
+          const idx = parseInt(padBtn.getAttribute("data-pad"), 10);
+          flashSimonPad(idx, 220);
+
+          if (idx === simonState.seq[simonState.playerIdx]) {
+            simonState.playerIdx += 1;
+            if (simonState.playerIdx === simonState.seq.length) {
+              simonState.locked = true;
+              if (simonState.round > simonState.best) {
+                simonState.best = simonState.round;
+                safeStorageSet(SIMON_KEY, String(simonState.best));
+                historyData.simonBest = Math.max(historyData.simonBest || 0, simonState.best);
+                saveHistory();
+              }
+              el("simonBest").textContent = simonState.best;
+              el("simonBanner").textContent = "Round " + simonState.round + " cleared! Get ready...";
+              el("simonBanner").className = "mind-banner win";
+              setTimeout(() => {
+                if (simonState.active && activeView === "simon") nextSimonRound();
+              }, 750);
+            }
+          } else {
+            simonState.active = false;
+            simonState.locked = true;
+            playTone(150, 0.35, "sawtooth", 0.08);
+            el("simonBanner").textContent = "Wrong pad! Game Over on Round " + simonState.round + ".";
+            el("simonBanner").className = "mind-banner lose";
+            recordHistoryEvent("Simon Says: Reached Round " + simonState.round);
+          }
+        });
+      });
+
+      // ============================================================
+      // 7. REACTION REFLEX
+      // ============================================================
+      let reflexState = { mode: "idle", timerId: null, startTs: 0, best: 0, recent: [] };
+
+      function renderReflexStats() {
+        el("reflexBest").textContent = reflexState.best > 0 ? reflexState.best + " ms" : "-- ms";
+        if (reflexState.recent.length > 0) {
+          const avg = Math.round(reflexState.recent.reduce((a, b) => a + b, 0) / reflexState.recent.length);
+          el("reflexAvg").textContent = avg + " ms";
+        } else {
+          el("reflexAvg").textContent = "-- ms";
+        }
+      }
+
+      function handleReflexTap() {
+        const pad = el("reflexPad");
+        const big = el("reflexBigText");
+        const sub = el("reflexSubText");
+
+        if (reflexState.mode === "idle") {
+          reflexState.mode = "wait";
+          pad.className = "reflex-pad wait";
+          big.textContent = "WAIT FOR GREEN...";
+          sub.textContent = "Don't click too early!";
+          const delay = 1400 + Math.floor(Math.random() * 2800);
+          reflexState.timerId = setTimeout(() => {
+            if (activeView !== "reflex") return;
+            reflexState.mode = "go";
+            reflexState.startTs = performance.now();
+            pad.className = "reflex-pad go";
+            big.textContent = "CLICK NOW!";
+            sub.textContent = "STRIKE!";
+            playTone(880, 0.08, "square", 0.06);
+          }, delay);
+        } else if (reflexState.mode === "wait") {
+          clearTimeout(reflexState.timerId);
+          reflexState.mode = "idle";
+          pad.className = "reflex-pad idle";
+          big.textContent = "TOO EARLY!";
+          sub.textContent = "False start. Click to try again.";
+          playTone(180, 0.16, "sawtooth", 0.06);
+        } else if (reflexState.mode === "go") {
+          const ms = Math.max(1, Math.round(performance.now() - reflexState.startTs));
+          reflexState.mode = "idle";
+          pad.className = "reflex-pad idle";
+          big.textContent = ms + " ms";
+          sub.textContent = ms < 220 ? "Lightning fast! Click to go again." : "Nice! Click to try again.";
+          el("reflexLast").textContent = ms + " ms";
+
+          reflexState.recent.push(ms);
+          if (reflexState.recent.length > 5) reflexState.recent.shift();
+          if (reflexState.best === 0 || ms < reflexState.best) {
+            reflexState.best = ms;
+            safeStorageSet(REFLEX_KEY, String(reflexState.best));
+            historyData.reflexBest = reflexState.best;
+            recordHistoryEvent("Reaction Reflex: New best time " + ms + " ms!");
+          }
+          renderReflexStats();
+        }
+      }
+
+      el("reflexPad").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        handleReflexTap();
+      });
+
+      el("btnReflexReset").addEventListener("click", () => {
+        clearTimeout(reflexState.timerId);
+        reflexState.mode = "idle";
+        reflexState.recent = [];
+        el("reflexPad").className = "reflex-pad idle";
+        el("reflexBigText").textContent = "CLICK TO START";
+        el("reflexSubText").textContent = "Wait for green, then tap immediately!";
+        el("reflexLast").textContent = "-- ms";
+        renderReflexStats();
+      });
+
+      // ============================================================
+      // 8. 2048 RETRO
+      // ============================================================
+      let g2048 = { grid: [], score: 0, best: 0, over: false, won: false };
+
+      function g2048Spawn() {
+        const empty = [];
+        for (let i = 0; i < 16; i++) if (g2048.grid[i] === 0) empty.push(i);
+        if (empty.length === 0) return;
+        const pick = empty[Math.floor(Math.random() * empty.length)];
+        g2048.grid[pick] = Math.random() < 0.9 ? 2 : 4;
+      }
+
+      function g2048Init() {
+        g2048.grid = new Array(16).fill(0);
+        g2048.score = 0;
+        g2048.over = false;
+        g2048.won = false;
+        g2048Spawn();
+        g2048Spawn();
+        render2048();
+      }
+
+      function slideLine(line) {
+        const arr = line.filter((v) => v !== 0);
+        let gained = 0;
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i + 1]) {
+            arr[i] *= 2;
+            gained += arr[i];
+            if (arr[i] === 2048) g2048.won = true;
+            arr.splice(i + 1, 1);
+          }
+        }
+        while (arr.length < 4) arr.push(0);
+        return { line: arr, gained: gained };
+      }
+
+      function g2048HasMoves() {
+        for (let i = 0; i < 16; i++) {
+          if (g2048.grid[i] === 0) return true;
+          const r = Math.floor(i / 4), c = i % 4;
+          if (c < 3 && g2048.grid[i] === g2048.grid[i + 1]) return true;
+          if (r < 3 && g2048.grid[i] === g2048.grid[i + 4]) return true;
+        }
+        return false;
+      }
+
+      function g2048Move(dir) {
+        if (g2048.over) return;
+        const prev = g2048.grid.join(",");
+        let totalGained = 0;
+
+        for (let i = 0; i < 4; i++) {
+          let line = [];
+          for (let j = 0; j < 4; j++) {
+            if (dir === "left") line.push(g2048.grid[i * 4 + j]);
+            if (dir === "right") line.push(g2048.grid[i * 4 + (3 - j)]);
+            if (dir === "up") line.push(g2048.grid[j * 4 + i]);
+            if (dir === "down") line.push(g2048.grid[(3 - j) * 4 + i]);
+          }
+          const res = slideLine(line);
+          totalGained += res.gained;
+          for (let j = 0; j < 4; j++) {
+            if (dir === "left") g2048.grid[i * 4 + j] = res.line[j];
+            if (dir === "right") g2048.grid[i * 4 + (3 - j)] = res.line[j];
+            if (dir === "up") g2048.grid[j * 4 + i] = res.line[j];
+            if (dir === "down") g2048.grid[(3 - j) * 4 + i] = res.line[j];
+          }
+        }
+
+        if (g2048.grid.join(",") !== prev) {
+          g2048.score += totalGained;
+          if (g2048.score > g2048.best) {
+            g2048.best = g2048.score;
+            safeStorageSet(G2048_KEY, String(g2048.best));
+            historyData.g2048Best = Math.max(historyData.g2048Best || 0, g2048.best);
+            saveHistory();
+          }
+          g2048Spawn();
+          if (!g2048HasMoves()) {
+            g2048.over = true;
+            recordHistoryEvent("2048 Retro: Game over with " + g2048.score + " pts");
+          }
+          render2048();
+        }
+      }
+
+      function render2048() {
+        el("g2048Score").textContent = g2048.score.toLocaleString();
+        el("g2048Best").textContent = g2048.best.toLocaleString();
+
+        const banner = el("g2048Banner");
+        if (g2048.over) {
+          banner.textContent = "No moves left! Final Score: " + g2048.score.toLocaleString();
+          banner.className = "mind-banner lose";
+        } else if (g2048.won) {
+          banner.textContent = "You reached 2048! Keep merging for a higher score!";
+          banner.className = "mind-banner win";
+        } else {
+          banner.textContent = "Slide tiles with Arrow Keys, WASD, Swipe, or D-Pad.";
+          banner.className = "mind-banner";
+        }
+
+        const board = el("g2048Board");
+        board.innerHTML = g2048.grid
+          .map((v) => {
+            const cls = v <= 2048 ? "t-" + v : "t-2048";
+            return '<div class="g2048-cell ' + cls + '">' + (v || "") + '</div>';
+          })
+          .join("");
+      }
+
+      el("btn2048Up").addEventListener("click", () => g2048Move("up"));
+      el("btn2048Down").addEventListener("click", () => g2048Move("down"));
+      el("btn2048Left").addEventListener("click", () => g2048Move("left"));
+      el("btn2048Right").addEventListener("click", () => g2048Move("right"));
+      el("btn2048New").addEventListener("click", g2048Init);
+
+      // Touch Swipe for 2048
+      let swipeStartX = 0, swipeStartY = 0;
+      el("g2048Board").addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      el("g2048Board").addEventListener("touchend", (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) g2048Move(dx > 0 ? "right" : "left");
+        else g2048Move(dy > 0 ? "down" : "up");
+      });
+
+      // ============================================================
+      // GLOBAL KEYBOARD HANDLER
+      // ============================================================
+      document.addEventListener("keydown", (e) => {
+        if (!el("confirmModal").classList.contains("hidden")) return;
+        if (!coinGateOverlay.classList.contains("hidden")) return;
+
+        if (activeView === "codebreaker") {
+          if (e.key >= "1" && e.key <= "6") cbAddDigit(parseInt(e.key, 10));
+          else if (e.key === "Backspace") { e.preventDefault(); cbRemoveDigit(); }
+          else if (e.key === "Enter") { e.preventDefault(); cbSubmitGuess(); }
+        } else if (activeView === "g2048") {
+          const map = {
+            ArrowUp: "up", w: "up", W: "up",
+            ArrowDown: "down", s: "down", S: "down",
+            ArrowLeft: "left", a: "left", A: "left",
+            ArrowRight: "right", d: "right", D: "right"
+          };
+          if (map[e.key]) {
+            e.preventDefault();
+            g2048Move(map[e.key]);
+          }
+        } else if (activeView === "reflex" && e.code === "Space") {
           e.preventDefault();
-          cbRemoveDigit();
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          cbSubmitGuess();
+          handleReflexTap();
         }
       });
 
       // ============================================================
-      // RETRO PARADE ANIMATION: SIR & STUDENTS WALKING ACROSS SCREEN
+      // HUB NAVIGATION & STATUS NOTES
+      // ============================================================
+      const allViews = [
+        "hubView", "paperclipsView", "movieQuizView", "emojiCinemaView",
+        "lightsOutView", "codebreakerView", "simonView", "reflexView", "g2048View"
+      ];
+
+      function hideAllViews() {
+        allViews.forEach((id) => el(id).classList.add("hidden"));
+      }
+
+      function updateHubCards() {
+        const playBtn = el("btnPlayPaperclips");
+        if (state.clips > 0) {
+          playBtn.textContent = "CONTINUE";
+          el("paperclipsSaveNote").textContent = Math.floor(state.clips).toLocaleString() + " clips";
+        } else {
+          playBtn.textContent = "PLAY";
+          el("paperclipsSaveNote").textContent = "New Game";
+        }
+        el("movieQuizSaveNote").textContent = mqState.best > 0 ? "Best: " + mqState.best + " pts" : "10 Qs";
+        el("emojiCinemaSaveNote").textContent = ecState.best > 0 ? "Best: " + ecState.best + " streak" : "Movie Emojis";
+        el("lightsOutSaveNote").textContent = loState.bestLevel > 0 ? "Best: Lvl " + loState.bestLevel : "5x5 Logic";
+        el("codebreakerSaveNote").textContent = cbState.wins > 0 ? cbState.wins + " cracked" : "10 Tries";
+        el("simonSaveNote").textContent = simonState.best > 0 ? "Best: Rnd " + simonState.best : "Audio Memory";
+        el("reflexSaveNote").textContent = reflexState.best > 0 ? "Best: " + reflexState.best + " ms" : "Speed Test";
+        el("g2048SaveNote").textContent = g2048.best > 0 ? "Best: " + g2048.best.toLocaleString() : "4x4 Tiles";
+      }
+
+      function openView(viewName, viewId, historyLabel, onOpen) {
+        if (activeView === "paperclips") {
+          gameActive = false;
+          savePaperclipsState();
+        }
+        clearTimeout(reflexState.timerId);
+        reflexState.mode = "idle";
+        simonState.active = false;
+
+        hideAllViews();
+        el(viewId).classList.remove("hidden");
+        activeView = viewName;
+        gameActive = (viewName === "paperclips");
+
+        if (viewName !== "hub") {
+          historyData.sessionsPlayed += 1;
+          recordHistoryEvent("Opened " + historyLabel);
+        }
+        if (typeof onOpen === "function") onOpen();
+        window.scrollTo(0, 0);
+      }
+
+      function openHub() {
+        if (activeView === "paperclips") {
+          savePaperclipsState();
+          recordHistoryEvent("Saved Paperclips: " + Math.floor(state.clips).toLocaleString() + " clips");
+        }
+        openView("hub", "hubView", "", () => {
+          updateHubCards();
+          renderHistoryUI();
+        });
+      }
+
+      el("btnPlayPaperclips").addEventListener("click", () => {
+        openView("paperclips", "paperclipsView", "Universal Paperclips", () => {
+          renderConsole();
+          renderProjects();
+          updateUI();
+        });
+      });
+      el("btnPlayMovieQuiz").addEventListener("click", () => openView("moviequiz", "movieQuizView", "Box Office Blitz", startMovieQuiz));
+      el("btnPlayEmojiCinema").addEventListener("click", () => openView("emojicinema", "emojiCinemaView", "Emoji Cinema", loadEmojiRound));
+      el("btnPlayLightsOut").addEventListener("click", () => openView("lightsout", "lightsOutView", "Lights Out", renderLightsOut));
+      el("btnPlayCodebreaker").addEventListener("click", () => openView("codebreaker", "codebreakerView", "Codebreaker", renderCodebreaker));
+      el("btnPlaySimon").addEventListener("click", () => openView("simon", "simonView", "Simon Says", () => {
+        el("simonRound").textContent = "0";
+        el("simonBest").textContent = simonState.best;
+        el("simonBanner").textContent = "Press START SEQUENCE to begin!";
+        el("simonBanner").className = "mind-banner";
+      }));
+      el("btnPlayReflex").addEventListener("click", () => openView("reflex", "reflexView", "Reaction Reflex", () => {
+        el("reflexPad").className = "reflex-pad idle";
+        el("reflexBigText").textContent = "CLICK TO START";
+        el("reflexSubText").textContent = "Wait for green, then tap immediately!";
+        renderReflexStats();
+      }));
+      el("btnPlay2048").addEventListener("click", () => openView("g2048", "g2048View", "2048 Retro", render2048));
+
+      document.querySelectorAll(".back-to-hub-btn").forEach((btn) => {
+        btn.addEventListener("click", openHub);
+      });
+
+      // ============================================================
+      // ENLARGED SIR & STUDENTS WALKING PARADE (WITH READABLE SIR TAG)
       // ============================================================
       function startWalkingParade() {
         const group = el("paradeGroup");
+        const sirTag = el("sirLabelTag");
         if (!group) return;
 
-        let x = -200;
+        let x = -280;
         let direction = 1; // 1 = walking right, -1 = walking left
-        const speedPxPerSec = 58;
+        const speedPxPerSec = 64;
         let lastTime = performance.now();
 
         function animateParade(now) {
           const dt = Math.min(0.1, (now - lastTime) / 1000);
           lastTime = now;
 
-          const groupWidth = group.offsetWidth || 180;
+          const groupWidth = group.offsetWidth || 260;
           const viewWidth = window.innerWidth;
 
           x += direction * speedPxPerSec * dt;
 
-          if (direction === 1 && x > viewWidth + 20) {
+          if (direction === 1 && x > viewWidth + 30) {
             direction = -1;
-            x = viewWidth + 20;
-          } else if (direction === -1 && x < -groupWidth - 20) {
+            x = viewWidth + 30;
+          } else if (direction === -1 && x < -groupWidth - 30) {
             direction = 1;
-            x = -groupWidth - 20;
+            x = -groupWidth - 30;
           }
 
           group.style.transform = "translateX(" + Math.round(x) + "px) scaleX(" + direction + ")";
+          // Counter-flip the SIR badge so "SIR" is always readable left-to-right!
+          if (sirTag) {
+            sirTag.style.transform = "scaleX(" + direction + ")";
+          }
           requestAnimationFrame(animateParade);
         }
 
@@ -2353,74 +4214,71 @@
       }
 
       // ============================================================
-      // INITIALIZE APP
+      // INITIALIZE APP ON WINDOW LOAD
       // ============================================================
       function initApp() {
-        // Load saved Paperclips state (also migrates legacy save if present)
+        applyTheme(currentTheme);
+
+        // Load Paperclips save
         const savedRaw = safeStorageGet(SAVE_KEY) || safeStorageGet(LEGACY_SAVE_KEY);
         if (savedRaw) {
           try {
-            const parsed = JSON.parse(savedRaw);
-            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(savedRaw));
             logMessage("Saved game loaded - S GAMES (games.sahansa.uk)");
-          } catch (err) {
-            console.error("Failed to parse saved game:", err);
-          }
+          } catch (e) {}
         }
 
-        // Load browser-saved game history
+        // Load History
         const histRaw = safeStorageGet(HISTORY_KEY);
         if (histRaw) {
           try {
-            const parsedHist = JSON.parse(histRaw);
-            historyData = Object.assign(JSON.parse(JSON.stringify(defaultHistory)), parsedHist);
-            if (!Array.isArray(historyData.entries)) {
-              historyData.entries = [];
-            }
-          } catch (err) {
-            console.error("Failed to parse saved history:", err);
-          }
+            historyData = Object.assign(JSON.parse(JSON.stringify(defaultHistory)), JSON.parse(histRaw));
+            if (!Array.isArray(historyData.entries)) historyData.entries = [];
+          } catch (e) {}
         }
 
-        // Load Lights Out saved level
+        // Load Sub-game high scores
         const loRaw = safeStorageGet(LIGHTS_OUT_KEY);
         if (loRaw) {
           try {
-            const parsedLO = JSON.parse(loRaw);
-            loState.level = Math.max(1, parsedLO.level || 1);
-            loState.bestLevel = Math.max(0, parsedLO.bestLevel || 0);
-            if (loState.bestLevel > (historyData.lightsOutBestLevel || 0)) {
-              historyData.lightsOutBestLevel = loState.bestLevel;
-            }
-          } catch (err) {
-            console.error("Failed to parse Lights Out save:", err);
-          }
+            const p = JSON.parse(loRaw);
+            loState.level = Math.max(1, p.level || 1);
+            loState.bestLevel = Math.max(0, p.bestLevel || 0);
+          } catch (e) {}
         }
         loGenerateLevel(loState.level);
 
-        // Load Codebreaker saved stats
         const cbRaw = safeStorageGet(CODEBREAKER_KEY);
         if (cbRaw) {
           try {
-            const parsedCB = JSON.parse(cbRaw);
-            cbState.wins = Math.max(0, parsedCB.wins || 0);
-            cbState.streak = Math.max(0, parsedCB.streak || 0);
-            if (cbState.wins > (historyData.codebreakerWins || 0)) {
-              historyData.codebreakerWins = cbState.wins;
-            }
-          } catch (err) {
-            console.error("Failed to parse Codebreaker save:", err);
-          }
+            const p = JSON.parse(cbRaw);
+            cbState.wins = Math.max(0, p.wins || 0);
+            cbState.streak = Math.max(0, p.streak || 0);
+          } catch (e) {}
         }
         cbStartNewGame();
 
+        mqState.best = parseInt(safeStorageGet(MOVIE_QUIZ_KEY) || "0", 10) || 0;
+        ecState.best = parseInt(safeStorageGet(EMOJI_CINEMA_KEY) || "0", 10) || 0;
+        simonState.best = parseInt(safeStorageGet(SIMON_KEY) || "0", 10) || 0;
+        reflexState.best = parseInt(safeStorageGet(REFLEX_KEY) || "0", 10) || 0;
+        g2048.best = parseInt(safeStorageGet(G2048_KEY) || "0", 10) || 0;
+
+        historyData.movieQuizBest = Math.max(historyData.movieQuizBest || 0, mqState.best);
+        historyData.g2048Best = Math.max(historyData.g2048Best || 0, g2048.best);
+
+        g2048Init();
         syncHistoryRecords();
-        updateHubCard();
+        updateHubCards();
         renderHistoryUI();
         renderConsole();
         renderProjects();
         updateUI();
       }
+
+      window.addEventListener("beforeunload", () => {
+        if (activeView === "paperclips") savePaperclipsState();
+      });
 
       window.onload = function () {
         initApp();
