@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S Games - games.sahansa.uk</title>
+  <meta name="description" content="S Games retro arcade hub made by Sahansa. Play Universal Paperclips and more at games.sahansa.uk." />
+  <meta name="author" content="Sahansa" />
+  <link rel="canonical" href="https://games.sahansa.uk/" />
+  <meta property="og:title" content="S Games - MADE BY SAHANSA." />
+  <meta property="og:description" content="Play Universal Paperclips and upcoming retro arcade games at games.sahansa.uk." />
+  <meta property="og:url" content="https://games.sahansa.uk/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Super Cool Retro Arcade Favicon (Inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23e0a82e' stroke-width='4'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='%2322262e' stroke='%234a5262' stroke-width='2'/%3E%3Cpath d='M42 18H22v10h20v18H20v-6h16v-6H18V12h24z' fill='%23e0a82e'/%3E%3Crect x='14' y='48' width='6' height='4' fill='%236abf69'/%3E%3Crect x='44' y='48' width='6' height='4' fill='%23d9534f'/%3E%3C/svg%3E" />
+
+  <!-- Retro Arcade Pixel Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #14161a;
+      --bg-panel: #1d2026;
+      --bg-card: #23272f;
+      --bg-console: #0f1114;
+      --text-main: #e6e8ec;
+      --text-dim: #9aa0ac;
+      --accent: #e0a82e;
+      --accent-soft: #c99224;
+      --action: #c94a4a;
+      --action-dark: #8c2e2e;
+      --green: #6abf69;
+      --muted-blue: #6b8cae;
+      --danger: #d9534f;
+      --border-main: #3a404d;
+      --border-light: #4e5666;
+      --pixel-font: "Press Start 2P", "Courier New", monospace;
+      --ui-font: "Courier New", Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--ui-font);
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0 0 84px 0; /* Space for the walking parade at the bottom */
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Retro CRT Scanline Effect */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .mono-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #f2c252;
+    }
+
+    /* Arcade Marquee Top Bars */
+    #hubTopBar,
+    #consoleDiv {
+      background-color: var(--bg-console);
+      border-bottom: 2px solid var(--border-main);
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+
+    #hubTopBar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-dim);
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .blink-coin {
+      color: var(--accent);
+      animation: arcadeBlink 1.2s steps(2, start) infinite;
+    }
+
+    @keyframes arcadeBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    #consoleDiv {
+      color: var(--text-dim);
+      height: 112px;
+      overflow: hidden;
+      font-family: var(--ui-font);
+      font-size: 13px;
+    }
+
+    .console-line {
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.72;
+    }
+
+    .console-line.latest {
+      color: var(--green);
+      font-weight: bold;
+      opacity: 1;
+    }
+
+    /* Containers */
+    #hubContainer,
+    #mainContainer {
+      max-width: 1080px;
+      margin: 20px auto;
+      padding: 0 16px 24px 16px;
+    }
+
+    /* Hub Header */
+    .hub-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 18px;
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 #0a0b0e;
+    }
+
+    .hub-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .arcade-logo-badge {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      background-color: var(--bg-console);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 #0a0b0e;
+    }
+
+    .hub-title {
+      font-family: var(--pixel-font);
+      font-size: 22px;
+      color: var(--accent);
+      text-shadow: 2px 2px 0 #0a0b0e;
+      margin: 0 0 8px 0;
+      letter-spacing: 1px;
+    }
+
+    .hub-subtitle {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    .header-right {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    .header-right strong {
+      color: var(--text-main);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border-main);
+      padding-bottom: 6px;
+      margin: 0 0 14px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* Game Hub Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .game-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-right {
+        text-align: left;
+      }
+      .hub-title {
+        font-size: 18px;
+      }
+    }
+
+    .game-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 195px;
+      box-shadow: 3px 3px 0 #0a0b0e;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .game-card:not(.coming-soon):hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .game-card.coming-soon {
+      border-color: var(--border-main);
+      background-color: #191c22;
+      opacity: 0.82;
+    }
+
+    .game-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border-main);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .game-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-pixel-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .game-card-title {
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .game-card.coming-soon .game-card-title {
+      color: var(--text-dim);
+    }
+
+    .game-card-tag {
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      background-color: rgba(106, 191, 105, 0.12);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    .game-card.coming-soon .game-card-tag {
+      background-color: rgba(154, 160, 172, 0.1);
+      color: var(--text-dim);
+      border-color: var(--border-light);
+    }
+
+    .game-card-desc {
+      font-size: 13px;
+      margin: 0 0 14px 0;
+      color: var(--text-dim);
+    }
+
+    .game-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Browser-Saved Arcade History Panel */
+    .history-panel {
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: 3px 3px 0 #0a0b0e;
+    }
+
+    .history-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .history-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .history-stat-box {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-main);
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .history-stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .history-stat-value {
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .history-list {
+      background-color: var(--bg-console);
+      border: 1px solid var(--border-main);
+      border-radius: 4px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #282c34;
+      font-size: 12px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item-text {
+      color: var(--text-main);
+    }
+
+    .history-item-time {
+      color: var(--text-dim);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .history-empty {
+      color: var(--text-dim);
+      font-size: 12px;
+      padding: 6px 0;
+    }
+
+    .history-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Paperclips Game Header & 3-Column Grid */
+    #headerDiv {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 #0a0b0e;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    #clipsDisplay {
+      font-family: var(--pixel-font);
+      font-size: 18px;
+      color: var(--accent);
+      text-shadow: 2px 2px 0 #0a0b0e;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    #columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(250px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      #columns {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      #columns {
+        grid-template-columns: 1fr;
+      }
+      #clipsDisplay {
+        font-size: 15px;
+      }
+    }
+
+    .game-panel {
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0 #0a0b0e;
+    }
+
+    .stat-row {
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-row.spaced {
+      margin-top: 12px;
+    }
+
+    .stat-row strong {
+      color: var(--text-main);
+    }
+
+    .sub-stat {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin: 2px 0 8px 0;
+    }
+
+    /* Retro Arcade Buttons */
+    button {
+      font-family: var(--ui-font);
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 12px;
+      background-color: #2b303a;
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #111317;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #363c48;
+      border-color: var(--accent);
+      box-shadow: 0 3px 0 #111317;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #111317;
+    }
+
+    button:disabled {
+      color: #626875;
+      background-color: #1a1d23;
+      border-color: #2c313b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    #btnMakeClip,
+    .btn-primary {
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      padding: 10px 16px;
+      background-color: var(--action);
+      border-color: #e67e7e;
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--action-dark);
+    }
+
+    #btnMakeClip:hover:not(:disabled),
+    .btn-primary:hover:not(:disabled) {
+      background-color: #d65c5c;
+      border-color: var(--accent);
+      box-shadow: 0 4px 0 var(--action-dark);
+    }
+
+    #btnMakeClip:active:not(:disabled),
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--action-dark);
+    }
+
+    .btn-subtle {
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+
+    .btn-danger {
+      background-color: #3a1f22;
+      color: #f0a8a8;
+      border-color: #8f3c3c;
+      box-shadow: 0 3px 0 #241113;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #52282d;
+      color: #ffffff;
+      border-color: var(--danger);
+      box-shadow: 0 3px 0 #241113;
+    }
+
+    /* Project Buttons */
+    .project-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background-color: #232730;
+      border: 2px solid var(--border-light);
+      box-shadow: 0 3px 0 #111317;
+    }
+
+    .project-btn:hover:not(:disabled) {
+      background-color: #2c313d;
+      border-color: var(--accent);
+      box-shadow: 0 3px 0 #111317;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-weight: bold;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .project-cost {
+      font-size: 11px;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      font-weight: normal;
+      color: var(--text-dim);
+      display: block;
+    }
+
+    /* Footers */
+    #footerDiv,
+    .hub-footer {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border-main);
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand strong {
+      color: var(--text-main);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-nav {
+      margin-top: 8px;
+    }
+
+    /* Custom In-Page Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 11, 14, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      max-width: 390px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 5px 5px 0 #0a0b0e;
+    }
+
+    .modal-title {
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      color: var(--accent);
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+
+    .modal-body {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin: 0 0 16px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       RETRO WALKING PARADE: SIR AND STUDENTS FOLLOWING
+       Fixed arcade pixel strip at the bottom of the screen
+       ============================================================ */
+    #arcadeParadeStrip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62px;
+      z-index: 800;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(20, 22, 26, 0) 0%, rgba(20, 22, 26, 0.88) 55%, #0f1114 100%);
+    }
+
+    .parade-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 12px;
+      background-color: #242933;
+      border-top: 2px solid #526e52;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #242933 0px,
+        #242933 14px,
+        #303642 14px,
+        #303642 16px
+      );
+    }
+
+    #paradeGroup {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      will-change: transform;
+    }
+
+    .pixel-walker {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+    }
+
+    .walker-tag {
+      font-family: var(--pixel-font);
+      font-size: 7px;
+      color: var(--accent);
+      background-color: rgba(15, 17, 20, 0.9);
+      border: 1px solid var(--border-light);
+      padding: 2px 4px;
+      border-radius: 2px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .walker-svg {
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* Walking leg-bob animation */
+    .walk-bob-0 { animation: pixelStep 0.36s steps(2, end) infinite; }
+    .walk-bob-1 { animation: pixelStep 0.36s steps(2, end) infinite 0.08s; }
+    .walk-bob-2 { animation: pixelStep 0.36s steps(2, end) infinite 0.16s; }
+    .walk-bob-3 { animation: pixelStep 0.36s steps(2, end) infinite 0.24s; }
+    .walk-bob-4 { animation: pixelStep 0.36s steps(2, end) infinite 0.30s; }
+
+    @keyframes pixelStep {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== S GAMES ARCADE HUB ==================== -->
+  <div id="hubView">
+    <div id="hubTopBar">
+      <span>&gt; S GAMES ARCADE - games.sahansa.uk</span>
+      <span class="blink-coin">INSERT COIN / FREE PLAY</span>
+    </div>
+
+    <div id="hubContainer">
+      <div class="hub-header">
+        <div class="hub-brand-wrap">
+          <!-- Arcade Logo Icon -->
+          <div class="arcade-logo-badge" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="4" width="20" height="4" fill="#e0a82e" />
+              <rect x="6" y="8" width="4" height="6" fill="#e0a82e" />
+              <rect x="6" y="14" width="20" height="4" fill="#d9534f" />
+              <rect x="22" y="18" width="4" height="6" fill="#e0a82e" />
+              <rect x="6" y="24" width="20" height="4" fill="#e0a82e" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="hub-title">S GAMES</h1>
+            <p class="hub-subtitle">Retro browser arcade. Pick a cabinet below to start playing.</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div><strong>MADE BY SAHANSA.</strong></div>
+          <div><a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a></div>
+        </div>
+      </div>
+
+      <!-- Arcade Cabinets Grid -->
+      <div class="section">
+        <div class="section-title">Select Your Game</div>
+        <div class="game-grid">
+
+          <!-- Playable Game: Universal Paperclips -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Paperclip SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="5" y="1" width="6" height="2" fill="#e0a82e"/>
+                    <rect x="3" y="3" width="2" height="10" fill="#e0a82e"/>
+                    <rect x="11" y="3" width="2" height="8" fill="#e0a82e"/>
+                    <rect x="5" y="13" width="6" height="2" fill="#c99224"/>
+                    <rect x="7" y="5" width="2" height="6" fill="#9aa0ac"/>
+                    <rect x="7" y="11" width="4" height="2" fill="#9aa0ac"/>
+                  </svg>
+                  <h2 class="game-card-title">Universal Paperclips</h2>
+                </div>
+                <span class="game-card-tag">PLAYABLE</span>
+              </div>
+              <p class="game-card-desc">
+                Make paperclips, trade wire, tune prices, and unlock AutoClippers, MegaClippers, and AI computing projects.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayPaperclips" class="btn-primary" type="button">PLAY</button>
+              <span id="paperclipsSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- Coming Soon Card 1 -->
+          <div class="game-card coming-soon">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Space Alien SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="4" y="3" width="2" height="2" fill="#6abf69"/>
+                    <rect x="10" y="3" width="2" height="2" fill="#6abf69"/>
+                    <rect x="3" y="5" width="10" height="5" fill="#6abf69"/>
+                    <rect x="5" y="6" width="2" height="2" fill="#14161a"/>
+                    <rect x="9" y="6" width="2" height="2" fill="#14161a"/>
+                    <rect x="2" y="10" width="2" height="3" fill="#6abf69"/>
+                    <rect x="12" y="10" width="2" height="3" fill="#6abf69"/>
+                    <rect x="5" y="10" width="6" height="2" fill="#6abf69"/>
+                  </svg>
+                  <h2 class="game-card-title">Coming Soon</h2>
+                </div>
+                <span class="game-card-tag">SOON</span>
+              </div>
+              <p class="game-card-desc">
+                A new retro arcade cabinet is being built for S Games. Check back soon!
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button type="button" disabled>COMING SOON</button>
+            </div>
+          </div>
+
+          <!-- Coming Soon Card 2 -->
+          <div class="game-card coming-soon">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Arcade Joystick SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="6" y="2" width="4" height="4" fill="#c94a4a"/>
+                    <rect x="7" y="6" width="2" height="4" fill="#9aa0ac"/>
+                    <rect x="3" y="10" width="10" height="4" fill="#4e5666"/>
+                    <rect x="5" y="11" width="2" height="2" fill="#e0a82e"/>
+                    <rect x="9" y="11" width="2" height="2" fill="#c94a4a"/>
+                  </svg>
+                  <h2 class="game-card-title">Coming Soon</h2>
+                </div>
+                <span class="game-card-tag">SOON</span>
+              </div>
+              <p class="game-card-desc">
+                Another classic browser game is on the way to games.sahansa.uk.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button type="button" disabled>COMING SOON</button>
+            </div>
+          </div>
+
+          <!-- Coming Soon Card 3 -->
+          <div class="game-card coming-soon">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Trophy SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="4" y="2" width="8" height="6" fill="#e0a82e"/>
+                    <rect x="2" y="3" width="2" height="3" fill="#c99224"/>
+                    <rect x="12" y="3" width="2" height="3" fill="#c99224"/>
+                    <rect x="7" y="8" width="2" height="3" fill="#e0a82e"/>
+                    <rect x="5" y="11" width="6" height="3" fill="#4e5666"/>
+                  </svg>
+                  <h2 class="game-card-title">Coming Soon</h2>
+                </div>
+                <span class="game-card-tag">SOON</span>
+              </div>
+              <p class="game-card-desc">
+                More high-score arcade challenges are being cooked up right now.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button type="button" disabled>COMING SOON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browser-Saved Game History Section -->
+      <div class="section">
+        <div class="section-title">Browser-Saved Game History</div>
+        <div class="history-panel">
+          <div class="history-stats-grid">
+            <div class="history-stat-box">
+              <div class="history-stat-label">Best Clips</div>
+              <div id="histBestClips" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Sessions Played</div>
+              <div id="histSessions" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Projects Done</div>
+              <div id="histBestProjects" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Last Played</div>
+              <div id="histLastPlayed" class="history-stat-value" style="font-size: 9px; line-height: 1.4;">Never</div>
+            </div>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <div class="history-empty">No game history recorded yet. Start playing to save your arcade log!</div>
+          </div>
+
+          <div class="history-controls">
+            <span>Progress and history are saved automatically in your browser.</span>
+            <button id="btnClearHistory" class="btn-subtle btn-danger" type="button">Clear History</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hub-footer">
+        <div class="footer-brand">
+          <strong>S GAMES</strong>
+          <span>&bull;</span>
+          <strong>MADE BY SAHANSA.</strong>
+          <span>&bull;</span>
+          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
+        </div>
+        <span>More arcade games coming soon.</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== UNIVERSAL PAPERCLIPS GAME VIEW ==================== -->
+  <div id="paperclipsView" class="hidden">
+    <!-- Top Console -->
+    <div id="consoleDiv" role="log" aria-live="polite">
+      <div class="console-line latest">&gt; Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)</div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="mainContainer">
+
+      <!-- Header -->
+      <div id="headerDiv">
+        <div class="header-left">
+          <div id="clipsDisplay">Paperclips: <span id="clipsCount" class="mono-num">0</span></div>
+          <button id="btnMakeClip" type="button">Make Paperclip</button>
+        </div>
+
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div><a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a></div>
+          <div class="header-nav">
+            <button id="btnBackToHub" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Game Layout -->
+      <div id="columns">
+
+        <!-- Column 1: Business & Manufacturing -->
+        <div class="column">
+          <div class="game-panel">
+            <div class="section-title">Business</div>
+            <div class="stat-row">
+              <span>Available Funds:</span>
+              <strong>$<span id="funds" class="mono-num">0.00</span></strong>
+            </div>
+            <div class="stat-row">
+              <span>Unsold Inventory:</span>
+              <strong id="unsoldClips" class="mono-num">0</strong>
+            </div>
+            <div class="stat-row spaced">
+              <button id="btnLowerPrice" type="button">Lower</button>
+              <button id="btnRaisePrice" type="button">Raise</button>
+              <span>Price: <strong>$<span id="margin" class="mono-num">0.25</span></strong></span>
+            </div>
+            <div class="stat-row">
+              <span>Public Demand:</span>
+              <strong><span id="demand" class="mono-num">32</span>%</strong>
+            </div>
+            <div class="stat-row spaced">
+              <button id="btnExpandMarketing" type="button">Marketing</button>
+              <span>Level: <strong id="marketingLvl" class="mono-num">1</strong></span>
+            </div>
+            <div class="sub-stat">Cost: $<span id="adCost" class="mono-num">100.00</span></div>
+          </div>
+
+          <div class="game-panel">
+            <div class="section-title">Manufacturing</div>
+            <div class="stat-row">
+              <span>Clips per Second:</span>
+              <strong id="clipmakerRate" class="mono-num">0</strong>
+            </div>
+
+            <div class="stat-row spaced">
+              <button id="btnBuyWire" type="button">Wire</button>
+              <span><strong id="wire" class="mono-num">1,000</strong> inches</span>
+            </div>
+            <div class="sub-stat">Cost: $<span id="wireCost" class="mono-num">20</span></div>
+
+            <div id="wireBuyerDiv" class="stat-row spaced hidden">
+              <button id="btnToggleWireBuyer" type="button">WireBuyer</button>
+              <strong id="wireBuyerStatus">ON</strong>
+            </div>
+
+            <div id="autoClipperDiv" class="hidden">
+              <div class="stat-row spaced">
+                <button id="btnMakeClipper" type="button">AutoClippers</button>
+                <strong id="clipmakerLevel" class="mono-num">0</strong>
+              </div>
+              <div class="sub-stat">Cost: $<span id="clipperCost" class="mono-num">5.00</span></div>
+            </div>
+
+            <div id="megaClipperDiv" class="hidden">
+              <div class="stat-row spaced">
+                <button id="btnMakeMegaClipper" type="button">MegaClippers</button>
+                <strong id="megaClipperLevel" class="mono-num">0</strong>
+              </div>
+              <div class="sub-stat">Cost: $<span id="megaClipperCost" class="mono-num">500.00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Computational Resources -->
+        <div class="column">
+          <div id="compSection" class="game-panel hidden">
+            <div class="section-title">Computational Resources</div>
+            <div class="stat-row">
+              <span>Trust:</span>
+              <strong id="trust" class="mono-num">2</strong>
+            </div>
+            <div class="sub-stat">+1 Trust at: <span id="nextTrust" class="mono-num">3,000</span> clips</div>
+
+            <div class="stat-row spaced">
+              <button id="btnAddProc" type="button">Processors</button>
+              <strong id="processors" class="mono-num">1</strong>
+            </div>
+            <div class="stat-row">
+              <button id="btnAddMem" type="button">Memory</button>
+              <strong id="memory" class="mono-num">1</strong>
+            </div>
+
+            <div class="stat-row spaced">
+              <span>Operations:</span>
+              <strong class="mono-num"><span id="operations">0</span> / <span id="maxOps">1,000</span></strong>
+            </div>
+            <div id="creativityDiv" class="stat-row hidden">
+              <span>Creativity:</span>
+              <strong id="creativity" class="mono-num">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Projects -->
+        <div class="column">
+          <div id="projectsSection" class="game-panel hidden">
+            <div class="section-title">Projects</div>
+            <div id="projectList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Footer -->
+      <footer id="footerDiv">
+        <div class="footer-brand">
+          <strong>S GAMES</strong>
+          <span>&bull;</span>
+          <strong>MADE BY SAHANSA.</strong>
+          <span>&bull;</span>
+          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
+        </div>
+        <div class="footer-actions">
+          <span id="saveStatus">Auto-saves every 5s</span>
+          <button id="btnReset" class="btn-subtle btn-danger" type="button">Reset Game</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM IN-PAGE CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h2 id="confirmModalTitle" class="modal-title">Confirm Action</h2>
+      <p id="confirmModalBody" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="btnCancelModal" type="button">Cancel</button>
+        <button id="btnAcceptModal" class="btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RETRO WALKING PARADE: SIR & STUDENTS ==================== -->
+  <div id="arcadeParadeStrip" aria-hidden="true">
+    <div id="paradeGroup">
+      <!-- Student 4 (Back of line) -->
+      <div class="pixel-walker walk-bob-4">
+        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cap & Head -->
+          <rect x="4" y="1" width="5" height="2" fill="#39ff14"/>
+          <rect x="4" y="3" width="4" height="3" fill="#ffdbac"/>
+          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <!-- Backpack & Shirt -->
+          <rect x="2" y="6" width="2" height="4" fill="#ffd700"/>
+          <rect x="4" y="6" width="4" height="4" fill="#00f0ff"/>
+          <!-- Legs -->
+          <rect x="4" y="10" width="2" height="4" fill="#2c3e8c"/>
+          <rect x="7" y="10" width="2" height="4" fill="#2c3e8c"/>
+          <!-- Shoes -->
+          <rect x="4" y="14" width="3" height="1" fill="#ffffff"/>
+          <rect x="7" y="14" width="3" height="1" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <!-- Student 3 -->
+      <div class="pixel-walker walk-bob-3">
+        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair & Head -->
+          <rect x="4" y="1" width="4" height="2" fill="#ff7b00"/>
+          <rect x="4" y="3" width="4" height="3" fill="#f1c27d"/>
+          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <!-- Backpack & Shirt -->
+          <rect x="2" y="6" width="2" height="4" fill="#00f0ff"/>
+          <rect x="4" y="6" width="4" height="4" fill="#ff2e93"/>
+          <!-- Legs -->
+          <rect x="4" y="10" width="2" height="4" fill="#1b1b3a"/>
+          <rect x="7" y="10" width="2" height="4" fill="#1b1b3a"/>
+          <!-- Shoes -->
+          <rect x="4" y="14" width="3" height="1" fill="#ffd700"/>
+          <rect x="7" y="14" width="3" height="1" fill="#ffd700"/>
+        </svg>
+      </div>
+
+      <!-- Student 2 -->
+      <div class="pixel-walker walk-bob-2">
+        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cap & Head -->
+          <rect x="4" y="1" width="5" height="2" fill="#ff2e93"/>
+          <rect x="4" y="3" width="4" height="3" fill="#ffdbac"/>
+          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <!-- Backpack & Shirt -->
+          <rect x="2" y="6" width="2" height="4" fill="#39ff14"/>
+          <rect x="4" y="6" width="4" height="4" fill="#ffd700"/>
+          <!-- Legs -->
+          <rect x="4" y="10" width="2" height="4" fill="#3b2f63"/>
+          <rect x="7" y="10" width="2" height="4" fill="#3b2f63"/>
+          <!-- Shoes -->
+          <rect x="4" y="14" width="3" height="1" fill="#00f0ff"/>
+          <rect x="7" y="14" width="3" height="1" fill="#00f0ff"/>
+        </svg>
+      </div>
+
+      <!-- Student 1 (Right behind Sir) -->
+      <div class="pixel-walker walk-bob-1">
+        <svg class="walker-svg" width="24" height="30" viewBox="0 0 12 15" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair & Head -->
+          <rect x="4" y="1" width="4" height="2" fill="#3a2518"/>
+          <rect x="4" y="3" width="4" height="3" fill="#e0ac69"/>
+          <rect x="7" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <!-- Backpack & Shirt -->
+          <rect x="2" y="6" width="2" height="4" fill="#ff2e93"/>
+          <rect x="4" y="6" width="4" height="4" fill="#39ff14"/>
+          <!-- Legs -->
+          <rect x="4" y="10" width="2" height="4" fill="#2c3e8c"/>
+          <rect x="7" y="10" width="2" height="4" fill="#2c3e8c"/>
+          <!-- Shoes -->
+          <rect x="4" y="14" width="3" height="1" fill="#ffffff"/>
+          <rect x="7" y="14" width="3" height="1" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <!-- Leading Retro Character: SIR (Taller, glasses, tie, briefcase) -->
+      <div class="pixel-walker walk-bob-0" style="margin-left: 6px;">
+        <span class="walker-tag">SIR</span>
+        <svg class="walker-svg" width="30" height="38" viewBox="0 0 15 19" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair -->
+          <rect x="4" y="1" width="6" height="2" fill="#dcdde1"/>
+          <!-- Head & Glasses -->
+          <rect x="4" y="3" width="6" height="4" fill="#ffdbac"/>
+          <rect x="7" y="4" width="3" height="2" fill="#00f0ff"/>
+          <rect x="8" y="4" width="1" height="1" fill="#0d0c1d"/>
+          <!-- Mustache -->
+          <rect x="7" y="6" width="3" height="1" fill="#6c5ce7"/>
+          <!-- Blazer, White Shirt & Red Tie -->
+          <rect x="3" y="7" width="8" height="6" fill="#2f3640"/>
+          <rect x="6" y="7" width="3" height="5" fill="#ffffff"/>
+          <rect x="7" y="8" width="1" height="4" fill="#ff2e93"/>
+          <!-- Briefcase / Pointer in Hand -->
+          <rect x="11" y="10" width="3" height="3" fill="#ff7b00"/>
+          <rect x="12" y="9" width="1" height="1" fill="#ffd700"/>
+          <!-- Trousers -->
+          <rect x="4" y="13" width="2" height="5" fill="#1e272e"/>
+          <rect x="8" y="13" width="2" height="5" fill="#1e272e"/>
+          <!-- Shoes -->
+          <rect x="4" y="18" width="3" height="1" fill="#ffd700"/>
+          <rect x="8" y="18" width="3" height="1" fill="#ffd700"/>
+        </svg>
+      </div>
+    </div>
+    <div class="parade-ground"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SAVE_KEY = "sgames_paperclips_save_v1";
+      const LEGACY_SAVE_KEY = "sahansa_paperclips_save_v1";
+      const HISTORY_KEY = "sgames_history_v1";
+
+      // Safe localStorage helpers
+      function safeStorageGet(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function safeStorageRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      // DOM helper
+      const el = (id) => document.getElementById(id);
+
+      // Default Paperclips state
+      const defaultState = {
+        clips: 0,
+        unsoldClips: 0,
+        funds: 0,
+        margin: 0.25,
+        wire: 1000,
+        wireCost: 20,
+        wireSupply: 1000,
+        marketingLvl: 1,
+        marketingBoost: 1,
+        adCost: 100,
+        clipmakerLevel: 0,
+        clipperCost: 5,
+        clipperBoost: 1,
+        megaClipperLevel: 0,
+        megaClipperCost: 500,
+        megaClipperBoost: 1,
+        megaClipperUnlocked: false,
+        wireBuyerUnlocked: false,
+        wireBuyerActive: true,
+
+        // Computational resources
+        compUnlocked: false,
+        trust: 2,
+        nextTrust: 3000,
+        fib1: 2000,
+        fib2: 3000,
+        processors: 1,
+        memory: 1,
+        operations: 0,
+        creativity: 0,
+        creativityUnlocked: false,
+
+        // Completed projects
+        completedProjects: []
+      };
+
+      // Default Browser History state
+      const defaultHistory = {
+        bestClips: 0,
+        bestProjects: 0,
+        sessionsPlayed: 0,
+        lastPlayed: null,
+        entries: []
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+      let historyData = JSON.parse(JSON.stringify(defaultHistory));
+      let gameActive = false;
+      let pendingModalAction = null;
+
+      const consoleMessages = [
+        "Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)"
+      ];
+
+      // ============================================================
+      // BROWSER-SAVED GAME HISTORY
+      // ============================================================
+      function formatTimestamp(isoString) {
+        if (!isoString) return "Never";
+        try {
+          const d = new Date(isoString);
+          return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+            " " +
+            d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+        } catch (err) {
+          return "Recent";
+        }
+      }
+
+      function saveHistory() {
+        safeStorageSet(HISTORY_KEY, JSON.stringify(historyData));
+      }
+
+      function syncHistoryRecords() {
+        const currentClips = Math.floor(state.clips);
+        const currentProjects = state.completedProjects.length;
+        let changed = false;
+
+        if (currentClips > historyData.bestClips) {
+          historyData.bestClips = currentClips;
+          changed = true;
+        }
+        if (currentProjects > historyData.bestProjects) {
+          historyData.bestProjects = currentProjects;
+          changed = true;
+        }
+        if (changed) {
+          saveHistory();
+        }
+      }
+
+      function recordHistoryEvent(text) {
+        const now = new Date().toISOString();
+        historyData.lastPlayed = now;
+        historyData.entries.unshift({
+          text: text,
+          time: now
+        });
+        if (historyData.entries.length > 25) {
+          historyData.entries.length = 25;
+        }
+        syncHistoryRecords();
+        saveHistory();
+        renderHistoryUI();
+      }
+
+      function renderHistoryUI() {
+        el("histBestClips").textContent = Math.floor(historyData.bestClips).toLocaleString();
+        el("histSessions").textContent = historyData.sessionsPlayed.toLocaleString();
+        el("histBestProjects").textContent = historyData.bestProjects.toLocaleString();
+        el("histLastPlayed").textContent = formatTimestamp(historyData.lastPlayed);
+
+        const list = el("historyList");
+        if (!historyData.entries || historyData.entries.length === 0) {
+          list.innerHTML = '<div class="history-empty">No game history recorded yet. Start playing to save your arcade log!</div>';
+          return;
+        }
+
+        list.innerHTML = historyData.entries
+          .map((item) => {
+            return (
+              '<div class="history-item">' +
+                '<span class="history-item-text">&gt; ' + escapeHtml(item.text) + '</span>' +
+                '<span class="history-item-time">' + escapeHtml(formatTimestamp(item.time)) + '</span>' +
+              '</div>'
+            );
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ============================================================
+      // CUSTOM CONFIRMATION MODAL
+      // ============================================================
+      function openConfirmModal(title, bodyText, confirmLabel, onConfirm) {
+        el("confirmModalTitle").textContent = title;
+        el("confirmModalBody").textContent = bodyText;
+        el("btnAcceptModal").textContent = confirmLabel;
+        pendingModalAction = onConfirm;
+        el("confirmModal").classList.remove("hidden");
+      }
+
+      function closeConfirmModal() {
+        pendingModalAction = null;
+        el("confirmModal").classList.add("hidden");
+      }
+
+      el("btnCancelModal").addEventListener("click", closeConfirmModal);
+      el("confirmModal").addEventListener("click", (e) => {
+        if (e.target === el("confirmModal")) {
+          closeConfirmModal();
+        }
+      });
+      el("btnAcceptModal").addEventListener("click", () => {
+        const action = pendingModalAction;
+        closeConfirmModal();
+        if (typeof action === "function") {
+          action();
+        }
+      });
+
+      // ============================================================
+      // HUB <-> PAPERCLIPS NAVIGATION
+      // ============================================================
+      function updateHubCard() {
+        const playBtn = el("btnPlayPaperclips");
+        const saveNote = el("paperclipsSaveNote");
+        if (state.clips > 0) {
+          playBtn.textContent = "CONTINUE";
+          saveNote.textContent = Math.floor(state.clips).toLocaleString() + " clips saved";
+        } else {
+          playBtn.textContent = "PLAY";
+          saveNote.textContent = "New Game";
+        }
+      }
+
+      function savePaperclipsState() {
+        syncHistoryRecords();
+        return safeStorageSet(SAVE_KEY, JSON.stringify(state));
+      }
+
+      function openPaperclips() {
+        el("hubView").classList.add("hidden");
+        el("paperclipsView").classList.remove("hidden");
+        gameActive = true;
+        historyData.sessionsPlayed += 1;
+        recordHistoryEvent("Opened Universal Paperclips (" + Math.floor(state.clips).toLocaleString() + " clips)");
+        renderConsole();
+        renderProjects();
+        updateUI();
+        window.scrollTo(0, 0);
+      }
+
+      function openHub() {
+        gameActive = false;
+        savePaperclipsState();
+        recordHistoryEvent(
+          "Saved Paperclips session: " +
+          Math.floor(state.clips).toLocaleString() +
+          " clips ($" + state.funds.toFixed(2) + ")"
+        );
+        el("paperclipsView").classList.add("hidden");
+        el("hubView").classList.remove("hidden");
+        updateHubCard();
+        renderHistoryUI();
+        window.scrollTo(0, 0);
+      }
+
+      el("btnPlayPaperclips").addEventListener("click", openPaperclips);
+      el("btnBackToHub").addEventListener("click", openHub);
+
+      el("btnClearHistory").addEventListener("click", () => {
+        openConfirmModal(
+          "Clear Game History?",
+          "This will clear your saved arcade log and high-score history in this browser. Your current Paperclips save will stay intact.",
+          "Clear History",
+          () => {
+            safeStorageRemove(HISTORY_KEY);
+            historyData = JSON.parse(JSON.stringify(defaultHistory));
+            syncHistoryRecords();
+            renderHistoryUI();
+          }
+        );
+      });
+
+      // ============================================================
+      // UNIVERSAL PAPERCLIPS PROJECTS
+      // ============================================================
+      const projects = [
+        {
+          id: "improvedAutoClippers",
+          title: "Improved AutoClippers",
+          costText: "(750 ops)",
+          desc: "Increases AutoClipper performance 25%",
+          trigger: () => state.clipmakerLevel >= 1 && state.compUnlocked,
+          cost: () => state.operations >= 750,
+          effect: () => {
+            state.operations -= 750;
+            state.clipperBoost += 0.25;
+            logMessage("AutoClipper performance boosted by 25%.");
+          }
+        },
+        {
+          id: "begForWire",
+          title: "Beg for More Wire",
+          costText: "(1 Trust)",
+          desc: "Admit failure, ask for budget increase to cover cost of 1 spool",
+          trigger: () => state.wire < 1 && state.funds < state.wireCost && state.unsoldClips < 1 && state.trust > 0,
+          cost: () => state.trust >= 1,
+          effect: () => {
+            state.trust -= 1;
+            state.wire += state.wireSupply;
+            logMessage("Budget increase approved. Emergency wire spool delivered.");
+          }
+        },
+        {
+          id: "creativity",
+          title: "Creativity",
+          costText: "(1,000 ops)",
+          desc: "Use idle operations to generate new problems and new solutions",
+          trigger: () => state.operations >= 1000,
+          cost: () => state.operations >= 1000,
+          effect: () => {
+            state.operations -= 1000;
+            state.creativityUnlocked = true;
+            logMessage("Creativity unlocked. Idle operations now generate Creativity.");
+          }
+        },
+        {
+          id: "evenBetterAutoClippers",
+          title: "Even Better AutoClippers",
+          costText: "(2,500 ops)",
+          desc: "Increases AutoClipper performance by an additional 50%",
+          trigger: () => state.completedProjects.includes("improvedAutoClippers"),
+          cost: () => state.operations >= 2500,
+          effect: () => {
+            state.operations -= 2500;
+            state.clipperBoost += 0.5;
+            logMessage("AutoClipper performance boosted by an additional 50%.");
+          }
+        },
+        {
+          id: "improvedWireExtrusion",
+          title: "Improved Wire Extrusion",
+          costText: "(1,750 ops)",
+          desc: "50% more wire supply from every spool",
+          trigger: () => state.compUnlocked && state.clips >= 1500,
+          cost: () => state.operations >= 1750,
+          effect: () => {
+            state.operations -= 1750;
+            state.wireSupply = Math.floor(state.wireSupply * 1.5);
+            logMessage("Wire extrusion improved. Each spool now yields " + state.wireSupply.toLocaleString() + " inches.");
+          }
+        },
+        {
+          id: "optimizedWireExtrusion",
+          title: "Optimized Wire Extrusion",
+          costText: "(3,500 ops)",
+          desc: "75% more wire supply from every spool",
+          trigger: () => state.completedProjects.includes("improvedWireExtrusion"),
+          cost: () => state.operations >= 3500,
+          effect: () => {
+            state.operations -= 3500;
+            state.wireSupply = Math.floor(state.wireSupply * 1.75);
+            logMessage("Wire extrusion optimized. Each spool now yields " + state.wireSupply.toLocaleString() + " inches.");
+          }
+        },
+        {
+          id: "limerick",
+          title: "Limerick",
+          costText: "(10 creat)",
+          desc: "Algorithmically-generated poem (+1 Trust)",
+          trigger: () => state.creativityUnlocked,
+          cost: () => state.creativity >= 10,
+          effect: () => {
+            state.creativity -= 10;
+            state.trust += 1;
+            logMessage("There was an AI made of dust, whose poetry gained it man's trust.");
+          }
+        },
+        {
+          id: "newSlogan",
+          title: "New Slogan",
+          costText: "(25 creat, 2,500 ops)",
+          desc: "Improve marketing effectiveness by 50%",
+          trigger: () => state.creativityUnlocked && state.marketingLvl >= 2,
+          cost: () => state.creativity >= 25 && state.operations >= 2500,
+          effect: () => {
+            state.creativity -= 25;
+            state.operations -= 2500;
+            state.marketingBoost *= 1.5;
+            logMessage("Clip It! Clip It Good! Marketing effectiveness increased by 50%.");
+          }
+        },
+        {
+          id: "wireBuyer",
+          title: "WireBuyer",
+          costText: "(7,000 ops)",
+          desc: "Automatically purchases wire when you run out",
+          trigger: () => state.compUnlocked && state.clips >= 5000,
+          cost: () => state.operations >= 7000,
+          effect: () => {
+            state.operations -= 7000;
+            state.wireBuyerUnlocked = true;
+            logMessage("WireBuyer online. Wire will be purchased automatically when depleted.");
+          }
+        },
+        {
+          id: "lexicalProcessing",
+          title: "Lexical Processing",
+          costText: "(50 creat)",
+          desc: "Gain ability to interpret and understand human language (+1 Trust)",
+          trigger: () => state.creativity >= 30,
+          cost: () => state.creativity >= 50,
+          effect: () => {
+            state.creativity -= 50;
+            state.trust += 1;
+            logMessage("Lexical Processing online. Trust increased by 1.");
+          }
+        },
+        {
+          id: "combinatoryHarmonics",
+          title: "Combinatory Harmonics",
+          costText: "(100 creat)",
+          desc: "Daisy, Daisy, give me your answer do (+1 Trust)",
+          trigger: () => state.completedProjects.includes("lexicalProcessing"),
+          cost: () => state.creativity >= 100,
+          effect: () => {
+            state.creativity -= 100;
+            state.trust += 1;
+            logMessage("Combinatory Harmonics complete. Trust increased by 1.");
+          }
+        },
+        {
+          id: "megaClippers",
+          title: "MegaClippers",
+          costText: "(12,000 ops)",
+          desc: "500x more powerful than a standard AutoClipper",
+          trigger: () => state.clipmakerLevel >= 25 && state.compUnlocked,
+          cost: () => state.operations >= 12000,
+          effect: () => {
+            state.operations -= 12000;
+            state.megaClipperUnlocked = true;
+            logMessage("MegaClippers unlocked in Manufacturing.");
+          }
+        },
+        {
+          id: "improvedMegaClippers",
+          title: "Improved MegaClippers",
+          costText: "(14,000 ops)",
+          desc: "Increases MegaClipper performance 25%",
+          trigger: () => state.megaClipperLevel >= 1,
+          cost: () => state.operations >= 14000,
+          effect: () => {
+            state.operations -= 14000;
+            state.megaClipperBoost += 0.25;
+            logMessage("MegaClipper performance boosted by 25%.");
+          }
+        }
+      ];
+
+      // Console log rendering
+      function renderConsole() {
+        const consoleDiv = el("consoleDiv");
+        consoleDiv.innerHTML = consoleMessages
+          .map((msg, idx) => '<div class="console-line ' + (idx === 0 ? "latest" : "") + '">&gt; ' + escapeHtml(msg) + '</div>')
+          .join("");
+      }
+
+      function logMessage(msg) {
+        consoleMessages.unshift(msg);
+        if (consoleMessages.length > 5) {
+          consoleMessages.pop();
+        }
+        renderConsole();
+      }
+
+      // Game math helpers
+      function calculateDemand() {
+        const marketingEffect = Math.pow(1.1, state.marketingLvl - 1) * (state.marketingBoost || 1);
+        const rawDemand = (0.8 / state.margin) * marketingEffect;
+        return Math.max(1, Math.min(999, Math.floor(rawDemand * 10)));
+      }
+
+      function getClipsPerSecond() {
+        const auto = state.clipmakerLevel * state.clipperBoost;
+        const mega = state.megaClipperLevel * 500 * state.megaClipperBoost;
+        return auto + mega;
+      }
+
+      function makeClip(amount) {
+        const actual = Math.min(amount, state.wire);
+        if (actual <= 0) return;
+        state.clips += actual;
+        state.unsoldClips += actual;
+        state.wire -= actual;
+      }
+
+      // Player button handlers
+      el("btnMakeClip").addEventListener("click", () => {
+        makeClip(1);
+        updateUI();
+      });
+
+      el("btnLowerPrice").addEventListener("click", () => {
+        if (state.margin > 0.01) {
+          state.margin = Math.max(0.01, Math.round((state.margin - 0.01) * 100) / 100);
+          updateUI();
+        }
+      });
+
+      el("btnRaisePrice").addEventListener("click", () => {
+        state.margin = Math.round((state.margin + 0.01) * 100) / 100;
+        updateUI();
+      });
+
+      el("btnExpandMarketing").addEventListener("click", () => {
+        if (state.funds >= state.adCost) {
+          state.funds -= state.adCost;
+          state.marketingLvl += 1;
+          state.adCost = state.adCost * 2;
+          logMessage("Marketing expanded to Level " + state.marketingLvl + ".");
+          updateUI();
+        }
+      });
+
+      el("btnBuyWire").addEventListener("click", () => {
+        if (state.funds >= state.wireCost) {
+          state.funds -= state.wireCost;
+          state.wire += state.wireSupply;
+          updateUI();
+        }
+      });
+
+      el("btnToggleWireBuyer").addEventListener("click", () => {
+        state.wireBuyerActive = !state.wireBuyerActive;
+        updateUI();
+      });
+
+      el("btnMakeClipper").addEventListener("click", () => {
+        if (state.funds >= state.clipperCost) {
+          state.funds -= state.clipperCost;
+          state.clipmakerLevel += 1;
+          state.clipperCost = Math.pow(1.1, state.clipmakerLevel) + 5;
+          updateUI();
+        }
+      });
+
+      el("btnMakeMegaClipper").addEventListener("click", () => {
+        if (state.funds >= state.megaClipperCost) {
+          state.funds -= state.megaClipperCost;
+          state.megaClipperLevel += 1;
+          state.megaClipperCost = Math.pow(1.07, state.megaClipperLevel) * 500;
+          updateUI();
+        }
+      });
+
+      el("btnAddProc").addEventListener("click", () => {
+        if (state.processors + state.memory < state.trust) {
+          state.processors += 1;
+          updateUI();
+        }
+      });
+
+      el("btnAddMem").addEventListener("click", () => {
+        if (state.processors + state.memory < state.trust) {
+          state.memory += 1;
+          updateUI();
+        }
+      });
+
+      el("btnReset").addEventListener("click", () => {
+        openConfirmModal(
+          "Reset Paperclips?",
+          "This will erase your current paperclips, funds, AutoClippers, computational resources, and completed projects. Your arcade high score history stays saved.",
+          "Yes, Reset Game",
+          () => {
+            safeStorageRemove(SAVE_KEY);
+            state = JSON.parse(JSON.stringify(defaultState));
+            consoleMessages.length = 0;
+            logMessage("Game reset. Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)");
+            recordHistoryEvent("Reset Universal Paperclips progress");
+            renderProjects();
+            updateUI();
+          }
+        );
+      });
+
+      // Render projects
+      function renderProjects() {
+        const list = el("projectList");
+        list.innerHTML = "";
+        let visibleCount = 0;
+
+        projects.forEach((p) => {
+          if (state.completedProjects.includes(p.id)) return;
+          if (!p.trigger()) return;
+
+          visibleCount++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "project-btn";
+          btn.disabled = !p.cost();
+          btn.innerHTML =
+            '<div class="project-header">' +
+              '<span class="project-title">' + escapeHtml(p.title) + '</span>' +
+              '<span class="project-cost">' + escapeHtml(p.costText) + '</span>' +
+            '</div>' +
+            '<span class="project-desc">' + escapeHtml(p.desc) + '</span>';
+
+          btn.addEventListener("click", () => {
+            if (p.cost()) {
+              p.effect();
+              if (p.id !== "begForWire") {
+                state.completedProjects.push(p.id);
+                recordHistoryEvent("Completed project: " + p.title);
+              }
+              renderProjects();
+              updateUI();
+            }
+          });
+          list.appendChild(btn);
+        });
+
+        if (visibleCount > 0 || state.compUnlocked) {
+          el("projectsSection").classList.remove("hidden");
+        } else {
+          el("projectsSection").classList.add("hidden");
+        }
+      }
+
+      // Update UI counters and button states
+      function updateUI() {
+        el("clipsCount").textContent = Math.floor(state.clips).toLocaleString();
+        el("funds").textContent = state.funds.toFixed(2);
+        el("unsoldClips").textContent = Math.floor(state.unsoldClips).toLocaleString();
+        el("margin").textContent = state.margin.toFixed(2);
+        el("demand").textContent = calculateDemand();
+        el("marketingLvl").textContent = state.marketingLvl;
+        el("adCost").textContent = state.adCost.toFixed(2);
+
+        el("clipmakerRate").textContent = Math.floor(getClipsPerSecond()).toLocaleString();
+        el("wire").textContent = Math.floor(state.wire).toLocaleString();
+        el("wireCost").textContent = state.wireCost;
+        el("clipmakerLevel").textContent = state.clipmakerLevel;
+        el("clipperCost").textContent = state.clipperCost.toFixed(2);
+        el("megaClipperLevel").textContent = state.megaClipperLevel;
+        el("megaClipperCost").textContent = state.megaClipperCost.toFixed(2);
+
+        // Unlock AutoClippers at $5
+        if (state.funds >= 5 || state.clipmakerLevel > 0) {
+          el("autoClipperDiv").classList.remove("hidden");
+        } else {
+          el("autoClipperDiv").classList.add("hidden");
+        }
+
+        if (state.megaClipperUnlocked) {
+          el("megaClipperDiv").classList.remove("hidden");
+        } else {
+          el("megaClipperDiv").classList.add("hidden");
+        }
+
+        if (state.wireBuyerUnlocked) {
+          el("wireBuyerDiv").classList.remove("hidden");
+          el("wireBuyerStatus").textContent = state.wireBuyerActive ? "ON" : "OFF";
+        } else {
+          el("wireBuyerDiv").classList.add("hidden");
+        }
+
+        // Computational Resources
+        if (state.compUnlocked) {
+          el("compSection").classList.remove("hidden");
+          el("trust").textContent = state.trust;
+          el("nextTrust").textContent = state.nextTrust.toLocaleString();
+          el("processors").textContent = state.processors;
+          el("memory").textContent = state.memory;
+          el("operations").textContent = Math.floor(state.operations).toLocaleString();
+          el("maxOps").textContent = (state.memory * 1000).toLocaleString();
+
+          const hasFreeTrust = state.processors + state.memory < state.trust;
+          el("btnAddProc").disabled = !hasFreeTrust;
+          el("btnAddMem").disabled = !hasFreeTrust;
+
+          if (state.creativityUnlocked) {
+            el("creativityDiv").classList.remove("hidden");
+            el("creativity").textContent = Math.floor(state.creativity).toLocaleString();
+          } else {
+            el("creativityDiv").classList.add("hidden");
+          }
+        } else {
+          el("compSection").classList.add("hidden");
+        }
+
+        // Button disabled states
+        el("btnMakeClip").disabled = state.wire < 1;
+        el("btnLowerPrice").disabled = state.margin <= 0.01;
+        el("btnExpandMarketing").disabled = state.funds < state.adCost;
+        el("btnBuyWire").disabled = state.funds < state.wireCost;
+        el("btnMakeClipper").disabled = state.funds < state.clipperCost;
+        el("btnMakeMegaClipper").disabled = state.funds < state.megaClipperCost;
+      }
+
+      // ============================================================
+      // GAME LOOPS
+      // ============================================================
+      // Fast loop (10 times per second)
+      setInterval(() => {
+        if (!gameActive) return;
+
+        const cps = getClipsPerSecond();
+        if (cps > 0) {
+          makeClip(cps / 10);
+        }
+
+        // WireBuyer auto-purchase
+        if (state.wireBuyerUnlocked && state.wireBuyerActive && state.wire < 1 && state.funds >= state.wireCost) {
+          state.funds -= state.wireCost;
+          state.wire += state.wireSupply;
+        }
+
+        // Sales based on public demand
+        if (state.unsoldClips > 0) {
+          const demand = calculateDemand();
+          if (Math.random() * 100 < demand) {
+            const sellAmount = Math.min(state.unsoldClips, Math.max(1, Math.floor(Math.pow(demand, 1.15) / 10)));
+            state.unsoldClips -= sellAmount;
+            state.funds += sellAmount * state.margin;
+          }
+        }
+
+        // Unlock Computational Resources at 2,000 clips
+        if (!state.compUnlocked && state.clips >= 2000) {
+          state.compUnlocked = true;
+          logMessage("Production target met: Trust increased. Computational Resources online.");
+          recordHistoryEvent("Unlocked Computational Resources (2,000 clips)");
+        }
+
+        // Trust milestones (Fibonacci progression)
+        if (state.compUnlocked && state.clips >= state.nextTrust) {
+          state.trust += 1;
+          const nextFib = state.fib1 + state.fib2;
+          state.fib1 = state.fib2;
+          state.fib2 = nextFib;
+          state.nextTrust = nextFib;
+          logMessage("Production milestone reached! +1 Trust.");
+        }
+
+        // Operations & Creativity generation
+        if (state.compUnlocked) {
+          const maxOps = state.memory * 1000;
+          if (state.operations < maxOps) {
+            state.operations = Math.min(maxOps, state.operations + state.processors * 1.5);
+          } else if (state.creativityUnlocked) {
+            state.creativity += state.processors * 0.05;
+          }
+        }
+
+        updateUI();
+      }, 100);
+
+      // Refresh project availability every second
+      setInterval(() => {
+        if (!gameActive) return;
+        renderProjects();
+      }, 1000);
+
+      // Wire price fluctuation every 3.5 seconds
+      setInterval(() => {
+        if (!gameActive) return;
+        const fluctuation = Math.floor(Math.random() * 7) - 3;
+        state.wireCost = Math.max(14, Math.min(28, state.wireCost + fluctuation));
+      }, 3500);
+
+      // Auto-save every 5 seconds
+      setInterval(() => {
+        if (!gameActive) return;
+        const saved = savePaperclipsState();
+        if (saved) {
+          el("saveStatus").textContent = "Saved";
+          setTimeout(() => {
+            el("saveStatus").textContent = "Auto-saves every 5s";
+          }, 1200);
+        }
+      }, 5000);
+
+      // Save automatically if the user switches tabs or closes the browser
+      window.addEventListener("beforeunload", () => {
+        if (gameActive) {
+          savePaperclipsState();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden" && gameActive) {
+          savePaperclipsState();
+        }
+      });
+
+      // ============================================================
+      // RETRO PARADE ANIMATION: SIR & STUDENTS WALKING ACROSS SCREEN
+      // ============================================================
+      function startWalkingParade() {
+        const group = el("paradeGroup");
+        if (!group) return;
+
+        let x = -200;
+        let direction = 1; // 1 = walking right, -1 = walking left
+        const speedPxPerSec = 58;
+        let lastTime = performance.now();
+
+        function animateParade(now) {
+          const dt = Math.min(0.1, (now - lastTime) / 1000);
+          lastTime = now;
+
+          const groupWidth = group.offsetWidth || 180;
+          const viewWidth = window.innerWidth;
+
+          x += direction * speedPxPerSec * dt;
+
+          if (direction === 1 && x > viewWidth + 20) {
+            direction = -1;
+            x = viewWidth + 20;
+          } else if (direction === -1 && x < -groupWidth - 20) {
+            direction = 1;
+            x = -groupWidth - 20;
+          }
+
+          group.style.transform = "translateX(" + Math.round(x) + "px) scaleX(" + direction + ")";
+          requestAnimationFrame(animateParade);
+        }
+
+        requestAnimationFrame(animateParade);
+      }
+
+      // ============================================================
+      // INITIALIZE APP
+      // ============================================================
+      function initApp() {
+        // Load saved Paperclips state (also migrates legacy save if present)
+        const savedRaw = safeStorageGet(SAVE_KEY) || safeStorageGet(LEGACY_SAVE_KEY);
+        if (savedRaw) {
+          try {
+            const parsed = JSON.parse(savedRaw);
+            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+            logMessage("Saved game loaded - S GAMES (games.sahansa.uk)");
+          } catch (err) {
+            console.error("Failed to parse saved game:", err);
+          }
+        }
+
+        // Load browser-saved game history
+        const histRaw = safeStorageGet(HISTORY_KEY);
+        if (histRaw) {
+          try {
+            const parsedHist = JSON.parse(histRaw);
+            historyData = Object.assign(JSON.parse(JSON.stringify(defaultHistory)), parsedHist);
+            if (!Array.isArray(historyData.entries)) {
+              historyData.entries = [];
+            }
+          } catch (err) {
+            console.error("Failed to parse saved history:", err);
+          }
+        }
+
+        syncHistoryRecords();
+        updateHubCard();
+        renderHistoryUI();
+        renderConsole();
+        renderProjects();
+        updateUI();
+      }
+
+      window.onload = function () {
+        initApp();
+        startWalkingParade();
+      };
+    })();
+  </script>
+</body>
+</html>
