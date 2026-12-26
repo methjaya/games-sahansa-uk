@@ -675,6 +675,240 @@
       margin-top: 8px;
     }
 
+    /* ==================== MIND GAMES: LIGHTS OUT & CODEBREAKER ==================== */
+    .mind-game-wrap {
+      max-width: 760px;
+      margin: 20px auto;
+      padding: 0 16px 24px 16px;
+    }
+
+    .mind-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mind-stat-pill {
+      flex: 1;
+      min-width: 110px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border-main);
+      border-radius: 4px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .mind-stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .mind-stat-val {
+      font-family: var(--pixel-font);
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .mind-banner {
+      background-color: var(--bg-console);
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .mind-banner.win {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .mind-banner.lose {
+      border-color: var(--danger);
+      color: #f0a8a8;
+    }
+
+    /* Lights Out 5x5 Grid */
+    .lo-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto 18px auto;
+    }
+
+    .lo-cell {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      padding: 0;
+      background-color: #16191f;
+      border: 2px solid #323844;
+      border-radius: 6px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+    }
+
+    .lo-cell:hover {
+      border-color: var(--border-light);
+    }
+
+    .lo-cell.on {
+      background-color: var(--accent);
+      border-color: #f5ce69;
+      box-shadow: 0 0 12px rgba(224, 168, 46, 0.35), inset 0 0 6px rgba(255, 255, 255, 0.35);
+    }
+
+    .lo-cell:active {
+      transform: scale(0.95);
+    }
+
+    .mind-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Codebreaker Deduction Board */
+    .cb-layout {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .cb-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cb-board {
+      background-color: var(--bg-console);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background-color: #16191f;
+      border: 1px solid #262b35;
+    }
+
+    .cb-row.active-row {
+      border-color: var(--accent);
+      background-color: #1e222b;
+    }
+
+    .cb-row-num {
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      color: var(--text-dim);
+      width: 24px;
+    }
+
+    .cb-slots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cb-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 2px solid var(--border-main);
+      background-color: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .cb-tok-1 { background-color: #a84242; border-color: #d16666; }
+    .cb-tok-2 { background-color: #b58428; border-color: #e0a82e; }
+    .cb-tok-3 { background-color: #468246; border-color: #6abf69; }
+    .cb-tok-4 { background-color: #45688a; border-color: #6b8cae; }
+    .cb-tok-5 { background-color: #6d5285; border-color: #9b7cb8; }
+    .cb-tok-6 { background-color: #3f7a7a; border-color: #66adad; }
+
+    .cb-pegs {
+      display: grid;
+      grid-template-columns: repeat(2, 12px);
+      gap: 4px;
+      padding: 2px 4px;
+    }
+
+    .cb-peg {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #242933;
+      border: 1px solid #3a404d;
+    }
+
+    .cb-peg.exact {
+      background-color: var(--green);
+      border-color: #9be39a;
+    }
+
+    .cb-peg.close {
+      background-color: var(--accent);
+      border-color: #f5ce69;
+    }
+
+    .cb-side-panel {
+      background-color: var(--bg-panel);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .cb-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cb-key {
+      font-family: var(--pixel-font);
+      font-size: 13px;
+      padding: 12px 0;
+      color: #ffffff;
+    }
+
+    .cb-legend {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-main);
+    }
+
+    .cb-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 5px 0;
+    }
+
     /* Custom In-Page Modal */
     .modal-backdrop {
       position: fixed;
@@ -866,32 +1100,112 @@
             </div>
           </div>
 
-          <!-- Coming Soon Card 1 -->
+          <!-- Playable Mind Game 2: Lights Out -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Grid Bulb SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="2" width="3" height="3" fill="#e0a82e"/>
+                    <rect x="6" y="2" width="4" height="3" fill="#3a404d"/>
+                    <rect x="11" y="2" width="3" height="3" fill="#e0a82e"/>
+                    <rect x="2" y="6" width="3" height="4" fill="#3a404d"/>
+                    <rect x="6" y="6" width="4" height="4" fill="#e0a82e"/>
+                    <rect x="11" y="6" width="3" height="4" fill="#3a404d"/>
+                    <rect x="2" y="11" width="3" height="3" fill="#e0a82e"/>
+                    <rect x="6" y="11" width="4" height="3" fill="#3a404d"/>
+                    <rect x="11" y="11" width="3" height="3" fill="#e0a82e"/>
+                  </svg>
+                  <h2 class="game-card-title">Lights Out</h2>
+                </div>
+                <span class="game-card-tag">PLAYABLE</span>
+              </div>
+              <p class="game-card-desc">
+                Classic 5x5 grid brain teaser. Tapping a tile flips it and its neighbors. Turn every light off to advance!
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayLightsOut" class="btn-primary" type="button">PLAY</button>
+              <span id="lightsOutSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- Playable Mind Game 3: Codebreaker -->
+          <div class="game-card">
+            <div>
+              <div class="game-card-top">
+                <div class="game-card-title-wrap">
+                  <!-- Pixel Padlock SVG -->
+                  <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="5" y="2" width="6" height="2" fill="#9aa0ac"/>
+                    <rect x="4" y="4" width="2" height="3" fill="#9aa0ac"/>
+                    <rect x="10" y="4" width="2" height="3" fill="#9aa0ac"/>
+                    <rect x="3" y="7" width="10" height="7" fill="#c94a4a"/>
+                    <rect x="7" y="9" width="2" height="3" fill="#e0a82e"/>
+                  </svg>
+                  <h2 class="game-card-title">Codebreaker</h2>
+                </div>
+                <span class="game-card-tag">PLAYABLE</span>
+              </div>
+              <p class="game-card-desc">
+                Deduction mind game. Crack the secret 4-digit code (1 to 6) in 10 tries using exact and close peg clues.
+              </p>
+            </div>
+            <div class="game-card-actions">
+              <button id="btnPlayCodebreaker" class="btn-primary" type="button">PLAY</button>
+              <span id="codebreakerSaveNote" class="sub-stat" style="margin: 0; color: var(--green);"></span>
+            </div>
+          </div>
+
+          <!-- Coming Soon Card -->
           <div class="game-card coming-soon">
             <div>
               <div class="game-card-top">
                 <div class="game-card-title-wrap">
-                  <!-- Pixel Space Alien SVG -->
+                  <!-- Pixel Trophy SVG -->
                   <svg class="card-pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="4" y="3" width="2" height="2" fill="#6abf69"/>
-                    <rect x="10" y="3" width="2" height="2" fill="#6abf69"/>
-                    <rect x="3" y="5" width="10" height="5" fill="#6abf69"/>
-                    <rect x="5" y="6" width="2" height="2" fill="#14161a"/>
-                    <rect x="9" y="6" width="2" height="2" fill="#14161a"/>
-                    <rect x="2" y="10" width="2" height="3" fill="#6abf69"/>
-                    <rect x="12" y="10" width="2" height="3" fill="#6abf69"/>
-                    <rect x="5" y="10" width="6" height="2" fill="#6abf69"/>
+                    <rect x="4" y="2" width="8" height="6" fill="#e0a82e"/>
+                    <rect x="2" y="3" width="2" height="3" fill="#c99224"/>
+                    <rect x="12" y="3" width="2" height="3" fill="#c99224"/>
+                    <rect x="7" y="8" width="2" height="3" fill="#e0a82e"/>
+                    <rect x="5" y="11" width="6" height="3" fill="#4e5666"/>
                   </svg>
                   <h2 class="game-card-title">Coming Soon</h2>
                 </div>
                 <span class="game-card-tag">SOON</span>
               </div>
               <p class="game-card-desc">
-                A new retro arcade cabinet is being built for S Games. Check back soon!
+                More retro mind games and arcade cabinets are being built for games.sahansa.uk.
               </p>
             </div>
             <div class="game-card-actions">
               <button type="button" disabled>COMING SOON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browser-Saved Game History Section -->
+      <div class="section">
+        <div class="section-title">Browser-Saved Game History</div>
+        <div class="history-panel">
+          <div class="history-stats-grid">
+            <div class="history-stat-box">
+              <div class="history-stat-label">Best Clips</div>
+              <div id="histBestClips" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Lights Out Lvl</div>
+              <div id="histLightsOut" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Codes Cracked</div>
+              <div id="histCodesCracked" class="history-stat-value mono-num">0</div>
+            </div>
+            <div class="history-stat-box">
+              <div class="history-stat-label">Sessions Played</div>
+              <div id="histSessions" class="history-stat-value mono-num">0</div>
             </div>
           </div>
 
@@ -1145,6 +1459,152 @@
     </div>
   </div>
 
+  <!-- ==================== LIGHTS OUT GAME VIEW ==================== -->
+  <div id="lightsOutView" class="hidden">
+    <div id="hubTopBar">
+      <span>&gt; S GAMES - LIGHTS OUT LOGIC PUZZLE</span>
+      <span class="blink-coin">TURN ALL LIGHTS OFF</span>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">LIGHTS OUT</h1>
+          <p class="hub-subtitle">Click a tile to flip itself and its 4 neighbors. Clear the board!</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button id="btnBackFromLO" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <div class="mind-status-bar">
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Level</div>
+            <div id="loLevel" class="mind-stat-val mono-num">1</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Moves</div>
+            <div id="loMoves" class="mind-stat-val mono-num">0</div>
+          </div>
+          <div class="mind-stat-pill">
+            <div class="mind-stat-label">Best Level</div>
+            <div id="loBestLevel" class="mind-stat-val mono-num">0</div>
+          </div>
+        </div>
+
+        <div id="loBanner" class="mind-banner">Every puzzle is guaranteed solvable. Clear all amber lights!</div>
+
+        <div id="loBoard" class="lo-board" role="grid" aria-label="Lights Out 5 by 5 grid"></div>
+
+        <div class="mind-controls">
+          <button id="btnLOResetBoard" type="button">Retry Level</button>
+          <button id="btnLONewPuzzle" type="button">New Puzzle</button>
+          <button id="btnLONextLevel" class="btn-primary hidden" type="button">NEXT LEVEL -&gt;</button>
+        </div>
+      </div>
+
+      <footer class="hub-footer">
+        <div class="footer-brand">
+          <strong>S GAMES</strong>
+          <span>&bull;</span>
+          <strong>MADE BY SAHANSA.</strong>
+          <span>&bull;</span>
+          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
+        </div>
+        <span>Progress auto-saves to browser.</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== CODEBREAKER GAME VIEW ==================== -->
+  <div id="codebreakerView" class="hidden">
+    <div id="hubTopBar">
+      <span>&gt; S GAMES - CODEBREAKER DEDUCTION</span>
+      <span class="blink-coin">CRACK THE 4-DIGIT CODE</span>
+    </div>
+
+    <div class="mind-game-wrap">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title" style="font-size: 18px;">CODEBREAKER</h1>
+          <p class="hub-subtitle">Guess the secret 4-digit code (digits 1 to 6, repeats allowed) in 10 tries.</p>
+        </div>
+        <div class="header-right">
+          <div><strong>S GAMES - MADE BY SAHANSA.</strong></div>
+          <div class="header-nav">
+            <button id="btnBackFromCB" class="btn-subtle" type="button">&lt;- Back to S Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mind-status-bar">
+        <div class="mind-stat-pill">
+          <div class="mind-stat-label">Attempts</div>
+          <div id="cbAttempts" class="mind-stat-val mono-num">0 / 10</div>
+        </div>
+        <div class="mind-stat-pill">
+          <div class="mind-stat-label">Codes Cracked</div>
+          <div id="cbWins" class="mind-stat-val mono-num">0</div>
+        </div>
+        <div class="mind-stat-pill">
+          <div class="mind-stat-label">Win Streak</div>
+          <div id="cbStreak" class="mind-stat-val mono-num">0</div>
+        </div>
+      </div>
+
+      <div id="cbBanner" class="mind-banner">Enter 4 digits using the keypad or your keyboard (1-6), then submit.</div>
+
+      <div class="cb-layout">
+        <div id="cbBoard" class="cb-board"></div>
+
+        <div class="cb-side-panel">
+          <div class="section-title">Keypad (1 - 6)</div>
+          <div class="cb-keypad">
+            <button class="cb-key cb-tok-1" data-digit="1" type="button">1</button>
+            <button class="cb-key cb-tok-2" data-digit="2" type="button">2</button>
+            <button class="cb-key cb-tok-3" data-digit="3" type="button">3</button>
+            <button class="cb-key cb-tok-4" data-digit="4" type="button">4</button>
+            <button class="cb-key cb-tok-5" data-digit="5" type="button">5</button>
+            <button class="cb-key cb-tok-6" data-digit="6" type="button">6</button>
+          </div>
+
+          <div class="mind-controls" style="margin-bottom: 10px;">
+            <button id="btnCBBack" type="button" style="flex: 1;">Delete</button>
+            <button id="btnCBSubmit" class="btn-primary" type="button" style="flex: 1;">SUBMIT</button>
+          </div>
+
+          <button id="btnCBNewGame" type="button" style="width: 100%;">New Secret Code</button>
+
+          <div class="cb-legend">
+            <div class="cb-legend-row">
+              <span class="cb-peg exact"></span>
+              <span>Green = Right digit &amp; right spot</span>
+            </div>
+            <div class="cb-legend-row">
+              <span class="cb-peg close"></span>
+              <span>Amber = Right digit, wrong spot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hub-footer">
+        <div class="footer-brand">
+          <strong>S GAMES</strong>
+          <span>&bull;</span>
+          <strong>MADE BY SAHANSA.</strong>
+          <span>&bull;</span>
+          <a href="https://games.sahansa.uk" target="_blank" rel="noopener noreferrer">games.sahansa.uk</a>
+        </div>
+        <span>Wins save automatically to browser.</span>
+      </footer>
+    </div>
+  </div>
+
   <!-- ==================== CUSTOM IN-PAGE CONFIRMATION MODAL ==================== -->
   <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-card">
@@ -1274,6 +1734,8 @@
       const SAVE_KEY = "sgames_paperclips_save_v1";
       const LEGACY_SAVE_KEY = "sahansa_paperclips_save_v1";
       const HISTORY_KEY = "sgames_history_v1";
+      const LIGHTS_OUT_KEY = "sgames_lightsout_v1";
+      const CODEBREAKER_KEY = "sgames_codebreaker_v1";
 
       // Safe localStorage helpers
       function safeStorageGet(key) {
@@ -1346,6 +1808,8 @@
       const defaultHistory = {
         bestClips: 0,
         bestProjects: 0,
+        lightsOutBestLevel: 0,
+        codebreakerWins: 0,
         sessionsPlayed: 0,
         lastPlayed: null,
         entries: []
@@ -1353,6 +1817,7 @@
 
       let state = JSON.parse(JSON.stringify(defaultState));
       let historyData = JSON.parse(JSON.stringify(defaultHistory));
+      let activeView = "hub";
       let gameActive = false;
       let pendingModalAction = null;
 
@@ -1414,9 +1879,9 @@
 
       function renderHistoryUI() {
         el("histBestClips").textContent = Math.floor(historyData.bestClips).toLocaleString();
+        el("histLightsOut").textContent = (historyData.lightsOutBestLevel || 0).toLocaleString();
+        el("histCodesCracked").textContent = (historyData.codebreakerWins || 0).toLocaleString();
         el("histSessions").textContent = historyData.sessionsPlayed.toLocaleString();
-        el("histBestProjects").textContent = historyData.bestProjects.toLocaleString();
-        el("histLastPlayed").textContent = formatTimestamp(historyData.lastPlayed);
 
         const list = el("historyList");
         if (!historyData.entries || historyData.entries.length === 0) {
@@ -1445,37 +1910,7 @@
       }
 
       // ============================================================
-      // CUSTOM CONFIRMATION MODAL
-      // ============================================================
-      function openConfirmModal(title, bodyText, confirmLabel, onConfirm) {
-        el("confirmModalTitle").textContent = title;
-        el("confirmModalBody").textContent = bodyText;
-        el("btnAcceptModal").textContent = confirmLabel;
-        pendingModalAction = onConfirm;
-        el("confirmModal").classList.remove("hidden");
-      }
-
-      function closeConfirmModal() {
-        pendingModalAction = null;
-        el("confirmModal").classList.add("hidden");
-      }
-
-      el("btnCancelModal").addEventListener("click", closeConfirmModal);
-      el("confirmModal").addEventListener("click", (e) => {
-        if (e.target === el("confirmModal")) {
-          closeConfirmModal();
-        }
-      });
-      el("btnAcceptModal").addEventListener("click", () => {
-        const action = pendingModalAction;
-        closeConfirmModal();
-        if (typeof action === "function") {
-          action();
-        }
-      });
-
-      // ============================================================
-      // HUB <-> PAPERCLIPS NAVIGATION
+      // HUB <-> GAME NAVIGATION
       // ============================================================
       function updateHubCard() {
         const playBtn = el("btnPlayPaperclips");
@@ -1487,6 +1922,12 @@
           playBtn.textContent = "PLAY";
           saveNote.textContent = "New Game";
         }
+
+        el("lightsOutSaveNote").textContent =
+          loState.bestLevel > 0 ? "Best: Level " + loState.bestLevel : "5x5 Logic";
+
+        el("codebreakerSaveNote").textContent =
+          cbState.wins > 0 ? cbState.wins + " cracked" : "10 Tries";
       }
 
       function savePaperclipsState() {
@@ -1494,9 +1935,17 @@
         return safeStorageSet(SAVE_KEY, JSON.stringify(state));
       }
 
-      function openPaperclips() {
+      function hideAllViews() {
         el("hubView").classList.add("hidden");
+        el("paperclipsView").classList.add("hidden");
+        el("lightsOutView").classList.add("hidden");
+        el("codebreakerView").classList.add("hidden");
+      }
+
+      function openPaperclips() {
+        hideAllViews();
         el("paperclipsView").classList.remove("hidden");
+        activeView = "paperclips";
         gameActive = true;
         historyData.sessionsPlayed += 1;
         recordHistoryEvent("Opened Universal Paperclips (" + Math.floor(state.clips).toLocaleString() + " clips)");
@@ -1506,548 +1955,364 @@
         window.scrollTo(0, 0);
       }
 
-      function openHub() {
+      function openLightsOut() {
+        hideAllViews();
+        el("lightsOutView").classList.remove("hidden");
+        activeView = "lightsout";
         gameActive = false;
-        savePaperclipsState();
-        recordHistoryEvent(
-          "Saved Paperclips session: " +
-          Math.floor(state.clips).toLocaleString() +
-          " clips ($" + state.funds.toFixed(2) + ")"
-        );
-        el("paperclipsView").classList.add("hidden");
+        historyData.sessionsPlayed += 1;
+        recordHistoryEvent("Opened Lights Out (Level " + loState.level + ")");
+        renderLightsOut();
+        window.scrollTo(0, 0);
+      }
+
+      function openCodebreaker() {
+        hideAllViews();
+        el("codebreakerView").classList.remove("hidden");
+        activeView = "codebreaker";
+        gameActive = false;
+        historyData.sessionsPlayed += 1;
+        recordHistoryEvent("Opened Codebreaker");
+        renderCodebreaker();
+        window.scrollTo(0, 0);
+      }
+
+      function openHub() {
+        if (activeView === "paperclips") {
+          gameActive = false;
+          savePaperclipsState();
+          recordHistoryEvent(
+            "Saved Paperclips session: " +
+            Math.floor(state.clips).toLocaleString() +
+            " clips ($" + state.funds.toFixed(2) + ")"
+          );
+        }
+        hideAllViews();
         el("hubView").classList.remove("hidden");
+        activeView = "hub";
+        gameActive = false;
         updateHubCard();
         renderHistoryUI();
         window.scrollTo(0, 0);
       }
 
       el("btnPlayPaperclips").addEventListener("click", openPaperclips);
+      el("btnPlayLightsOut").addEventListener("click", openLightsOut);
+      el("btnPlayCodebreaker").addEventListener("click", openCodebreaker);
       el("btnBackToHub").addEventListener("click", openHub);
-
-      el("btnClearHistory").addEventListener("click", () => {
-        openConfirmModal(
-          "Clear Game History?",
-          "This will clear your saved arcade log and high-score history in this browser. Your current Paperclips save will stay intact.",
-          "Clear History",
-          () => {
-            safeStorageRemove(HISTORY_KEY);
-            historyData = JSON.parse(JSON.stringify(defaultHistory));
-            syncHistoryRecords();
-            renderHistoryUI();
-          }
-        );
-      });
+      el("btnBackFromLO").addEventListener("click", openHub);
+      el("btnBackFromCB").addEventListener("click", openHub);
 
       // ============================================================
-      // UNIVERSAL PAPERCLIPS PROJECTS
+      // MIND GAME 2: LIGHTS OUT (5x5 LOGIC PUZZLE)
       // ============================================================
-      const projects = [
-        {
-          id: "improvedAutoClippers",
-          title: "Improved AutoClippers",
-          costText: "(750 ops)",
-          desc: "Increases AutoClipper performance 25%",
-          trigger: () => state.clipmakerLevel >= 1 && state.compUnlocked,
-          cost: () => state.operations >= 750,
-          effect: () => {
-            state.operations -= 750;
-            state.clipperBoost += 0.25;
-            logMessage("AutoClipper performance boosted by 25%.");
-          }
-        },
-        {
-          id: "begForWire",
-          title: "Beg for More Wire",
-          costText: "(1 Trust)",
-          desc: "Admit failure, ask for budget increase to cover cost of 1 spool",
-          trigger: () => state.wire < 1 && state.funds < state.wireCost && state.unsoldClips < 1 && state.trust > 0,
-          cost: () => state.trust >= 1,
-          effect: () => {
-            state.trust -= 1;
-            state.wire += state.wireSupply;
-            logMessage("Budget increase approved. Emergency wire spool delivered.");
-          }
-        },
-        {
-          id: "creativity",
-          title: "Creativity",
-          costText: "(1,000 ops)",
-          desc: "Use idle operations to generate new problems and new solutions",
-          trigger: () => state.operations >= 1000,
-          cost: () => state.operations >= 1000,
-          effect: () => {
-            state.operations -= 1000;
-            state.creativityUnlocked = true;
-            logMessage("Creativity unlocked. Idle operations now generate Creativity.");
-          }
-        },
-        {
-          id: "evenBetterAutoClippers",
-          title: "Even Better AutoClippers",
-          costText: "(2,500 ops)",
-          desc: "Increases AutoClipper performance by an additional 50%",
-          trigger: () => state.completedProjects.includes("improvedAutoClippers"),
-          cost: () => state.operations >= 2500,
-          effect: () => {
-            state.operations -= 2500;
-            state.clipperBoost += 0.5;
-            logMessage("AutoClipper performance boosted by an additional 50%.");
-          }
-        },
-        {
-          id: "improvedWireExtrusion",
-          title: "Improved Wire Extrusion",
-          costText: "(1,750 ops)",
-          desc: "50% more wire supply from every spool",
-          trigger: () => state.compUnlocked && state.clips >= 1500,
-          cost: () => state.operations >= 1750,
-          effect: () => {
-            state.operations -= 1750;
-            state.wireSupply = Math.floor(state.wireSupply * 1.5);
-            logMessage("Wire extrusion improved. Each spool now yields " + state.wireSupply.toLocaleString() + " inches.");
-          }
-        },
-        {
-          id: "optimizedWireExtrusion",
-          title: "Optimized Wire Extrusion",
-          costText: "(3,500 ops)",
-          desc: "75% more wire supply from every spool",
-          trigger: () => state.completedProjects.includes("improvedWireExtrusion"),
-          cost: () => state.operations >= 3500,
-          effect: () => {
-            state.operations -= 3500;
-            state.wireSupply = Math.floor(state.wireSupply * 1.75);
-            logMessage("Wire extrusion optimized. Each spool now yields " + state.wireSupply.toLocaleString() + " inches.");
-          }
-        },
-        {
-          id: "limerick",
-          title: "Limerick",
-          costText: "(10 creat)",
-          desc: "Algorithmically-generated poem (+1 Trust)",
-          trigger: () => state.creativityUnlocked,
-          cost: () => state.creativity >= 10,
-          effect: () => {
-            state.creativity -= 10;
-            state.trust += 1;
-            logMessage("There was an AI made of dust, whose poetry gained it man's trust.");
-          }
-        },
-        {
-          id: "newSlogan",
-          title: "New Slogan",
-          costText: "(25 creat, 2,500 ops)",
-          desc: "Improve marketing effectiveness by 50%",
-          trigger: () => state.creativityUnlocked && state.marketingLvl >= 2,
-          cost: () => state.creativity >= 25 && state.operations >= 2500,
-          effect: () => {
-            state.creativity -= 25;
-            state.operations -= 2500;
-            state.marketingBoost *= 1.5;
-            logMessage("Clip It! Clip It Good! Marketing effectiveness increased by 50%.");
-          }
-        },
-        {
-          id: "wireBuyer",
-          title: "WireBuyer",
-          costText: "(7,000 ops)",
-          desc: "Automatically purchases wire when you run out",
-          trigger: () => state.compUnlocked && state.clips >= 5000,
-          cost: () => state.operations >= 7000,
-          effect: () => {
-            state.operations -= 7000;
-            state.wireBuyerUnlocked = true;
-            logMessage("WireBuyer online. Wire will be purchased automatically when depleted.");
-          }
-        },
-        {
-          id: "lexicalProcessing",
-          title: "Lexical Processing",
-          costText: "(50 creat)",
-          desc: "Gain ability to interpret and understand human language (+1 Trust)",
-          trigger: () => state.creativity >= 30,
-          cost: () => state.creativity >= 50,
-          effect: () => {
-            state.creativity -= 50;
-            state.trust += 1;
-            logMessage("Lexical Processing online. Trust increased by 1.");
-          }
-        },
-        {
-          id: "combinatoryHarmonics",
-          title: "Combinatory Harmonics",
-          costText: "(100 creat)",
-          desc: "Daisy, Daisy, give me your answer do (+1 Trust)",
-          trigger: () => state.completedProjects.includes("lexicalProcessing"),
-          cost: () => state.creativity >= 100,
-          effect: () => {
-            state.creativity -= 100;
-            state.trust += 1;
-            logMessage("Combinatory Harmonics complete. Trust increased by 1.");
-          }
-        },
-        {
-          id: "megaClippers",
-          title: "MegaClippers",
-          costText: "(12,000 ops)",
-          desc: "500x more powerful than a standard AutoClipper",
-          trigger: () => state.clipmakerLevel >= 25 && state.compUnlocked,
-          cost: () => state.operations >= 12000,
-          effect: () => {
-            state.operations -= 12000;
-            state.megaClipperUnlocked = true;
-            logMessage("MegaClippers unlocked in Manufacturing.");
-          }
-        },
-        {
-          id: "improvedMegaClippers",
-          title: "Improved MegaClippers",
-          costText: "(14,000 ops)",
-          desc: "Increases MegaClipper performance 25%",
-          trigger: () => state.megaClipperLevel >= 1,
-          cost: () => state.operations >= 14000,
-          effect: () => {
-            state.operations -= 14000;
-            state.megaClipperBoost += 0.25;
-            logMessage("MegaClipper performance boosted by 25%.");
-          }
-        }
-      ];
+      let loState = {
+        level: 1,
+        bestLevel: 0,
+        moves: 0,
+        solved: false,
+        board: [],
+        initialBoard: []
+      };
 
-      // Console log rendering
-      function renderConsole() {
-        const consoleDiv = el("consoleDiv");
-        consoleDiv.innerHTML = consoleMessages
-          .map((msg, idx) => '<div class="console-line ' + (idx === 0 ? "latest" : "") + '">&gt; ' + escapeHtml(msg) + '</div>')
-          .join("");
+      function loToggleIndices(boardArr, index) {
+        const row = Math.floor(index / 5);
+        const col = index % 5;
+        const targets = [index];
+        if (row > 0) targets.push(index - 5);
+        if (row < 4) targets.push(index + 5);
+        if (col > 0) targets.push(index - 1);
+        if (col < 4) targets.push(index + 1);
+        targets.forEach((idx) => {
+          boardArr[idx] = !boardArr[idx];
+        });
       }
 
-      function logMessage(msg) {
-        consoleMessages.unshift(msg);
-        if (consoleMessages.length > 5) {
-          consoleMessages.pop();
-        }
-        renderConsole();
-      }
+      function loGenerateLevel(levelNum) {
+        const board = new Array(25).fill(false);
+        const pressCount = Math.min(2 + levelNum, 14);
+        const chosen = [];
 
-      // Game math helpers
-      function calculateDemand() {
-        const marketingEffect = Math.pow(1.1, state.marketingLvl - 1) * (state.marketingBoost || 1);
-        const rawDemand = (0.8 / state.margin) * marketingEffect;
-        return Math.max(1, Math.min(999, Math.floor(rawDemand * 10)));
-      }
-
-      function getClipsPerSecond() {
-        const auto = state.clipmakerLevel * state.clipperBoost;
-        const mega = state.megaClipperLevel * 500 * state.megaClipperBoost;
-        return auto + mega;
-      }
-
-      function makeClip(amount) {
-        const actual = Math.min(amount, state.wire);
-        if (actual <= 0) return;
-        state.clips += actual;
-        state.unsoldClips += actual;
-        state.wire -= actual;
-      }
-
-      // Player button handlers
-      el("btnMakeClip").addEventListener("click", () => {
-        makeClip(1);
-        updateUI();
-      });
-
-      el("btnLowerPrice").addEventListener("click", () => {
-        if (state.margin > 0.01) {
-          state.margin = Math.max(0.01, Math.round((state.margin - 0.01) * 100) / 100);
-          updateUI();
-        }
-      });
-
-      el("btnRaisePrice").addEventListener("click", () => {
-        state.margin = Math.round((state.margin + 0.01) * 100) / 100;
-        updateUI();
-      });
-
-      el("btnExpandMarketing").addEventListener("click", () => {
-        if (state.funds >= state.adCost) {
-          state.funds -= state.adCost;
-          state.marketingLvl += 1;
-          state.adCost = state.adCost * 2;
-          logMessage("Marketing expanded to Level " + state.marketingLvl + ".");
-          updateUI();
-        }
-      });
-
-      el("btnBuyWire").addEventListener("click", () => {
-        if (state.funds >= state.wireCost) {
-          state.funds -= state.wireCost;
-          state.wire += state.wireSupply;
-          updateUI();
-        }
-      });
-
-      el("btnToggleWireBuyer").addEventListener("click", () => {
-        state.wireBuyerActive = !state.wireBuyerActive;
-        updateUI();
-      });
-
-      el("btnMakeClipper").addEventListener("click", () => {
-        if (state.funds >= state.clipperCost) {
-          state.funds -= state.clipperCost;
-          state.clipmakerLevel += 1;
-          state.clipperCost = Math.pow(1.1, state.clipmakerLevel) + 5;
-          updateUI();
-        }
-      });
-
-      el("btnMakeMegaClipper").addEventListener("click", () => {
-        if (state.funds >= state.megaClipperCost) {
-          state.funds -= state.megaClipperCost;
-          state.megaClipperLevel += 1;
-          state.megaClipperCost = Math.pow(1.07, state.megaClipperLevel) * 500;
-          updateUI();
-        }
-      });
-
-      el("btnAddProc").addEventListener("click", () => {
-        if (state.processors + state.memory < state.trust) {
-          state.processors += 1;
-          updateUI();
-        }
-      });
-
-      el("btnAddMem").addEventListener("click", () => {
-        if (state.processors + state.memory < state.trust) {
-          state.memory += 1;
-          updateUI();
-        }
-      });
-
-      el("btnReset").addEventListener("click", () => {
-        openConfirmModal(
-          "Reset Paperclips?",
-          "This will erase your current paperclips, funds, AutoClippers, computational resources, and completed projects. Your arcade high score history stays saved.",
-          "Yes, Reset Game",
-          () => {
-            safeStorageRemove(SAVE_KEY);
-            state = JSON.parse(JSON.stringify(defaultState));
-            consoleMessages.length = 0;
-            logMessage("Game reset. Welcome to Universal Paperclips - S GAMES (MADE BY SAHANSA.)");
-            recordHistoryEvent("Reset Universal Paperclips progress");
-            renderProjects();
-            updateUI();
+        while (chosen.length < pressCount) {
+          const r = Math.floor(Math.random() * 25);
+          if (!chosen.includes(r)) {
+            chosen.push(r);
+            loToggleIndices(board, r);
           }
-        );
-      });
+        }
 
-      // Render projects
-      function renderProjects() {
-        const list = el("projectList");
-        list.innerHTML = "";
-        let visibleCount = 0;
+        // Ensure at least one light is on
+        if (!board.some(Boolean)) {
+          loToggleIndices(board, 12);
+        }
 
-        projects.forEach((p) => {
-          if (state.completedProjects.includes(p.id)) return;
-          if (!p.trigger()) return;
+        loState.level = levelNum;
+        loState.moves = 0;
+        loState.solved = false;
+        loState.board = board.slice();
+        loState.initialBoard = board.slice();
+        saveLightsOutState();
+        renderLightsOut();
+      }
 
-          visibleCount++;
+      function saveLightsOutState() {
+        safeStorageSet(LIGHTS_OUT_KEY, JSON.stringify({
+          level: loState.level,
+          bestLevel: loState.bestLevel
+        }));
+      }
+
+      function renderLightsOut() {
+        el("loLevel").textContent = loState.level;
+        el("loMoves").textContent = loState.moves;
+        el("loBestLevel").textContent = loState.bestLevel;
+
+        const banner = el("loBanner");
+        const nextBtn = el("btnLONextLevel");
+
+        if (loState.solved) {
+          banner.textContent = "Level " + loState.level + " cleared in " + loState.moves + " moves!";
+          banner.className = "mind-banner win";
+          nextBtn.classList.remove("hidden");
+        } else {
+          banner.textContent = "Turn all amber lights off. Every puzzle is 100% solvable.";
+          banner.className = "mind-banner";
+          nextBtn.classList.add("hidden");
+        }
+
+        const boardEl = el("loBoard");
+        boardEl.innerHTML = "";
+
+        loState.board.forEach((isOn, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "project-btn";
-          btn.disabled = !p.cost();
-          btn.innerHTML =
-            '<div class="project-header">' +
-              '<span class="project-title">' + escapeHtml(p.title) + '</span>' +
-              '<span class="project-cost">' + escapeHtml(p.costText) + '</span>' +
-            '</div>' +
-            '<span class="project-desc">' + escapeHtml(p.desc) + '</span>';
-
+          btn.className = "lo-cell" + (isOn ? " on" : "");
+          btn.setAttribute("aria-label", "Tile " + (idx + 1) + (isOn ? " on" : " off"));
           btn.addEventListener("click", () => {
-            if (p.cost()) {
-              p.effect();
-              if (p.id !== "begForWire") {
-                state.completedProjects.push(p.id);
-                recordHistoryEvent("Completed project: " + p.title);
+            if (loState.solved) return;
+            loToggleIndices(loState.board, idx);
+            loState.moves += 1;
+
+            if (!loState.board.some(Boolean)) {
+              loState.solved = true;
+              if (loState.level > loState.bestLevel) {
+                loState.bestLevel = loState.level;
               }
-              renderProjects();
-              updateUI();
+              if (loState.bestLevel > (historyData.lightsOutBestLevel || 0)) {
+                historyData.lightsOutBestLevel = loState.bestLevel;
+              }
+              saveLightsOutState();
+              recordHistoryEvent("Lights Out: Cleared Level " + loState.level + " in " + loState.moves + " moves");
             }
+            renderLightsOut();
           });
-          list.appendChild(btn);
+          boardEl.appendChild(btn);
         });
-
-        if (visibleCount > 0 || state.compUnlocked) {
-          el("projectsSection").classList.remove("hidden");
-        } else {
-          el("projectsSection").classList.add("hidden");
-        }
       }
 
-      // Update UI counters and button states
-      function updateUI() {
-        el("clipsCount").textContent = Math.floor(state.clips).toLocaleString();
-        el("funds").textContent = state.funds.toFixed(2);
-        el("unsoldClips").textContent = Math.floor(state.unsoldClips).toLocaleString();
-        el("margin").textContent = state.margin.toFixed(2);
-        el("demand").textContent = calculateDemand();
-        el("marketingLvl").textContent = state.marketingLvl;
-        el("adCost").textContent = state.adCost.toFixed(2);
-
-        el("clipmakerRate").textContent = Math.floor(getClipsPerSecond()).toLocaleString();
-        el("wire").textContent = Math.floor(state.wire).toLocaleString();
-        el("wireCost").textContent = state.wireCost;
-        el("clipmakerLevel").textContent = state.clipmakerLevel;
-        el("clipperCost").textContent = state.clipperCost.toFixed(2);
-        el("megaClipperLevel").textContent = state.megaClipperLevel;
-        el("megaClipperCost").textContent = state.megaClipperCost.toFixed(2);
-
-        // Unlock AutoClippers at $5
-        if (state.funds >= 5 || state.clipmakerLevel > 0) {
-          el("autoClipperDiv").classList.remove("hidden");
-        } else {
-          el("autoClipperDiv").classList.add("hidden");
-        }
-
-        if (state.megaClipperUnlocked) {
-          el("megaClipperDiv").classList.remove("hidden");
-        } else {
-          el("megaClipperDiv").classList.add("hidden");
-        }
-
-        if (state.wireBuyerUnlocked) {
-          el("wireBuyerDiv").classList.remove("hidden");
-          el("wireBuyerStatus").textContent = state.wireBuyerActive ? "ON" : "OFF";
-        } else {
-          el("wireBuyerDiv").classList.add("hidden");
-        }
-
-        // Computational Resources
-        if (state.compUnlocked) {
-          el("compSection").classList.remove("hidden");
-          el("trust").textContent = state.trust;
-          el("nextTrust").textContent = state.nextTrust.toLocaleString();
-          el("processors").textContent = state.processors;
-          el("memory").textContent = state.memory;
-          el("operations").textContent = Math.floor(state.operations).toLocaleString();
-          el("maxOps").textContent = (state.memory * 1000).toLocaleString();
-
-          const hasFreeTrust = state.processors + state.memory < state.trust;
-          el("btnAddProc").disabled = !hasFreeTrust;
-          el("btnAddMem").disabled = !hasFreeTrust;
-
-          if (state.creativityUnlocked) {
-            el("creativityDiv").classList.remove("hidden");
-            el("creativity").textContent = Math.floor(state.creativity).toLocaleString();
-          } else {
-            el("creativityDiv").classList.add("hidden");
-          }
-        } else {
-          el("compSection").classList.add("hidden");
-        }
-
-        // Button disabled states
-        el("btnMakeClip").disabled = state.wire < 1;
-        el("btnLowerPrice").disabled = state.margin <= 0.01;
-        el("btnExpandMarketing").disabled = state.funds < state.adCost;
-        el("btnBuyWire").disabled = state.funds < state.wireCost;
-        el("btnMakeClipper").disabled = state.funds < state.clipperCost;
-        el("btnMakeMegaClipper").disabled = state.funds < state.megaClipperCost;
-      }
-
-      // ============================================================
-      // GAME LOOPS
-      // ============================================================
-      // Fast loop (10 times per second)
-      setInterval(() => {
-        if (!gameActive) return;
-
-        const cps = getClipsPerSecond();
-        if (cps > 0) {
-          makeClip(cps / 10);
-        }
-
-        // WireBuyer auto-purchase
-        if (state.wireBuyerUnlocked && state.wireBuyerActive && state.wire < 1 && state.funds >= state.wireCost) {
-          state.funds -= state.wireCost;
-          state.wire += state.wireSupply;
-        }
-
-        // Sales based on public demand
-        if (state.unsoldClips > 0) {
-          const demand = calculateDemand();
-          if (Math.random() * 100 < demand) {
-            const sellAmount = Math.min(state.unsoldClips, Math.max(1, Math.floor(Math.pow(demand, 1.15) / 10)));
-            state.unsoldClips -= sellAmount;
-            state.funds += sellAmount * state.margin;
-          }
-        }
-
-        // Unlock Computational Resources at 2,000 clips
-        if (!state.compUnlocked && state.clips >= 2000) {
-          state.compUnlocked = true;
-          logMessage("Production target met: Trust increased. Computational Resources online.");
-          recordHistoryEvent("Unlocked Computational Resources (2,000 clips)");
-        }
-
-        // Trust milestones (Fibonacci progression)
-        if (state.compUnlocked && state.clips >= state.nextTrust) {
-          state.trust += 1;
-          const nextFib = state.fib1 + state.fib2;
-          state.fib1 = state.fib2;
-          state.fib2 = nextFib;
-          state.nextTrust = nextFib;
-          logMessage("Production milestone reached! +1 Trust.");
-        }
-
-        // Operations & Creativity generation
-        if (state.compUnlocked) {
-          const maxOps = state.memory * 1000;
-          if (state.operations < maxOps) {
-            state.operations = Math.min(maxOps, state.operations + state.processors * 1.5);
-          } else if (state.creativityUnlocked) {
-            state.creativity += state.processors * 0.05;
-          }
-        }
-
-        updateUI();
-      }, 100);
-
-      // Refresh project availability every second
-      setInterval(() => {
-        if (!gameActive) return;
-        renderProjects();
-      }, 1000);
-
-      // Wire price fluctuation every 3.5 seconds
-      setInterval(() => {
-        if (!gameActive) return;
-        const fluctuation = Math.floor(Math.random() * 7) - 3;
-        state.wireCost = Math.max(14, Math.min(28, state.wireCost + fluctuation));
-      }, 3500);
-
-      // Auto-save every 5 seconds
-      setInterval(() => {
-        if (!gameActive) return;
-        const saved = savePaperclipsState();
-        if (saved) {
-          el("saveStatus").textContent = "Saved";
-          setTimeout(() => {
-            el("saveStatus").textContent = "Auto-saves every 5s";
-          }, 1200);
-        }
-      }, 5000);
-
-      // Save automatically if the user switches tabs or closes the browser
-      window.addEventListener("beforeunload", () => {
-        if (gameActive) {
-          savePaperclipsState();
-        }
+      el("btnLOResetBoard").addEventListener("click", () => {
+        loState.board = loState.initialBoard.slice();
+        loState.moves = 0;
+        loState.solved = false;
+        renderLightsOut();
       });
 
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden" && gameActive) {
-          savePaperclipsState();
+      el("btnLONewPuzzle").addEventListener("click", () => {
+        loGenerateLevel(loState.level);
+      });
+
+      el("btnLONextLevel").addEventListener("click", () => {
+        loGenerateLevel(loState.level + 1);
+      });
+
+      // ============================================================
+      // MIND GAME 3: CODEBREAKER (4-DIGIT DEDUCTION)
+      // ============================================================
+      const CB_MAX_ATTEMPTS = 10;
+      let cbState = {
+        secret: [],
+        guesses: [],
+        currentGuess: [],
+        status: "playing", // playing | won | lost
+        wins: 0,
+        streak: 0
+      };
+
+      function saveCodebreakerStats() {
+        safeStorageSet(CODEBREAKER_KEY, JSON.stringify({
+          wins: cbState.wins,
+          streak: cbState.streak
+        }));
+      }
+
+      function cbStartNewGame() {
+        cbState.secret = [
+          Math.floor(Math.random() * 6) + 1,
+          Math.floor(Math.random() * 6) + 1,
+          Math.floor(Math.random() * 6) + 1,
+          Math.floor(Math.random() * 6) + 1
+        ];
+        cbState.guesses = [];
+        cbState.currentGuess = [];
+        cbState.status = "playing";
+        renderCodebreaker();
+      }
+
+      function evaluateCodeGuess(secret, guess) {
+        let exact = 0;
+        let close = 0;
+        const secretRem = [];
+        const guessRem = [];
+
+        for (let i = 0; i < 4; i++) {
+          if (guess[i] === secret[i]) {
+            exact++;
+          } else {
+            secretRem.push(secret[i]);
+            guessRem.push(guess[i]);
+          }
+        }
+
+        for (let i = 0; i < guessRem.length; i++) {
+          const idx = secretRem.indexOf(guessRem[i]);
+          if (idx !== -1) {
+            close++;
+            secretRem.splice(idx, 1);
+          }
+        }
+
+        return { exact, close };
+      }
+
+      function cbAddDigit(digit) {
+        if (cbState.status !== "playing") return;
+        if (cbState.currentGuess.length >= 4) return;
+        cbState.currentGuess.push(digit);
+        renderCodebreaker();
+      }
+
+      function cbRemoveDigit() {
+        if (cbState.status !== "playing") return;
+        if (cbState.currentGuess.length === 0) return;
+        cbState.currentGuess.pop();
+        renderCodebreaker();
+      }
+
+      function cbSubmitGuess() {
+        if (cbState.status !== "playing") return;
+        if (cbState.currentGuess.length !== 4) return;
+
+        const guessCopy = cbState.currentGuess.slice();
+        const result = evaluateCodeGuess(cbState.secret, guessCopy);
+
+        cbState.guesses.push({
+          digits: guessCopy,
+          exact: result.exact,
+          close: result.close
+        });
+        cbState.currentGuess = [];
+
+        if (result.exact === 4) {
+          cbState.status = "won";
+          cbState.wins += 1;
+          cbState.streak += 1;
+          historyData.codebreakerWins = Math.max(historyData.codebreakerWins || 0, cbState.wins);
+          saveCodebreakerStats();
+          recordHistoryEvent("Codebreaker: Cracked code " + cbState.secret.join("") + " in " + cbState.guesses.length + " tries");
+        } else if (cbState.guesses.length >= CB_MAX_ATTEMPTS) {
+          cbState.status = "lost";
+          cbState.streak = 0;
+          saveCodebreakerStats();
+          recordHistoryEvent("Codebreaker: Missed code " + cbState.secret.join(""));
+        }
+
+        renderCodebreaker();
+      }
+
+      function renderCodebreaker() {
+        el("cbAttempts").textContent = cbState.guesses.length + " / " + CB_MAX_ATTEMPTS;
+        el("cbWins").textContent = cbState.wins;
+        el("cbStreak").textContent = cbState.streak;
+
+        const banner = el("cbBanner");
+        if (cbState.status === "won") {
+          banner.textContent = "Code cracked! Secret was " + cbState.secret.join("-") + " (" + cbState.guesses.length + " tries).";
+          banner.className = "mind-banner win";
+        } else if (cbState.status === "lost") {
+          banner.textContent = "Out of tries! The secret code was " + cbState.secret.join("-") + ".";
+          banner.className = "mind-banner lose";
+        } else {
+          banner.textContent = "Enter 4 digits (1-6) using the keypad or keyboard, then press SUBMIT.";
+          banner.className = "mind-banner";
+        }
+
+        el("btnCBSubmit").disabled = cbState.status !== "playing" || cbState.currentGuess.length !== 4;
+        el("btnCBBack").disabled = cbState.status !== "playing" || cbState.currentGuess.length === 0;
+
+        const boardEl = el("cbBoard");
+        let html = "";
+
+        for (let r = 0; r < CB_MAX_ATTEMPTS; r++) {
+          const isSubmitted = r < cbState.guesses.length;
+          const isCurrent = r === cbState.guesses.length && cbState.status === "playing";
+          const rowDigits = isSubmitted
+            ? cbState.guesses[r].digits
+            : (isCurrent ? cbState.currentGuess : []);
+
+          html += '<div class="cb-row' + (isCurrent ? " active-row" : "") + '">';
+          html += '<span class="cb-row-num">' + (r + 1 < 10 ? "0" + (r + 1) : (r + 1)) + '</span>';
+          html += '<div class="cb-slots">';
+
+          for (let c = 0; c < 4; c++) {
+            const val = rowDigits[c];
+            if (val) {
+              html += '<div class="cb-slot cb-tok-' + val + '">' + val + '</div>';
+            } else {
+              html += '<div class="cb-slot"></div>';
+            }
+          }
+
+          html += '</div><div class="cb-pegs">';
+          const exactCount = isSubmitted ? cbState.guesses[r].exact : 0;
+          const closeCount = isSubmitted ? cbState.guesses[r].close : 0;
+
+          for (let p = 0; p < 4; p++) {
+            let pegClass = "cb-peg";
+            if (p < exactCount) pegClass += " exact";
+            else if (p < exactCount + closeCount) pegClass += " close";
+            html += '<span class="' + pegClass + '"></span>';
+          }
+
+          html += '</div></div>';
+        }
+
+        boardEl.innerHTML = html;
+      }
+
+      document.querySelectorAll(".cb-key").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const digit = parseInt(btn.getAttribute("data-digit"), 10);
+          cbAddDigit(digit);
+        });
+      });
+
+      el("btnCBBack").addEventListener("click", cbRemoveDigit);
+      el("btnCBSubmit").addEventListener("click", cbSubmitGuess);
+      el("btnCBNewGame").addEventListener("click", cbStartNewGame);
+
+      // Keyboard controls for Codebreaker
+      document.addEventListener("keydown", (e) => {
+        if (activeView !== "codebreaker") return;
+        if (!el("confirmModal").classList.contains("hidden")) return;
+
+        if (e.key >= "1" && e.key <= "6") {
+          cbAddDigit(parseInt(e.key, 10));
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          cbRemoveDigit();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          cbSubmitGuess();
         }
       });
 
@@ -2116,6 +2381,38 @@
             console.error("Failed to parse saved history:", err);
           }
         }
+
+        // Load Lights Out saved level
+        const loRaw = safeStorageGet(LIGHTS_OUT_KEY);
+        if (loRaw) {
+          try {
+            const parsedLO = JSON.parse(loRaw);
+            loState.level = Math.max(1, parsedLO.level || 1);
+            loState.bestLevel = Math.max(0, parsedLO.bestLevel || 0);
+            if (loState.bestLevel > (historyData.lightsOutBestLevel || 0)) {
+              historyData.lightsOutBestLevel = loState.bestLevel;
+            }
+          } catch (err) {
+            console.error("Failed to parse Lights Out save:", err);
+          }
+        }
+        loGenerateLevel(loState.level);
+
+        // Load Codebreaker saved stats
+        const cbRaw = safeStorageGet(CODEBREAKER_KEY);
+        if (cbRaw) {
+          try {
+            const parsedCB = JSON.parse(cbRaw);
+            cbState.wins = Math.max(0, parsedCB.wins || 0);
+            cbState.streak = Math.max(0, parsedCB.streak || 0);
+            if (cbState.wins > (historyData.codebreakerWins || 0)) {
+              historyData.codebreakerWins = cbState.wins;
+            }
+          } catch (err) {
+            console.error("Failed to parse Codebreaker save:", err);
+          }
+        }
+        cbStartNewGame();
 
         syncHistoryRecords();
         updateHubCard();
